@@ -8,7 +8,7 @@ Pliki audio leżą na Google Drive w folderze „MUZYKA DO ROLEK” – nie comm
 | Tytuł | Wykonawca | Źródło | Plik na Drive (nazwa) | W której rolce |
 |---|---|---|---|---|
 | One Night | jerzygorecki | do uzupełnienia (prawdopodobnie Pixabay) | `jerzygorecki-one-night-pop-soul-calm-female-vocal-618916.mp3` | `posty/karuzele-agent/01-zanim-pokaze/rolka-z-muzyka.mp4` |
-| Lofi Calm | velariomusic | do uzupełnienia (prawdopodobnie Pixabay) | `velariomusic-lofi-calm-596422.mp3` | `posty/karuzele-agent/02-pytania-do-agenta/rolka-z-muzyka.mp4` |
+| Lofi Calm | velariomusic | do uzupełnienia (prawdopodobnie Pixabay) | `velariomusic-lofi-calm-596422.mp3` | `posty/karuzele-agent/02-pytania-do-agenta/rolka-z-muzyka.mp4`, `posty/2026-11-sprzedaz-mieszkania/rolka.mp4` (fragment 0–22,5 s) |
 | Droga 1986 | jerzygorecki | do uzupełnienia (prawdopodobnie Pixabay) | `jerzygorecki-droga-1986-folk-mellow-vocal-female-guitar-618915.mp3` | `posty/karuzele-agent/03-zdjecia-30-minut/rolka-z-muzyka.mp4` |
 | Amber Eyes (v2) | jerzygorecki | do uzupełnienia (prawdopodobnie Pixabay) | `jerzygorecki-amber-eyes-folk-acoustic-melancholic-vocal-woman-guitar-v2-608374.mp3` | `posty/karuzele-agent/04-wylacznosc-mity/rolka-z-muzyka.mp4` |
 | Hala Krupowa | jerzygorecki | do uzupełnienia (prawdopodobnie Pixabay) | `jerzygorecki-hala-krupowa-folk-acoustic-melancholic-vocal-lyrics-woman-rain-608371.mp3` | `posty/karuzele-agent/05-dokumenty/rolka-z-muzyka.mp4` |

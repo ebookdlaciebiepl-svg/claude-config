@@ -14,6 +14,7 @@ Przed każdą publikacją: sprawdzić treść z `CLAUDE.md` i checklistą na dol
 | 7 | Karuzela FB/IG 05 „Jakie dokumenty przygotować do sprzedaży mieszkania?” + rolka IG/FB/TikTok | `posty/karuzele-agent/05-dokumenty/slajd-1.jpg` … `slajd-5.jpg`, `rolka-z-muzyka.mp4` (do publikacji; `rolka.mp4` = wersja bez muzyki) | `…/05-dokumenty/opis-posta.md`, `…/05-dokumenty/opis-rolki.md` | 18:00–20:00 |
 | 8 | Rolka MURARSKA 20 s IG/FB/TikTok – **dopiero po potwierdzeniu ceny** (430 000 vs 400 000 zł); bez potwierdzenia tylko wersja bez ceny | `oferty/murarska/rolka-murarska-20s.mp4` lub `rolka-murarska-20s-bez-ceny.mp4` | `oferty/murarska/opis-rolki.md` | 18:00–20:00 |
 | 9 | Rolka MURARSKA „pojawia się” IG/FB/TikTok – **po potwierdzeniu ceny**; w opisie obowiązkowo „wizualizacja aranżacji” | `oferty/murarska/rolka-murarska-pojawia-sie-okladka.mp4` lub `…-okladka-bez-ceny.mp4` (alternatywnie wersje bez okładki) | `oferty/murarska/opis-rolki.md` | 18:00–20:00 |
+| 10 | Karuzela FB/IG „Sprzedają Państwo mieszkanie? 5 kroków” + rolka IG/FB/TikTok + post FB z samym wideo (tekst = sekcja Facebook z `opis-rolki.md`) | `posty/2026-11-sprzedaz-mieszkania/slajd-1.jpg` … `slajd-5.jpg`, `rolka.mp4` (z muzyką; `rolka-bez-muzyki.mp4` = cisza), `okladka-rolki.jpg` | `posty/2026-11-sprzedaz-mieszkania/opis-posta.md`, `…/opis-rolki.md` | 18:00–20:00 |
 
 `…/` = `posty/karuzele-agent/`. Pliki `rolka.mp4` w `posty/karuzele-agent/0X-*/` przygotowuje osobno inny proces – przed publikacją sprawdzić, czy istnieją.
 
