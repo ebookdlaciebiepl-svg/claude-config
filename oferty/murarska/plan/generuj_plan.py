@@ -18,7 +18,7 @@ assert TRYB in ('szkic', 'koncowy'), TRYB
 KONC = TRYB == 'koncowy'
 OUT = os.path.join(HERE, 'plan-mieszkania' if KONC else 'plan-mieszkania-szkic')
 WYSOKOSC = 2.42
-WYS_OKNO_P1 = 2.16       # wysokość przy samym oknie w pokoju 1 (pomiar właściciela)
+WYS_OKNO = 2.16          # wysokość mieszkania przy samym oknie (pomiar właściciela)
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
 DZ = 0.10                # ściany działowe (od właściciela)
 # Wymiary wnętrz: pomiary właściciela (ORYG) i wartości uzgodnione z powierzchnią 42,00 m² (WYM).
@@ -286,7 +286,6 @@ def opis(cx, cy, nazwa, r_pole, wym, fs=38):
 
 opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], f'{xx_(sal_g, sal_d)} − szacht {xx_(sz_d, sz_g)}')
 opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], xx_(p1_g, p1_d))
-text(P(XL + 0.15, POKOJ1[1] + 0.55), f'wys. przy oknie {num(WYS_OKNO_P1)} m', SANS(20), fill=SZARY, anchor='lm')
 opis(2.45, 3.22, 'KUCHNIA', A['kuchnia'], xx_(ku_a, ku_b), fs=30)
 x, y = P(0.66, 2.35)
 for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), CZERN), (f'{num(A["korytarz"])} m²', SANSB(28), ZLOTO_T), (xx_(kor_s, kor_d), SANS(22), SZARY)]):
@@ -347,10 +346,10 @@ if not KONC:
 # 9) tytuł
 if KONC:
     TYTUL = 'Plan mieszkania – ul. Murarska, Wrocław'
-    PODTYTUL = f'Powierzchnia {num(SUMA)} m² (wg księgi wieczystej)  ·  2 pokoje  ·  wysokość {num(WYSOKOSC)} m'
+    PODTYTUL = f'Powierzchnia {num(SUMA)} m² (wg księgi wieczystej)  ·  2 pokoje  ·  wysokość {num(WYSOKOSC)} m (przy oknie {num(WYS_OKNO)} m)'
 else:
     TYTUL = 'Mieszkanie – ul. Murarska, Wrocław · SZKIC do weryfikacji'
-    PODTYTUL = f'Powierzchnia łącznie {num(SUMA)} m²  ·  wysokość {num(WYSOKOSC)} m  ·  wymiary wnętrz w metrach'
+    PODTYTUL = f'Powierzchnia łącznie {num(SUMA)} m²  ·  wysokość {num(WYSOKOSC)} m (przy oknie {num(WYS_OKNO)} m)  ·  wymiary wnętrz w metrach'
 text((W // 2, 92), TYTUL, SERIF(64))
 text((W // 2, 160), PODTYTUL,
      SANS(30), fill=SZARY)
