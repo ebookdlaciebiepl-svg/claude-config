@@ -35,3 +35,31 @@ Położenie i otwieranie: drzwi salonu 0,10 od drzwi wejściowych, potem ściank
 - Salon zaczyna się 3,42 m przed licem drzwi wejściowych (wyliczone z odcinków ściany salonu: drzwi salonu 0,10 od wejścia, ściana z drzwiami kończy się 1,13 od ścianki działowej → ściana wejściowa ok. 0,32; wcześniej podawano ok. 3,30).
 - Ściany okienne lewej i prawej elewacji są w jednej linii; salon (3,70) jest o 0,18 m głębszy od pokoju 1 (3,52) – uskok po stronie klatki (orientacyjnie).
 - Szkic planu: `plan/plan-mieszkania-szkic.jpg` (generator `plan/generuj_plan.py`).
+
+## Wymiary skorygowane do 42,00 m² (k = 0,99521)
+Pomiary taśmą (wyżej, bez zmian) dają 42,41 m². Aby plan zgadzał się z 42,00 m² z ogłoszenia:
+wszystkie wymiary wnętrz × k = √(42,00 / 42,4055) = 0,99521, zaokrąglenie do 0,01 m, potem ręcznie:
+długość salonu (cofnięcie) +0,01 i szacht w salonie −0,01 (wymiary najmniej pewne). Drzwi, okna, parapety i odcinek
+ściany z drzwiami salonu (1,13) bez zmian. Generator planu sprawdza to wyliczenie asercjami (`plan/generuj_plan.py`).
+
+| Wymiar | Pomiar | Po korekcie | Zmiana |
+|---|---|---|---|
+| Korytarz szer. × dł. | 1,32 × 4,25 | 1,31 × 4,23 | −1 / −2 cm |
+| Salon do okna × wzdłuż korytarza | 3,70 × 4,23 | 3,68 × 4,22 | −2 / −1 cm (k: 4,21, +0,01) |
+| Szacht w salonie | 1,33 × 0,67 | 1,31 × 0,67 | −2 / 0 cm (k: 1,32, −0,01) |
+| Szafa w salonie (wcięcie) | 1,79 | 1,78 | −1 cm |
+| Ściana salonu od klatki | 3,03 | 3,01 | −2 cm |
+| Pokój 1 do okna × wzdłuż korytarza | 3,52 × 3,51 | 3,50 × 3,49 | −2 / −2 cm |
+| Łazienka część wąska | 1,11 × 1,04 | 1,10 × 1,04 | −1 / 0 cm |
+| Łazienka część szeroka | 1,20 × 1,47 | 1,19 × 1,46 | −1 / −1 cm |
+| Kuchnia do okna × szer. | 2,30 × 2,94 | 2,29 × 2,93 | −1 / −1 cm |
+| Cofnięcie salonu od lica drzwi wejściowych | 3,42 | 3,41 | −1 cm |
+
+| Pomieszczenie | Wyliczenie po korekcie | m² |
+|---|---|---|
+| Korytarz | 1,31 × 4,23 | 5,54 |
+| Salon | 3,68 × 4,22 − 1,31 × 0,67 | 14,65 |
+| Pokój 1 | 3,50 × 3,49 | 12,22 |
+| Łazienka | 1,10 × 1,04 + 1,19 × 1,46 | 2,88 |
+| Kuchnia | 2,29 × 2,93 | 6,71 |
+| **Razem** | (dokładnie 41,9993) | **42,00** |
