@@ -77,8 +77,8 @@ GRZEJNIK = (WANNA[0] - 0.55, 0.0, WANNA[0] - 0.05, 0.07)
 # kuchnia (zdjęcia): po prawej od drzwi zlew, kuchenka, kocioł; po lewej szafki + lodówka; stolik pod oknem
 KX1, KY0, KY1 = KUCHNIA[2], KUCHNIA[1], KUCHNIA[3]
 ZLEW = (KX1 - 0.80, KY0, KX1, KY0 + 0.60)
-KUCHENKA = (KX1 - 1.35, KY0, KX1 - 0.80, KY0 + 0.60)
-PRALKA = (KX1 - 1.35 - 0.45, KY0, KX1 - 1.35, KY0 + 0.60)       # pralka ładowana od góry, za kuchenką (zdjęcie)
+KUCHENKA = (KX1 - 1.40, KY0, KX1 - 0.80, KY0 + 0.60)             # kuchenka gazowa 0,60 × 0,60
+PRALKA = (KUCHENKA[0] - 0.10 - 0.45, KY0, KUCHENKA[0] - 0.10, KY0 + 0.60)  # pralka 0,45 × 0,60, 0,10 od kuchenki
 KOCIOL = (PRALKA[0], KY0, PRALKA[2], KY0 + 0.28)                 # kocioł gazowy wisi na ścianie dokładnie nad pralką
 SZAFKI = (XP + 0.10, KY1 - 0.60, KX1 - 0.95, KY1)
 LODOWKA = (KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1)
@@ -237,7 +237,7 @@ for k in (0, 1):                                                # zlewozmywak dw
     zx = ZLEW[0] + 0.06 + k * 0.36
     rect((zx, ZLEW[1] + 0.12, zx + 0.30, ZLEW[3] - 0.08), outline=SZARY, width=2)
 mebel(KUCHENKA)
-for dx, dy in ((0.15, 0.17), (0.40, 0.17), (0.15, 0.42), (0.40, 0.42)):
+for dx, dy in ((0.16, 0.17), (0.44, 0.17), (0.16, 0.43), (0.44, 0.43)):
     x, y = P(KUCHENKA[0] + dx, KUCHENKA[1] + dy)
     d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=SZARY, width=2)
 mebel(PRALKA)
@@ -250,10 +250,9 @@ mebel(STOLIK)
 text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
 text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
 text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
-x, y = P(KOCIOL[0] - 0.05, (KOCIOL[1] + KOCIOL[3]) / 2)          # podpis kotła na wolnej ścianie obok pralki
-text((x, y - 9), 'kocioł', SANSB(14), fill=SZARY, anchor='rm')
-text((x, y + 9), 'gazowy', SANSB(14), fill=SZARY, anchor='rm')
-d.line([(x + 2, y), P(KOCIOL[0] + 0.06, (KOCIOL[1] + KOCIOL[3]) / 2)], fill=SZARY, width=2)
+x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
+text((x, y - 8), 'kocioł', SANSB(12))
+text((x, y + 8), 'gazowy', SANSB(12))
 
 # 5) powierzchnie i opisy
 def powierzchnie(w):
