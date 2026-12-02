@@ -1,6 +1,8 @@
 # Pomiary mieszkania – ul. Murarska (podane przez Macieja, 02.12.2026)
 
-Wymiary wnętrz w metrach. Plan do narysowania po ustaleniu układu pomieszczeń.
+**Powierzchnia wg księgi wieczystej: 42,00 m² (potwierdzone przez Macieja 02.12.2026) – ta wartość obowiązuje w ogłoszeniach i na planie.**
+
+Wymiary wnętrz w metrach (pomiary taśmą, orientacyjne).
 
 | Pomieszczenie | Wymiary | Powierzchnia (wyliczona) |
 |---|---|---|
@@ -9,7 +11,7 @@ Wymiary wnętrz w metrach. Plan do narysowania po ustaleniu układu pomieszczeń
 | Kuchnia | od korytarza do okna 2,30 × szer. 2,94 | 6,76 m² |
 | Pokój 1 (drugi po lewej od wejścia) | od korytarza do okna 3,52 × wzdłuż korytarza 3,51 (za salonem); „przy oknie 2,16” – do wyjaśnienia | 12,36 m² |
 | Pokój 2 (salon, pierwszy po lewej od wejścia, graniczy z klatką) | do okna 3,70 × ściana–ściana 4,23; wzdłuż ściany od korytarza/klatki (od ścianki działowej): węgarek 0,01, drzwi 0,70 (do 0,71), ściana do 1,13, wcięcie na szafę 1,79 (do 2,92), szacht ok. 1,33 × 0,67 wystający w pokój (ściana od klatki 3,03) | 15,65 − 0,89 = 14,76 m² |
-| **Razem** | | **ok. 42,4 m²** (42,41 wg pomiarów; w ogłoszeniu 42 m²) |
+| **Razem** | | **ok. 42,4 m²** (42,41 wg pomiarów; wg księgi wieczystej 42,00 m²) |
 
 ## Drzwi (szerokość)
 Wejściowe 0,80 · kuchnia 0,80 · łazienka 0,60 · pokój 1 0,80 · salon (pokój 2) 0,70.
