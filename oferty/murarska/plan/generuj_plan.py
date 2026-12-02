@@ -1,16 +1,22 @@
 # Szkic rzutu mieszkania – ul. Murarska (wersja robocza do weryfikacji przez właściciela).
-# Użycie: python3 -I generuj_plan.py   -> plan-mieszkania-szkic.jpg + .pdf w katalogu skryptu.
+# Użycie: python3 -I generuj_plan.py [szkic|koncowy]
+#   szkic   -> plan-mieszkania-szkic.jpg/.pdf (z oznaczeniami do weryfikacji)
+#   koncowy -> plan-mieszkania.jpg/.pdf (wersja do ogłoszenia)
 # Układ współrzędnych w metrach (wymiary wnętrz), x w prawo, y w górę; linia drzwi wejściowych y=0.
 # Pomieszczenia rozsunięte o grubość ścian działowych. Po odpowiedziach właściciela poprawiaj sekcję PARAMETRY.
 import math
 import os
+import sys
 from decimal import Decimal, ROUND_HALF_UP
 from PIL import Image, ImageDraw, ImageFont
 
 # ======================= PARAMETRY =======================
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', '..', '..', 'assets', 'fonty')
-OUT = os.path.join(HERE, 'plan-mieszkania-szkic')
+TRYB = sys.argv[1] if len(sys.argv) > 1 else 'szkic'
+assert TRYB in ('szkic', 'koncowy'), TRYB
+KONC = TRYB == 'koncowy'
+OUT = os.path.join(HERE, 'plan-mieszkania' if KONC else 'plan-mieszkania-szkic')
 WYSOKOSC = 2.42
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
 DZ = 0.10                # ściany działowe (od właściciela)
@@ -178,7 +184,8 @@ for os_, c, g, a, b, zaw, pewne in DRZWI:
     d.line([hinge, leaf], fill=CZERN, width=6)
 
 # 4) wyposażenie
-dashed_rect(SALON_USKOK)
+if not KONC:
+    dashed_rect(SALON_USKOK)
 mebel(SZAFA_SALON, krzyz=True)
 x, y = srodek(SZAFA_SALON)
 d.rectangle([x - 34, y - 26, x + 34, y + 24], fill=MEBEL)
@@ -274,7 +281,7 @@ x, y = srodek(SZACHT)
 d.rectangle([x - 42, y - 13, x + 42, y + 13], fill=(214, 207, 196))
 text((x, y), 'szacht', SANSB(18))
 text(P(1.85, -0.85), f'kształt L: {xx_(lw_a, lw_b)} + {xx_(ls_a, ls_b)}', SANS(22), fill=SZARY, anchor='lm')
-text(P(1.85, -1.05), 'szer. okna w łazience ok. 0,80', SANS(22), fill=SZARY, anchor='lm')
+text(P(1.85, -1.05), 'szer. okna w łazience ' + ('' if KONC else 'ok. ') + '0,80', SANS(22), fill=SZARY, anchor='lm')
 
 # 6) linie wymiarowe
 def wymiar(p, q, label, off, vertical, fs=30):
@@ -319,11 +326,18 @@ text((x + 22, y + 190), 'klatka', SANS(28), fill=SZARY)
 text((x + 22, y + 226), 'schodowa', SANS(28), fill=SZARY)
 
 # 8) znaczniki założeń (numery jak w legendzie)
-znacznik(P(SZACHT_SALON[0] - 0.30, -3.10), 1)
+if not KONC:
+    znacznik(P(SZACHT_SALON[0] - 0.30, -3.10), 1)
 
 # 9) tytuł
-text((W // 2, 92), 'Mieszkanie – ul. Murarska, Wrocław · SZKIC do weryfikacji', SERIF(64))
-text((W // 2, 160), f'Powierzchnia łącznie {num(SUMA)} m²  ·  wysokość {num(WYSOKOSC)} m  ·  wymiary wnętrz w metrach',
+if KONC:
+    TYTUL = 'Plan mieszkania – ul. Murarska, Wrocław'
+    PODTYTUL = f'Powierzchnia {num(SUMA)} m² (wg księgi wieczystej)  ·  2 pokoje  ·  wysokość {num(WYSOKOSC)} m'
+else:
+    TYTUL = 'Mieszkanie – ul. Murarska, Wrocław · SZKIC do weryfikacji'
+    PODTYTUL = f'Powierzchnia łącznie {num(SUMA)} m²  ·  wysokość {num(WYSOKOSC)} m  ·  wymiary wnętrz w metrach'
+text((W // 2, 92), TYTUL, SERIF(64))
+text((W // 2, 160), PODTYTUL,
      SANS(30), fill=SZARY)
 d.line([(W // 2 - 160, 196), (W // 2 + 160, 196)], fill=ZLOTO, width=3)
 
@@ -334,7 +348,7 @@ text((LX, LY), 'LEGENDA', SANSB(28), anchor='lm')
 yy = LY + 48
 d.line([(LX, yy - 7), (LX + 70, yy - 7)], fill=ZLOTO, width=5)
 d.line([(LX, yy + 7), (LX + 70, yy + 7)], fill=ZLOTO, width=5)
-text((LX + 90, yy), 'okno (parapety: pokoje 0,91 · kuchnia 0,93 · łazienka ok. 0,90)', SANS(23), anchor='lm')
+text((LX + 90, yy), 'okno (parapety: pokoje 0,91 · kuchnia 0,93 · łazienka ' + ('' if KONC else 'ok. ') + '0,90)', SANS(23), anchor='lm')
 yy = LY + 92
 d.line([(LX + 8, yy + 18), (LX + 8, yy - 26)], fill=CZERN, width=5)
 d.arc([LX + 8 - 44, yy + 18 - 44, LX + 8 + 44, yy + 18 + 44], 270, 360, fill=SZARY, width=3)
@@ -343,13 +357,19 @@ yy = LY + 136
 d.rectangle([LX, yy - 9, LX + 70, yy + 9], fill=CZERN)
 text((LX + 90, yy), f'ściany: działowe {num(DZ)} m; zewnętrzne – grubość poglądowa', SANS(23), anchor='lm')
 yy = LY + 180
-dashed((LX, yy), (LX + 70, yy), ZALOZ, 5, 14, 8)
-text((LX + 90, yy), 'orientacyjne (do sprawdzenia na miejscu):', SANSB(23), fill=ZALOZ, anchor='lm')
-zal = [
+d.rectangle([LX, yy - 14, LX + 70, yy + 14], fill=(214, 207, 196), outline=CZERN, width=2)
+for k in range(0, 70, 12):
+    d.line([(LX + k, yy + 13), (LX + min(k + 27, 70), yy + 13 - (min(k + 27, 70) - k))], fill=SZARY, width=2)
+text((LX + 90, yy), 'szacht (pion instalacyjny)', SANS(23), anchor='lm')
+yy = LY + 224
+if not KONC:
+    dashed((LX, yy), (LX + 70, yy), ZALOZ, 5, 14, 8)
+    text((LX + 90, yy), 'orientacyjne (do sprawdzenia na miejscu):', SANSB(23), fill=ZALOZ, anchor='lm')
+zal = [] if KONC else [
     f'1  uskok salonu {num(sal_g - p1_g)} przy klatce (salon {num(sal_g)}, pokój 1 {num(p1_g)}, okna w jednej linii)',
 ]
 for i, s in enumerate(zal):
-    cx_, cy_ = LX + 18, LY + 224 + i * 38
+    cx_, cy_ = LX + 18, LY + 268 + i * 38
     znacznik((cx_, cy_), s[0], r=15)
     text((cx_ + 28, cy_), s[3:], SANS(22), anchor='lm')
 sx, sy = W - 140 - S, LY + 2
@@ -357,8 +377,11 @@ d.rectangle([sx, sy - 8, sx + S // 2, sy + 8], fill=CZERN)
 d.rectangle([sx + S // 2, sy - 8, sx + S, sy + 8], outline=CZERN, width=3)
 text((sx, sy + 30), '0', SANS(22))
 text((sx + S, sy + 30), '1 m', SANS(22))
-text((W // 2, H - 64), f'Wymiary orientacyjne, uzgodnione z powierzchnią {num(POW_CEL)} m²; pomiary taśmą z dokładnością ok. ±1–2 cm.', SANS(20), fill=SZARY)
-text((W // 2, H - 30), 'Szkic poglądowy na podstawie pomiarów i zdjęć – nie jest dokumentacją techniczną.', SANS(22), fill=SZARY)
+if KONC:
+    text((W // 2, H - 40), f'Plan poglądowy. Wymiary wnętrz orientacyjne (pomiar taśmą), uzgodnione z powierzchnią {num(POW_CEL)} m² wg księgi wieczystej.', SANS(22), fill=SZARY)
+else:
+    text((W // 2, H - 64), f'Wymiary orientacyjne, uzgodnione z powierzchnią {num(POW_CEL)} m²; pomiary taśmą z dokładnością ok. ±1–2 cm.', SANS(20), fill=SZARY)
+    text((W // 2, H - 30), 'Szkic poglądowy na podstawie pomiarów i zdjęć – nie jest dokumentacją techniczną.', SANS(22), fill=SZARY)
 
 img.save(OUT + '.jpg', quality=92)
 img.save(OUT + '.pdf', resolution=200)
