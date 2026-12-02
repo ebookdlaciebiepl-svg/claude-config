@@ -76,13 +76,15 @@ UMYWALKA = (WANNA[0] - 0.50, ls_b - 0.32, WANNA[0] - 0.08, ls_b)
 GRZEJNIK = (WANNA[0] - 0.55, 0.0, WANNA[0] - 0.05, 0.07)
 # kuchnia (zdjęcia): po prawej od drzwi zlew, kuchenka, kocioł; po lewej szafki + lodówka; stolik pod oknem
 KX1, KY0, KY1 = KUCHNIA[2], KUCHNIA[1], KUCHNIA[3]
-ZLEW = (KX1 - 0.80, KY0, KX1, KY0 + 0.60)
-KUCHENKA = (KX1 - 1.40, KY0, KX1 - 0.80, KY0 + 0.60)             # kuchenka gazowa 0,60 × 0,60
+# ciąg wzdłuż ściany od łazienki, od ściany okiennej: 0,05 · zlew 0,80 · 0,10 · kuchenka 0,60 · 0,10 · pralka 0,45 · reszta wolna
+ZLEW = (KX1 - 0.05 - 0.80, KY0, KX1 - 0.05, KY0 + 0.60)
+KUCHENKA = (ZLEW[0] - 0.10 - 0.60, KY0, ZLEW[0] - 0.10, KY0 + 0.60)  # kuchenka gazowa 0,60 × 0,60
 PRALKA = (KUCHENKA[0] - 0.10 - 0.45, KY0, KUCHENKA[0] - 0.10, KY0 + 0.60)  # pralka 0,45 × 0,60, 0,10 od kuchenki
-KOCIOL = (PRALKA[0], KY0, PRALKA[2], KY0 + 0.28)                 # kocioł gazowy wisi na ścianie dokładnie nad pralką
+KOCIOL = (XP + 0.05, KY0, XP + 0.45, KY0 + 0.28)                 # kocioł gazowy 0,40 na ścianie, 0,05 od ściany korytarza (nad pralką)
+WOLNE_KUCHNIA = PRALKA[0] - XP                                   # wolna ściana między pralką a ścianą korytarza
 SZAFKI = (XP + 0.10, KY1 - 0.60, KX1 - 0.95, KY1)
 LODOWKA = (KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1)
-STOLIK = (KX1 - 0.55, 2.55, KX1, 3.15)
+STOLIK = (KX1 - 0.55, 2.72, KX1, 3.32)
 
 W = H = 2400
 S = 160                  # px na metr
@@ -248,8 +250,17 @@ mebel(SZAFKI, 'szafki', fs=18)
 mebel(LODOWKA, 'lodówka', fs=17)
 mebel(STOLIK)
 text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
-text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
-text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
+# łańcuch wymiarowy ciągu kuchennego (od ściany korytarza do ściany okiennej)
+yc = KY0 + 0.70
+pkt = [XP, PRALKA[0], PRALKA[2], KUCHENKA[0], KUCHENKA[2], ZLEW[0], ZLEW[2], KX1]
+d.line([P(XP, yc), P(KX1, yc)], fill=SZARY, width=2)
+for xk in pkt:
+    x, y = P(xk, yc)
+    d.line([(x - 5, y + 5), (x + 5, y - 5)], fill=CZERN, width=2)
+for a_, b_, lbl in ((ZLEW[0], ZLEW[2], f'zlew {num(ZLEW[2] - ZLEW[0])}'), (KUCHENKA[0], KUCHENKA[2], f'kuchenka {num(KUCHENKA[2] - KUCHENKA[0])}'),
+                    (PRALKA[0], PRALKA[2], num(PRALKA[2] - PRALKA[0]))):
+    text(P((a_ + b_) / 2, yc + 0.09), lbl, SANS(15), fill=SZARY)
+text(P((XP + KX1) / 2, yc + 0.27), f'odstępy: {num(KX1 - ZLEW[2])} od okna · {num(ZLEW[0] - KUCHENKA[2])} · {num(KUCHENKA[0] - PRALKA[2])} · wolne {num(WOLNE_KUCHNIA)}', SANS(14), fill=SZARY)
 x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
 text((x, y - 8), 'kocioł', SANSB(12))
 text((x, y + 8), 'gazowy', SANSB(12))
@@ -282,7 +293,7 @@ def opis(cx, cy, nazwa, r_pole, wym, fs=38):
 
 opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], f'{xx_(sal_g, sal_d)} − szacht {xx_(sz_d, sz_g)}')
 opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], xx_(p1_g, p1_d))
-opis(2.72, 2.92, 'KUCHNIA', A['kuchnia'], xx_(ku_a, ku_b), fs=30)
+opis(2.45, 3.22, 'KUCHNIA', A['kuchnia'], xx_(ku_a, ku_b), fs=30)
 x, y = P(0.66, 2.35)
 for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), CZERN), (f'{num(A["korytarz"])} m²', SANSB(28), ZLOTO_T), (xx_(kor_s, kor_d), SANS(22), SZARY)]):
     text((x, y - 60 + i * 40), s, f, fill=c)
@@ -395,4 +406,4 @@ else:
 
 img.save(OUT + '.jpg', quality=92)
 img.save(OUT + '.pdf', resolution=200)
-print('k =', round(K_LIN, 5), {k: num(v) for k, v in A.items()}, 'suma', num(SUMA), '| cofnięcie', num(COFNIECIE), '| pokój 1 poza korytarzem o', num(WYSTAJE))
+print('wolne w kuchni', num(WOLNE_KUCHNIA), '| k =', round(K_LIN, 5), {k: num(v) for k, v in A.items()}, 'suma', num(SUMA), '| cofnięcie', num(COFNIECIE), '| pokój 1 poza korytarzem o', num(WYSTAJE))
