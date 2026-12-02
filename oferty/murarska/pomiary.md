@@ -9,7 +9,7 @@ Wymiary wnętrz w metrach (pomiary taśmą, orientacyjne).
 | Korytarz | dł. 4,25 (bez wnęki z szafą ok. 0,30 na końcu) × szer. 1,32; wysokość 2,42 | 5,61 m² |
 | Łazienka (kształt L) | dł. całk. 2,33; od wejścia część wąska 1,11 × 1,04, potem szersza 1,20 × 1,47 (przy wannie); ściana od klatki prosta, zwężenie przez szacht (rury gazowe) między łazienką a kuchnią | ok. 2,92 m² |
 | Kuchnia | od korytarza do okna 2,30 × szer. 2,94 | 6,76 m² |
-| Pokój 1 (drugi po lewej od wejścia) | od korytarza do okna 3,52 × wzdłuż korytarza 3,51 (za salonem); „przy oknie 2,16” – do wyjaśnienia | 12,36 m² |
+| Pokój 1 (drugi po lewej od wejścia) | od korytarza do okna 3,52 × wzdłuż korytarza 3,51 (za salonem); wysokość przy samym oknie 2,16 m (w pozostałej części 2,42) | 12,36 m² |
 | Pokój 2 (salon, pierwszy po lewej od wejścia, graniczy z klatką) | do okna 3,70 × ściana–ściana 4,23; wzdłuż ściany od korytarza/klatki (od ścianki działowej): węgarek 0,01, drzwi 0,70 (do 0,71), ściana do 1,13, wcięcie na szafę 1,79 (do 2,92), szacht ok. 1,33 × 0,67 wystający w pokój (ściana od klatki 3,03) | 15,65 − 0,89 = 14,76 m² |
 | **Razem** | | **ok. 42,4 m²** (42,41 wg pomiarów; wg księgi wieczystej 42,00 m²) |
 
