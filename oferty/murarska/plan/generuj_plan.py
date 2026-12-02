@@ -13,40 +13,45 @@ OUT = os.path.join(HERE, 'plan-mieszkania-szkic')
 WYSOKOSC = 2.42
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
 DZ = 0.10                # ściany działowe (od właściciela)
-COFNIECIE = 3.30         # o ile salon zaczyna się przed linią wejścia (ok.)
+TW = 0.24                # ściana wejściowa: lico ścianki działowej → klatka = 2,90 − 1,81 = 1,09 = PDZ + TW
+PDZ = 0.85               # lico ścianki salon/pokój 1 od strony salonu (drzwi salonu 0,10–0,80, ścianka 0,20, drzwi pokoju 1 1,00–1,80)
 
 KORYTARZ = (0.0, 0.0, 1.32, 4.25)                               # x0, y0, x1, y1
 XL = -DZ - 3.52                                                 # wspólne lico ściany okiennej lewej elewacji
-SALON = (XL, -COFNIECIE, -DZ, -COFNIECIE + 4.24)                # część przy korytarzu (wnętrze 3,52 od okna)
-SALON_USKOK = (-DZ, -COFNIECIE, XL + 3.70, -DZ)                 # ZAŁOŻENIE: salon 3,70 – o 0,18 głębszy przy klatce
-POKOJ1 = (XL, SALON[3] + DZ, -DZ, SALON[3] + DZ + 3.60)         # 3,52 do okna × 3,60 wzdłuż korytarza (do potw.)
-WNEKA = (SALON_USKOK[2] - 0.71, SALON[1], SALON_USKOK[2], SALON[1] + 2.90)  # ZAŁOŻENIE: wnęka z szafą 2,90 × 0,71
+XU = XL + 3.70                                                  # lico salonu od strony klatki (salon 3,70 do okna)
+SALON = (XL, PDZ - 4.24, -DZ, PDZ)                              # 4,24 wzdłuż korytarza; część przy korytarzu 3,52 od okna
+SALON_USKOK = (-DZ, SALON[1], XU, -TW)                          # ORIENTACYJNIE: salon o 0,18 głębszy przy klatce
+COFNIECIE = -SALON[1]                                           # wynika z drzwi i 4,24 (właściciel podawał ok. 3,30)
+POKOJ1 = (XL, PDZ + DZ, -DZ, PDZ + DZ + 3.51)                   # 3,52 do okna × 3,51 wzdłuż korytarza
+SZAFA_SALON = (XU - 0.67, -TW - 1.81, XU, -TW)                  # szafa (mebel) plecami do klatki: od ściany wejściowej 1,81 (2,90 od ścianki działowej)
+SZACHT_SALON = (XU - 0.67, SALON[1], XU, SZAFA_SALON[1])        # ORIENTACYJNIE: szacht 1,34 × 0,67 w narożniku – ściana od klatki 3,03
 XP = 1.32 + DZ                                                  # lico prawych pomieszczeń
-LAZ_WASKA = (XP, 0.43, XP + 1.11, 1.47)                         # 1,11 × 1,04
+LAZ_WASKA = (XP, 0.0, XP + 1.11, 1.04)                          # 1,11 × 1,04 – od wejścia; ściana od klatki prosta
+SZACHT = (XP, 1.04, XP + 1.11, 1.47)                            # szacht (rury gazowe) między łazienką a kuchnią
 XR = XP + 2.31                                                  # wspólne lico ściany okiennej prawej elewacji (kuchnia 2,30 – różnicę 0,01 pomijamy)
-LAZ_SZEROKA = (XP + 1.11, 0.0, XR, 1.47)                        # 1,20 × 1,47; ZAŁOŻENIE: rozszerzenie w stronę wejścia
+LAZ_SZEROKA = (XP + 1.11, 0.0, XR, 1.47)                        # 1,20 × 1,47 – rozszerzenie w stronę kuchni
 KUCHNIA = (XP, 1.47 + DZ, XR, 1.47 + DZ + 2.94)
-SZAFA_KOR = (0.0, 3.65, 1.32, 4.25)                             # ZAŁOŻENIE: zabudowa na końcu korytarza, gł. ok. 0,60
+SZAFA_KOR = (0.0, 3.65, 1.32, 4.25)                             # zabudowa na końcu korytarza (zdjęcie), gł. ok. 0,60
 
 # drzwi: (oś ściany 'x'|'y', lico ściany od strony korytarza, grubość ze znakiem (w stronę pomieszczenia),
 #         od, do, zawias 'a'|'b' (mniejsza/większa współrzędna), czy położenie pewne)
 DRZWI = [
     ('y', 0.0, -ZEWN, 0.26, 1.06, 'a', True),                   # wejście 0,80 – otwierane do korytarza
-    ('x', 0.0, -DZ, 0.14, 0.84, 'b', True),                     # salon 0,70 – tuż przy wejściu
-    ('x', 0.0, -DZ, 1.10, 1.90, 'b', False),                    # pokój 1 0,80 – naprzeciw łazienki (zdjęcia)
-    ('x', 1.32, DZ, 0.45, 1.05, 'a', True),                     # łazienka 0,60
-    ('x', 1.32, DZ, 2.85, 3.65, 'b', False),                    # kuchnia 0,80 – drzwi z matową szybą przed szafą
+    ('x', 0.0, -DZ, 0.10, 0.80, 'b', True),                     # salon 0,70 – 0,10 od wejścia, skrzydło na ściankę działową
+    ('x', 0.0, -DZ, 1.00, 1.80, 'a', True),                     # pokój 1 0,80 – za ścianką 0,20, skrzydło na ściankę działową
+    ('x', 1.32, DZ, 0.10, 0.70, 'a', True),                     # łazienka 0,60 – do środka, na ścianę od klatki
+    ('x', 1.42, -DZ, 2.80, 3.60, 'b', True),                    # kuchnia 0,80 – otwierana NA korytarz, w stronę końca korytarza
 ]
 # okna: (x lica wewn., y0, y1, zewnątrz +1/-1, czy założenie)
 OKNA = [
     (SALON[0], SALON[1], SALON[3], -1, False),                  # salon 4,24, parapet 0,91
     (POKOJ1[0], POKOJ1[1], POKOJ1[3], -1, False),               # pokój 1 3,52, parapet 0,91
     (LAZ_SZEROKA[2], 1.47 - 0.10 - 0.80, 1.47 - 0.10, +1, False),  # łazienka ok. 0,80 (zdjęcie)
-    (KUCHNIA[2], KUCHNIA[1] + 0.10, KUCHNIA[1] + 2.10, +1, True),  # kuchnia 2,00 – bliżej zlewu (zdjęcia)
+    (KUCHNIA[2], KUCHNIA[1] + 0.36 + 0.04, KUCHNIA[1] + 0.40 + 2.00, +1, False),  # kuchnia 2,00: 0,36 od ściany łazienki, 0,50 od lewej (+0,04 ościeża z każdej strony)
 ]
 # łazienka (zdjęcie od drzwi): wanna wzdłuż ściany z oknem, WC i umywalka przy lewej ścianie, grzejnik po prawej
 WANNA = (LAZ_SZEROKA[2] - 0.70, 0.0, LAZ_SZEROKA[2], 1.47)
-WC = (LAZ_WASKA[0] + 0.55, 1.47 - 0.62, LAZ_WASKA[0] + 0.93, 1.47)
+WC = (LAZ_WASKA[0] + 0.55, 1.04 - 0.62, LAZ_WASKA[0] + 0.93, 1.04)
 UMYWALKA = (WANNA[0] - 0.50, 1.47 - 0.32, WANNA[0] - 0.08, 1.47)
 GRZEJNIK = (WANNA[0] - 0.55, 0.0, WANNA[0] - 0.05, 0.07)
 # kuchnia (zdjęcia): po prawej od drzwi zlew, kuchenka, kocioł; po lewej szafki + lodówka; stolik pod oknem
@@ -115,9 +120,14 @@ for r in POMIESZCZENIA:
     rect(r, fill=CZERN, grow=ZEWN)
 for r in POMIESZCZENIA:
     rect(r, fill=TLO)
-NIEZNANY = (XP, 0.0, LAZ_SZEROKA[0], 0.43 - DZ)                 # nieokreślone miejsce przy łazience
-rect(NIEZNANY, fill=(226, 220, 210))
-rect((0.0, -3.0, 1.32, -ZEWN), fill=TLO)                        # klatka schodowa (poza mieszkaniem)
+rect((XU + 0.20, -3.0, 1.32, -TW), fill=TLO)                    # klatka schodowa (poza mieszkaniem)
+rect(SZACHT, fill=(214, 207, 196))
+for i in range(-4, 10):                                         # kreskowanie szachtu (45°)
+    x0 = SZACHT[0] + i * 0.12
+    xa, xb = max(x0, SZACHT[0]), min(x0 + 0.43, SZACHT[2])
+    if xa < xb:
+        d.line([P(xa, SZACHT[1] + xa - x0), P(xb, SZACHT[1] + xb - x0)], fill=SZARY, width=2)
+rect(SZACHT, outline=CZERN, width=3)
 
 # 2) okna: przerwa w ścianie + podwójna linia (czerwona = położenie orientacyjne)
 for x, y0, y1, out, zal in OKNA:
@@ -151,13 +161,24 @@ for os_, c, g, a, b, zaw, pewne in DRZWI:
     d.line([hinge, leaf], fill=CZERN, width=6)
 
 # 4) wyposażenie
-rect(WNEKA, fill=TLO)
-mebel((WNEKA[0] + 0.05, WNEKA[1] + 0.05, WNEKA[2] - 0.05, WNEKA[3] - 0.05), krzyz=True)
-text(srodek(WNEKA), 'SZAFA', SANSB(18), fill=SZARY)
-dashed_rect(WNEKA)
 dashed_rect(SALON_USKOK)
+mebel(SZAFA_SALON, krzyz=True)
+x, y = srodek(SZAFA_SALON)
+d.rectangle([x - 34, y - 26, x + 34, y + 24], fill=MEBEL)
+text((x, y - 12), 'szafa', SANSB(18), fill=SZARY)
+text((x, y + 12), '1,81', SANS(16), fill=SZARY)
+rect(SZACHT_SALON, fill=(214, 207, 196))
+for i in range(-14, 8):                                         # kreskowanie (45°)
+    x0 = SZACHT_SALON[0] + i * 0.12
+    h = SZACHT_SALON[3] - SZACHT_SALON[1]
+    xa, xb = max(x0, SZACHT_SALON[0]), min(x0 + h, SZACHT_SALON[2])
+    if xa < xb:
+        d.line([P(xa, SZACHT_SALON[1] + xa - x0), P(xb, SZACHT_SALON[1] + xb - x0)], fill=SZARY, width=2)
+rect(SZACHT_SALON, outline=CZERN, width=3)
+dashed_rect(SZACHT_SALON)
+text(P(SZACHT_SALON[0] - 0.08, -2.62), 'szacht (prawdopodobnie)', SANSB(20), fill=SZARY, anchor='rm')
+text(P(SZACHT_SALON[0] - 0.08, -2.82), '1,34 × 0,67', SANS(20), fill=SZARY, anchor='rm')
 mebel(SZAFA_KOR, 'szafa')
-dashed_rect(SZAFA_KOR)
 # łazienka
 rect(WANNA, fill=MEBEL, outline=CZERN, width=3)
 rect((WANNA[0] + 0.07, WANNA[1] + 0.08, WANNA[2] - 0.07, WANNA[3] - 0.08), outline=SZARY, width=2)
@@ -173,7 +194,7 @@ d.rectangle([x0 + 2, ytop + round(0.17 * S) + 2, x1 - 2, ytop + round(0.17 * S) 
 text((round((x0 + x1) / 2), P(0, WC[1])[1] + 16), 'WC', SANSB(16), fill=SZARY)
 mebel(UMYWALKA)
 d.ellipse([P(UMYWALKA[0] + 0.06, UMYWALKA[3] - 0.04), P(UMYWALKA[2] - 0.06, UMYWALKA[1] + 0.05)], outline=SZARY, width=2)
-text((srodek(UMYWALKA)[0], P(0, UMYWALKA[1])[1] + 14), 'umywalka', SANS(15), fill=SZARY)
+text((srodek(UMYWALKA)[0] + 10, P(0, UMYWALKA[1])[1] + 14), 'umywalka', SANS(15), fill=SZARY)
 rect(GRZEJNIK, fill=SZARY)
 text((srodek(GRZEJNIK)[0], P(0, GRZEJNIK[3])[1] - 13), 'grzejnik', SANS(15), fill=SZARY)
 # kuchnia
@@ -198,14 +219,14 @@ text(P((KOCIOL[0] + KOCIOL[2]) / 2, KOCIOL[3] + 0.11), 'gazowy', SANS(15), fill=
 # powierzchnie liczone z pomiarów właściciela (nie z geometrii szkicu)
 A = {
     'korytarz': 1.32 * 4.25,
-    'salon': 3.70 * 4.24 - 2.90 * 0.71,
-    'pokój 1': 3.52 * 3.60,
+    'salon': 3.70 * 4.24 - 1.34 * 0.67,
+    'pokój 1': 3.52 * 3.51,
     'łazienka': 1.11 * 1.04 + 1.20 * 1.47,
     'kuchnia': 2.30 * 2.94,
 }
 SUMA = sum(A.values())
-assert abs(SUMA - 41.6) < 0.05, SUMA
-assert abs(A['salon'] - 13.63) < 0.01 and abs(A['pokój 1'] - 12.67) < 0.01 and abs(A['łazienka'] - 2.92) < 0.01
+assert abs(SUMA - 42.44) < 0.01, SUMA
+assert abs(A['salon'] - 14.79) < 0.01 and abs(A['pokój 1'] - 12.36) < 0.01 and abs(A['łazienka'] - 2.92) < 0.01
 WYSTAJE = POKOJ1[3] - KORYTARZ[3]                # o ile pokój 1 wychodzi poza koniec korytarza
 
 def opis(cx, cy, nazwa, r_pole, wym, fs=38):
@@ -214,9 +235,8 @@ def opis(cx, cy, nazwa, r_pole, wym, fs=38):
     text((x, y + 2), f'{num(r_pole)} m²', SANSB(fs - 4), fill=ZLOTO_T)
     text((x, y + 48), wym, SANS(26), fill=SZARY)
 
-opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], '3,70 × 4,24 − wnęka 2,90 × 0,71')
-opis(-1.85, 2.95, 'POKÓJ 1', A['pokój 1'], '3,52 × 3,60')
-text(P(-1.85, 2.95 - 0.55), '(do potwierdzenia: 3,60 wzdłuż korytarza)', SANS(22), fill=ZALOZ)
+opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], '3,70 × 4,24 − szacht 1,34 × 0,67')
+opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], '3,52 × 3,51')
 opis(2.72, 2.92, 'KUCHNIA', A['kuchnia'], '2,30 × 2,94', fs=30)
 x, y = P(0.66, 2.35)
 for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), CZERN), (f'{num(A["korytarz"])} m²', SANSB(28), ZLOTO_T), ('1,32 × 4,25', SANS(22), SZARY)]):
@@ -224,7 +244,9 @@ for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), 
 x, y = P(1.85, -0.62)
 text((x, y), 'ŁAZIENKA', SANSB(26), anchor='lm')
 text((x + 150, y), f'{num(A["łazienka"])} m²', SANSB(26), fill=ZLOTO_T, anchor='lm')
-text(P((NIEZNANY[0] + NIEZNANY[2]) / 2 + 0.2, 0.17), '?', SANSB(28), fill=SZARY)
+x, y = srodek(SZACHT)
+d.rectangle([x - 42, y - 13, x + 42, y + 13], fill=(214, 207, 196))
+text((x, y), 'szacht', SANSB(18))
 text(P(1.85, -0.85), 'kształt L: 1,11 × 1,04 + 1,20 × 1,47', SANS(22), fill=SZARY, anchor='lm')
 text(P(1.85, -1.05), 'szer. okna w łazience ok. 0,80', SANS(22), fill=SZARY, anchor='lm')
 
@@ -254,31 +276,25 @@ YT = POKOJ1[3]
 wymiar((POKOJ1[0], YT), (POKOJ1[2], YT), '3,52', -100, False)
 wymiar((KORYTARZ[0], YT), (KORYTARZ[2], YT), '1,32', -100, False)
 wymiar((KUCHNIA[0], YT), (KUCHNIA[2], YT), '2,30', -100, False)
-wymiar((SALON[0], POKOJ1[1]), (SALON[0], POKOJ1[3]), '3,60', -110, True)
+wymiar((SALON[0], POKOJ1[1]), (SALON[0], POKOJ1[3]), '3,51', -110, True)
 wymiar((SALON[0], SALON[1]), (SALON[0], SALON[3]), '4,24', -110, True)
 wymiar((LAZ_SZEROKA[2], 0.0), (LAZ_SZEROKA[2], 1.47), '1,47', 115, True)
 wymiar((LAZ_SZEROKA[2], KUCHNIA[1]), (LAZ_SZEROKA[2], KUCHNIA[3]), '2,94', 115, True)
-wymiar((SALON[0], SALON[1]), (SALON_USKOK[2], SALON[1]), '3,70', 100, False)
+wymiar((SALON[0], SALON[1]), (SZACHT_SALON[0], SALON[1]), '3,03', 70, False)
+wymiar((SALON[0], SALON[1]), (SALON_USKOK[2], SALON[1]), '3,70 (salon do okna)', 140, False, fs=26)
 wymiar((1.32, -COFNIECIE), (1.32, 0.0), f'ok. {num(COFNIECIE)}', 40, True, fs=26)
 
 # 7) wejście, klatka schodowa
 x, y = P(0.66, -ZEWN)
 d.polygon([(x, y + 14), (x - 22, y + 54), (x + 22, y + 54)], fill=ZLOTO)
 d.line([(x, y + 54), (x, y + 110)], fill=ZLOTO, width=8)
-text((x, y + 140), 'WEJŚCIE', SANSB(30))
-text((x, y + 190), 'klatka', SANS(28), fill=SZARY)
-text((x, y + 226), 'schodowa', SANS(28), fill=SZARY)
+text((x + 22, y + 140), 'WEJŚCIE', SANSB(30))
+text((x + 22, y + 190), 'klatka', SANS(28), fill=SZARY)
+text((x + 22, y + 226), 'schodowa', SANS(28), fill=SZARY)
 
 # 8) znaczniki założeń (numery jak w legendzie)
-znacznik(P((WNEKA[0] + WNEKA[2]) / 2, WNEKA[3] - 0.30), 1)
-znacznik(P(LAZ_SZEROKA[0] + 0.25, -0.40), 2)
-znacznik(P(NIEZNANY[0] + 0.25, 0.17), 3)
-znacznik(P(-0.45, 2.15), 4)
-znacznik(P(XP + 0.30, 2.62), 4)
-znacznik((P(1.32, 0)[0] + 64, P(0, -COFNIECIE / 2)[1] + 150), 5)
-znacznik(P((SALON_USKOK[0] + SALON_USKOK[2]) / 2 - 0.35, -0.25), 8)
-znacznik(P(1.12, 3.95), 6)
-znacznik((P(KUCHNIA[2], 0)[0] + 66, srodek((0, OKNA[3][1], 0, OKNA[3][2]))[1]), 7)
+znacznik(P(SZACHT_SALON[0] - 0.30, -3.10), 1)
+znacznik((P(1.32, 0)[0] + 64, P(0, -COFNIECIE / 2)[1] + 150), 2)
 
 # 9) tytuł
 text((W // 2, 92), 'Mieszkanie – ul. Murarska, Wrocław · SZKIC do weryfikacji', SERIF(64))
@@ -303,19 +319,13 @@ d.rectangle([LX, yy - 9, LX + 70, yy + 9], fill=CZERN)
 text((LX + 90, yy), f'ściany: działowe {num(DZ)} m; zewnętrzne – grubość poglądowa', SANS(23), anchor='lm')
 yy = LY + 180
 dashed((LX, yy), (LX + 70, yy), ZALOZ, 5, 14, 8)
-text((LX + 90, yy), 'do potwierdzenia (czerwone: okno i łuki drzwi – położenie orientacyjne):', SANSB(23), fill=ZALOZ, anchor='lm')
+text((LX + 90, yy), 'orientacyjne (do sprawdzenia na miejscu):', SANSB(23), fill=ZALOZ, anchor='lm')
 zal = [
-    '1  wnęka z szafą 2,90 × 0,71 – w salonie przy klatce',
-    '2  łazienka: rozszerzenie przy wannie w stronę wejścia',
-    '3  przestrzeń między korytarzem a łazienką (?)',
-    '4  drzwi pokoju 1 (naprzeciw łazienki) i kuchni',
-    f'5  cofnięcie salonu ok. {num(COFNIECIE)} (wymiar orientacyjny)',
-    f'6  szafa na końcu korytarza; pokój 1 dłuższy o ok. {num(WYSTAJE)}',
-    '7  okno w kuchni bliżej zlewu; sprzęty wg zdjęć',
-    '8  uskok salonu 0,18 przy klatce (salon 3,70, pokój 1 3,52)',
+    '1  szacht w narożniku salonu (prawdopodobnie) i uskok salonu 0,18 przy klatce',
+    f'2  cofnięcie salonu ok. {num(COFNIECIE)} (podano ok. 3,30)',
 ]
 for i, s in enumerate(zal):
-    cx_, cy_ = LX + 18 + (i // 4) * 1080, LY + 224 + (i % 4) * 38
+    cx_, cy_ = LX + 18, LY + 224 + i * 38
     znacznik((cx_, cy_), s[0], r=15)
     text((cx_ + 28, cy_), s[3:], SANS(22), anchor='lm')
 sx, sy = W - 140 - S, LY + 2
