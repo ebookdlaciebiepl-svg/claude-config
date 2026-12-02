@@ -76,12 +76,13 @@ UMYWALKA = (WANNA[0] - 0.50, ls_b - 0.32, WANNA[0] - 0.08, ls_b)
 GRZEJNIK = (WANNA[0] - 0.55, 0.0, WANNA[0] - 0.05, 0.07)
 # kuchnia (zdjęcia): po prawej od drzwi zlew, kuchenka, kocioł; po lewej szafki + lodówka; stolik pod oknem
 KX1, KY0, KY1 = KUCHNIA[2], KUCHNIA[1], KUCHNIA[3]
-# ciąg wzdłuż ściany od łazienki, od ściany okiennej: 0,05 · zlew 0,80 · 0,10 · kuchenka 0,60 · 0,10 · pralka 0,45 · reszta wolna
-ZLEW = (KX1 - 0.05 - 0.80, KY0, KX1 - 0.05, KY0 + 0.60)
+# ciąg wzdłuż ściany od łazienki, od ściany okiennej: 0,20 (parapet) · zlew 0,80 · 0,10 · kuchenka 0,60 · 0,10 · pralka 0,45 · reszta wolna
+ZLEW = (KX1 - 0.20 - 0.80, KY0, KX1 - 0.20, KY0 + 0.60)
 KUCHENKA = (ZLEW[0] - 0.10 - 0.60, KY0, ZLEW[0] - 0.10, KY0 + 0.60)  # kuchenka gazowa 0,60 × 0,60
 PRALKA = (KUCHENKA[0] - 0.10 - 0.45, KY0, KUCHENKA[0] - 0.10, KY0 + 0.60)  # pralka 0,45 × 0,60, 0,10 od kuchenki
 KOCIOL = (XP + 0.05, KY0, XP + 0.45, KY0 + 0.28)                 # kocioł gazowy 0,40 na ścianie, 0,05 od ściany korytarza (nad pralką)
 WOLNE_KUCHNIA = PRALKA[0] - XP                                   # wolna ściana między pralką a ścianą korytarza
+assert WOLNE_KUCHNIA >= 0, WOLNE_KUCHNIA                         # ciąg mieści się w kuchni
 SZAFKI = (XP + 0.10, KY1 - 0.60, KX1 - 0.95, KY1)
 LODOWKA = (KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1)
 STOLIK = (KX1 - 0.55, 2.72, KX1, 3.32)
