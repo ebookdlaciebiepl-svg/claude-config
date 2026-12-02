@@ -1,7 +1,8 @@
 # Szkic rzutu mieszkania – ul. Murarska (wersja robocza do weryfikacji przez właściciela).
-# Użycie: python3 -I generuj_plan.py [szkic|koncowy]
-#   szkic   -> plan-mieszkania-szkic.jpg/.pdf (z oznaczeniami do weryfikacji)
-#   koncowy -> plan-mieszkania.jpg/.pdf (wersja do ogłoszenia)
+# Użycie: python3 -I generuj_plan.py [szkic|koncowy|bez_mebli]
+#   szkic     -> plan-mieszkania-szkic.jpg/.pdf (z oznaczeniami do weryfikacji)
+#   koncowy   -> plan-mieszkania.jpg/.pdf (wersja do ogłoszenia)
+#   bez_mebli -> plan-mieszkania-bez-mebli.jpg/.pdf (wersja do ogłoszenia, bez mebli i wyposażenia)
 # Układ współrzędnych w metrach (wymiary wnętrz), x w prawo, y w górę; linia drzwi wejściowych y=0.
 # Pomieszczenia rozsunięte o grubość ścian działowych. Po odpowiedziach właściciela poprawiaj sekcję PARAMETRY.
 import math
@@ -14,9 +15,10 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', '..', '..', 'assets', 'fonty')
 TRYB = sys.argv[1] if len(sys.argv) > 1 else 'szkic'
-assert TRYB in ('szkic', 'koncowy'), TRYB
-KONC = TRYB == 'koncowy'
-OUT = os.path.join(HERE, 'plan-mieszkania' if KONC else 'plan-mieszkania-szkic')
+assert TRYB in ('szkic', 'koncowy', 'bez_mebli'), TRYB
+KONC = TRYB != 'szkic'
+MEBLE = TRYB != 'bez_mebli'
+OUT = os.path.join(HERE, {'szkic': 'plan-mieszkania-szkic', 'koncowy': 'plan-mieszkania', 'bez_mebli': 'plan-mieszkania-bez-mebli'}[TRYB])
 WYSOKOSC = 2.42
 WYS_OKNO = 2.16          # wysokość mieszkania przy samym oknie (pomiar właściciela)
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
@@ -198,11 +200,6 @@ for os_, c, g, a, b, zaw, pewne in DRZWI:
 # 4) wyposażenie
 if not KONC:
     dashed_rect(SALON_USKOK)
-mebel(SZAFA_SALON, krzyz=True)
-x, y = srodek(SZAFA_SALON)
-d.rectangle([x - 34, y - 26, x + 34, y + 24], fill=MEBEL)
-text((x, y - 12), 'szafa', SANSB(18), fill=SZARY)
-text((x, y + 12), num(szafa), SANS(16), fill=SZARY)
 rect(SZACHT_SALON, fill=(214, 207, 196))
 for i in range(-14, 8):                                         # kreskowanie (45°)
     x0 = SZACHT_SALON[0] + i * 0.12
@@ -212,51 +209,58 @@ for i in range(-14, 8):                                         # kreskowanie (4
         d.line([P(xa, SZACHT_SALON[1] + xa - x0), P(xb, SZACHT_SALON[1] + xb - x0)], fill=SZARY, width=2)
 rect(SZACHT_SALON, outline=CZERN, width=3)
 etykieta_szachtu(SZACHT_SALON, xx_(sz_d, sz_g))
-mebel(SZAFA_KOR)
-x, y = srodek(SZAFA_KOR)
-text((x, y - 9), 'wnęka/szafa', SANSB(14), fill=SZARY)
+if MEBLE:                                                       # meble i wyposażenie (bez nich w wariancie bez_mebli)
+    mebel(SZAFA_SALON, krzyz=True)
+    x, y = srodek(SZAFA_SALON)
+    d.rectangle([x - 34, y - 26, x + 34, y + 24], fill=MEBEL)
+    text((x, y - 12), 'szafa', SANSB(18), fill=SZARY)
+    text((x, y + 12), num(szafa), SANS(16), fill=SZARY)
+    mebel(SZAFA_KOR)
+    d.line([P(SZAFA_KOR[0], kor_d), P(SZAFA_KOR[2], kor_d)], fill=CZERN, width=5)   # front zabudowy (drzwiczki)
+    # łazienka
+    rect(WANNA, fill=MEBEL, outline=CZERN, width=3)
+    rect((WANNA[0] + 0.07, WANNA[1] + 0.08, WANNA[2] - 0.07, WANNA[3] - 0.08), outline=SZARY, width=2)
+    cx, cy = P((WANNA[0] + WANNA[2]) / 2, WANNA[3] - 0.25)
+    d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], outline=SZARY, width=2)
+    text(srodek(WANNA), 'wanna', SANSB(17), fill=SZARY)
+    rect(WC, fill=MEBEL, outline=SZARY, width=3)                    # zbiornik + miska
+    x0, ytop = P(WC[0], WC[3])[0], P(0, WC[3])[1]
+    x1 = P(WC[2], 0)[0]
+    d.rectangle([x0, ytop, x1, ytop + round(0.17 * S)], fill=MEBEL, outline=SZARY, width=3)
+    d.ellipse([x0 + 5, ytop + round(0.17 * S), x1 - 5, P(0, WC[1])[1]], fill=MEBEL, outline=SZARY, width=3)
+    d.rectangle([x0 + 2, ytop + round(0.17 * S) + 2, x1 - 2, ytop + round(0.17 * S) + 4], fill=SZARY)
+    text((round((x0 + x1) / 2), P(0, WC[1])[1] + 16), 'WC', SANSB(16), fill=SZARY)
+    mebel(UMYWALKA)
+    d.ellipse([P(UMYWALKA[0] + 0.06, UMYWALKA[3] - 0.04), P(UMYWALKA[2] - 0.06, UMYWALKA[1] + 0.05)], outline=SZARY, width=2)
+    text((srodek(UMYWALKA)[0] + 10, P(0, UMYWALKA[1])[1] + 14), 'umywalka', SANS(15), fill=SZARY)
+    rect(GRZEJNIK, fill=SZARY)
+    text((srodek(GRZEJNIK)[0], P(0, GRZEJNIK[3])[1] - 13), 'grzejnik', SANS(15), fill=SZARY)
+    # kuchnia
+    mebel(ZLEW)
+    for k in (0, 1):                                                # zlewozmywak dwukomorowy
+        zx = ZLEW[0] + 0.06 + k * 0.36
+        rect((zx, ZLEW[1] + 0.12, zx + 0.30, ZLEW[3] - 0.08), outline=SZARY, width=2)
+    mebel(KUCHENKA)
+    for dx, dy in ((0.16, 0.17), (0.44, 0.17), (0.16, 0.43), (0.44, 0.43)):
+        x, y = P(KUCHENKA[0] + dx, KUCHENKA[1] + dy)
+        d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=SZARY, width=2)
+    mebel(PRALKA)
+    text(P((PRALKA[0] + PRALKA[2]) / 2, PRALKA[1] + 0.44), 'pralka', SANSB(15), fill=SZARY)
+    rect(KOCIOL, fill=(228, 222, 210))
+    dashed_rect(KOCIOL, CZERN, 3)
+    mebel(SZAFKI, 'szafki', fs=18)
+    mebel(LODOWKA, 'lodówka', fs=17)
+    mebel(STOLIK)
+    text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
+    text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
+    text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
+    x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
+    text((x, y - 8), 'kocioł', SANSB(12))
+    text((x, y + 8), 'gazowy', SANSB(12))
+rect(SZACHT_SALON, outline=CZERN, width=3)                      # krawędź szachtu nad obrysem szafy
+x, y = srodek(SZAFA_KOR)                                        # wnęka w korytarzu – podpis w obu wariantach
+text((x, y - 9), 'wnęka/szafa' if MEBLE else 'wnęka', SANSB(14), fill=SZARY)
 text((x, y + 9), '0,80 × 0,30', SANS(14), fill=SZARY)
-d.line([P(SZAFA_KOR[0], kor_d), P(SZAFA_KOR[2], kor_d)], fill=CZERN, width=5)   # front zabudowy (drzwiczki)
-# łazienka
-rect(WANNA, fill=MEBEL, outline=CZERN, width=3)
-rect((WANNA[0] + 0.07, WANNA[1] + 0.08, WANNA[2] - 0.07, WANNA[3] - 0.08), outline=SZARY, width=2)
-cx, cy = P((WANNA[0] + WANNA[2]) / 2, WANNA[3] - 0.25)
-d.ellipse([cx - 7, cy - 7, cx + 7, cy + 7], outline=SZARY, width=2)
-text(srodek(WANNA), 'wanna', SANSB(17), fill=SZARY)
-rect(WC, fill=MEBEL, outline=SZARY, width=3)                    # zbiornik + miska
-x0, ytop = P(WC[0], WC[3])[0], P(0, WC[3])[1]
-x1 = P(WC[2], 0)[0]
-d.rectangle([x0, ytop, x1, ytop + round(0.17 * S)], fill=MEBEL, outline=SZARY, width=3)
-d.ellipse([x0 + 5, ytop + round(0.17 * S), x1 - 5, P(0, WC[1])[1]], fill=MEBEL, outline=SZARY, width=3)
-d.rectangle([x0 + 2, ytop + round(0.17 * S) + 2, x1 - 2, ytop + round(0.17 * S) + 4], fill=SZARY)
-text((round((x0 + x1) / 2), P(0, WC[1])[1] + 16), 'WC', SANSB(16), fill=SZARY)
-mebel(UMYWALKA)
-d.ellipse([P(UMYWALKA[0] + 0.06, UMYWALKA[3] - 0.04), P(UMYWALKA[2] - 0.06, UMYWALKA[1] + 0.05)], outline=SZARY, width=2)
-text((srodek(UMYWALKA)[0] + 10, P(0, UMYWALKA[1])[1] + 14), 'umywalka', SANS(15), fill=SZARY)
-rect(GRZEJNIK, fill=SZARY)
-text((srodek(GRZEJNIK)[0], P(0, GRZEJNIK[3])[1] - 13), 'grzejnik', SANS(15), fill=SZARY)
-# kuchnia
-mebel(ZLEW)
-for k in (0, 1):                                                # zlewozmywak dwukomorowy
-    zx = ZLEW[0] + 0.06 + k * 0.36
-    rect((zx, ZLEW[1] + 0.12, zx + 0.30, ZLEW[3] - 0.08), outline=SZARY, width=2)
-mebel(KUCHENKA)
-for dx, dy in ((0.16, 0.17), (0.44, 0.17), (0.16, 0.43), (0.44, 0.43)):
-    x, y = P(KUCHENKA[0] + dx, KUCHENKA[1] + dy)
-    d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=SZARY, width=2)
-mebel(PRALKA)
-text(P((PRALKA[0] + PRALKA[2]) / 2, PRALKA[1] + 0.44), 'pralka', SANSB(15), fill=SZARY)
-rect(KOCIOL, fill=(228, 222, 210))
-dashed_rect(KOCIOL, CZERN, 3)
-mebel(SZAFKI, 'szafki', fs=18)
-mebel(LODOWKA, 'lodówka', fs=17)
-mebel(STOLIK)
-text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
-text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
-text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
-x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
-text((x, y - 8), 'kocioł', SANSB(12))
-text((x, y + 8), 'gazowy', SANSB(12))
 
 # 5) powierzchnie i opisy
 def powierzchnie(w):
