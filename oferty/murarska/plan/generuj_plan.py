@@ -251,17 +251,8 @@ mebel(SZAFKI, 'szafki', fs=18)
 mebel(LODOWKA, 'lodówka', fs=17)
 mebel(STOLIK)
 text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
-# łańcuch wymiarowy ciągu kuchennego (od ściany korytarza do ściany okiennej)
-yc = KY0 + 0.70
-pkt = [XP, PRALKA[0], PRALKA[2], KUCHENKA[0], KUCHENKA[2], ZLEW[0], ZLEW[2], KX1]
-d.line([P(XP, yc), P(KX1, yc)], fill=SZARY, width=2)
-for xk in pkt:
-    x, y = P(xk, yc)
-    d.line([(x - 5, y + 5), (x + 5, y - 5)], fill=CZERN, width=2)
-for a_, b_, lbl in ((ZLEW[0], ZLEW[2], f'zlew {num(ZLEW[2] - ZLEW[0])}'), (KUCHENKA[0], KUCHENKA[2], f'kuchenka {num(KUCHENKA[2] - KUCHENKA[0])}'),
-                    (PRALKA[0], PRALKA[2], num(PRALKA[2] - PRALKA[0]))):
-    text(P((a_ + b_) / 2, yc + 0.09), lbl, SANS(15), fill=SZARY)
-text(P((XP + KX1) / 2, yc + 0.27), f'odstępy: {num(KX1 - ZLEW[2])} od okna · {num(ZLEW[0] - KUCHENKA[2])} · {num(KUCHENKA[0] - PRALKA[2])} · wolne {num(WOLNE_KUCHNIA)}', SANS(14), fill=SZARY)
+text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
+text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
 x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
 text((x, y - 8), 'kocioł', SANSB(12))
 text((x, y + 8), 'gazowy', SANSB(12))
