@@ -78,7 +78,8 @@ GRZEJNIK = (WANNA[0] - 0.55, 0.0, WANNA[0] - 0.05, 0.07)
 KX1, KY0, KY1 = KUCHNIA[2], KUCHNIA[1], KUCHNIA[3]
 ZLEW = (KX1 - 0.80, KY0, KX1, KY0 + 0.60)
 KUCHENKA = (KX1 - 1.35, KY0, KX1 - 0.80, KY0 + 0.60)
-KOCIOL = (KX1 - 1.85, KY0, KX1 - 1.40, KY0 + 0.35)
+PRALKA = (KX1 - 1.35 - 0.45, KY0, KX1 - 1.35, KY0 + 0.60)       # pralka ładowana od góry, za kuchenką (zdjęcie)
+KOCIOL = (PRALKA[0], KY0, PRALKA[2], KY0 + 0.28)                 # kocioł gazowy wisi na ścianie dokładnie nad pralką
 SZAFKI = (XP + 0.10, KY1 - 0.60, KX1 - 0.95, KY1)
 LODOWKA = (KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1)
 STOLIK = (KX1 - 0.55, 2.55, KX1, 3.15)
@@ -127,6 +128,13 @@ def znacznik(xy, n, r=20):
     x, y = xy
     d.ellipse([x - r, y - r, x + r, y + r], fill=ZALOZ)
     text((x, y + 1), str(n), SANSB(24 if r >= 20 else 20), fill=TLO)
+
+def etykieta_szachtu(r, wym):
+    # napis wewnątrz pola szachtu, na jasnym podkładzie
+    x, y = srodek(r)
+    d.rectangle([x - 50, y - 24, x + 50, y + 22], fill=TLO, outline=SZARY, width=1)
+    text((x, y - 10), 'szacht', SANSB(17))
+    text((x, y + 10), wym, SANS(15), fill=SZARY)
 
 def mebel(r, label=None, fs=18, krzyz=False):
     rect(r, fill=MEBEL, outline=SZARY, width=3)
@@ -199,8 +207,7 @@ for i in range(-14, 8):                                         # kreskowanie (4
     if xa < xb:
         d.line([P(xa, SZACHT_SALON[1] + xa - x0), P(xb, SZACHT_SALON[1] + xb - x0)], fill=SZARY, width=2)
 rect(SZACHT_SALON, outline=CZERN, width=3)
-text(P(SZACHT_SALON[0] - 0.08, -2.62), 'szacht', SANSB(20), fill=SZARY, anchor='rm')
-text(P(SZACHT_SALON[0] - 0.08, -2.82), xx_(sz_d, sz_g), SANS(20), fill=SZARY, anchor='rm')
+etykieta_szachtu(SZACHT_SALON, xx_(sz_d, sz_g))
 mebel(SZAFA_KOR)
 x, y = srodek(SZAFA_KOR)
 text((x, y - 9), 'wnęka/szafa', SANSB(14), fill=SZARY)
@@ -233,14 +240,20 @@ mebel(KUCHENKA)
 for dx, dy in ((0.15, 0.17), (0.40, 0.17), (0.15, 0.42), (0.40, 0.42)):
     x, y = P(KUCHENKA[0] + dx, KUCHENKA[1] + dy)
     d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=SZARY, width=2)
-mebel(KOCIOL, 'kocioł', fs=15)
+mebel(PRALKA)
+text(P((PRALKA[0] + PRALKA[2]) / 2, PRALKA[1] + 0.44), 'pralka', SANSB(15), fill=SZARY)
+rect(KOCIOL, fill=(228, 222, 210))
+dashed_rect(KOCIOL, CZERN, 3)
 mebel(SZAFKI, 'szafki', fs=18)
 mebel(LODOWKA, 'lodówka', fs=17)
 mebel(STOLIK)
 text(srodek(STOLIK), 'stolik', SANS(15), fill=SZARY)
 text(P((ZLEW[0] + ZLEW[2]) / 2, ZLEW[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
 text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, KUCHENKA[3] + 0.12), 'kuchenka', SANS(17), fill=SZARY)
-text(P((KOCIOL[0] + KOCIOL[2]) / 2, KOCIOL[3] + 0.11), 'gazowy', SANS(15), fill=SZARY)
+x, y = P(KOCIOL[0] - 0.05, (KOCIOL[1] + KOCIOL[3]) / 2)          # podpis kotła na wolnej ścianie obok pralki
+text((x, y - 9), 'kocioł', SANSB(14), fill=SZARY, anchor='rm')
+text((x, y + 9), 'gazowy', SANSB(14), fill=SZARY, anchor='rm')
+d.line([(x + 2, y), P(KOCIOL[0] + 0.06, (KOCIOL[1] + KOCIOL[3]) / 2)], fill=SZARY, width=2)
 
 # 5) powierzchnie i opisy
 def powierzchnie(w):
@@ -277,9 +290,7 @@ for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), 
 x, y = P(1.85, -0.62)
 text((x, y), 'ŁAZIENKA', SANSB(26), anchor='lm')
 text((x + 150, y), f'{num(A["łazienka"])} m²', SANSB(26), fill=ZLOTO_T, anchor='lm')
-x, y = srodek(SZACHT)
-d.rectangle([x - 42, y - 13, x + 42, y + 13], fill=(214, 207, 196))
-text((x, y), 'szacht', SANSB(18))
+etykieta_szachtu(SZACHT, xx_(lw_a, ls_b - lw_b))
 text(P(1.85, -0.85), f'kształt L: {xx_(lw_a, lw_b)} + {xx_(ls_a, ls_b)}', SANS(22), fill=SZARY, anchor='lm')
 text(P(1.85, -1.05), 'szer. okna w łazience ' + ('' if KONC else 'ok. ') + '0,80', SANS(22), fill=SZARY, anchor='lm')
 
@@ -348,7 +359,7 @@ text((LX, LY), 'LEGENDA', SANSB(28), anchor='lm')
 yy = LY + 48
 d.line([(LX, yy - 7), (LX + 70, yy - 7)], fill=ZLOTO, width=5)
 d.line([(LX, yy + 7), (LX + 70, yy + 7)], fill=ZLOTO, width=5)
-text((LX + 90, yy), 'okno (parapety: pokoje 0,91 · kuchnia 0,93 · łazienka ' + ('' if KONC else 'ok. ') + '0,90)', SANS(23), anchor='lm')
+text((LX + 90, yy), 'okno (wysokość parapetów ok. 0,9 m)', SANS(23), anchor='lm')
 yy = LY + 92
 d.line([(LX + 8, yy + 18), (LX + 8, yy - 26)], fill=CZERN, width=5)
 d.arc([LX + 8 - 44, yy + 18 - 44, LX + 8 + 44, yy + 18 + 44], 270, 360, fill=SZARY, width=3)
