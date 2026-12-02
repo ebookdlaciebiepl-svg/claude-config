@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wizualizacja 3D – Murarska</title>
+<!--
+  Wizualizacja 3D (propozycja aranżacji) mieszkania przy ul. Murarskiej.
+  Geometria = generuj_plan.py (wymiary po korekcie do 42,00 m²): ta sama konwencja – plan w metrach,
+  x w prawo, y w górę (wejście na dole, y=0 = lico drzwi wejściowych); w three.js: X = x, Z = −y, Y = wysokość.
+  Parametry URL: ?view=1|2 (kierunek kamery), &grid=1 (siatka 1 m do kontroli skali).
+  Render do JPG: node render.js (patrz render.js).
+-->
+<style>
+  @font-face { font-family: 'Montserrat'; font-weight: 500; src: url('../../../../assets/fonty/montserrat-500.ttf'); }
+  @font-face { font-family: 'Montserrat'; font-weight: 700; src: url('../../../../assets/fonty/montserrat-700.ttf'); }
+  @font-face { font-family: 'Cormorant'; font-weight: 700; src: url('../../../../assets/fonty/cormorant-garamond-700.ttf'); }
+  :root { --tlo: #FBF8F1; --czern: #140C0C; --zloto: #CEA852; --szary: #8C847C; }
+  html, body { margin: 0; height: 100%; background: var(--tlo); overflow: hidden; }
+  #scena { position: absolute; inset: 0; }
+  .tytul { position: absolute; top: 34px; width: 100%; text-align: center; font: 700 64px 'Cormorant', serif; color: var(--czern); }
+  .linia { position: absolute; top: 120px; left: 50%; width: 320px; margin-left: -160px; height: 3px; background: var(--zloto); }
+  .stopka { position: absolute; bottom: 26px; width: 100%; text-align: center; font: 500 22px 'Montserrat', sans-serif; color: var(--szary); }
+  .etykieta { position: absolute; transform: translate(-50%, -50%); text-align: center; white-space: nowrap;
+              background: rgba(251, 248, 241, 0.9); border: 1.5px solid var(--zloto); border-radius: 10px;
+              padding: 7px 16px 6px; font: 700 24px 'Montserrat', sans-serif; color: var(--czern);
+              box-shadow: 0 2px 8px rgba(20, 12, 12, 0.12); }
+  .etykieta small { display: block; font: 700 21px 'Montserrat', sans-serif; color: #96742A; margin-top: 2px; }
+  .etykieta.opis { font: 500 21px 'Montserrat', sans-serif; color: #5E5750; border-color: #C9C1B6; padding: 5px 12px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div id="scena"></div>
+<div class="tytul">Wizualizacja 3D – propozycja aranżacji · ul. Murarska, Wrocław · 42,00 m²</div>
+<div class="linia"></div>
+<div class="stopka">Wizualizacja poglądowa – przykładowa aranżacja, meble nie są przedmiotem sprzedaży.</div>
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const q = new URLSearchParams(location.search);
+const VIEW = q.get('view') || '1';
+const SIATKA = q.get('grid') === '1';
+
+// ===================== GEOMETRIA (z generuj_plan.py, wymiary po korekcie) =====================
+const DZ = 0.10, ZEWN = 0.28, PDZ = 0.81, TW = 0.32;
+const W = { kor_s: 1.31, kor_d: 4.23, sal_g: 3.68, sal_d: 4.22, sz_d: 1.31, sz_g: 0.67, p1_g: 3.50, p1_d: 3.49,
+            lw_a: 1.10, lw_b: 1.04, ls_a: 1.19, ls_b: 1.46, ku_a: 2.29, ku_b: 2.93, szafa: 1.78 };
+const XL = -DZ - W.p1_g, XU = XL + W.sal_g, XP = W.kor_s + DZ, XR = XP + W.lw_a + W.ls_a;
+const R = {   // [x0, y0, x1, y1]
+  korytarz: [0, 0, W.kor_s, W.kor_d],
+  salon: [XL, PDZ - W.sal_d, -DZ, PDZ],
+  salonUskok: [-DZ, PDZ - W.sal_d, XU, -TW],
+  pokoj1: [XL, PDZ + DZ, -DZ, PDZ + DZ + W.p1_d],
+  lazWaska: [XP, 0, XP + W.lw_a, W.lw_b],
+  lazSzeroka: [XP + W.lw_a, 0, XR, W.ls_b],
+  kuchnia: [XP, W.ls_b + DZ, XP + W.ku_a, W.ls_b + DZ + W.ku_b],
+  wnekaKor: [(W.kor_s - 0.8) / 2, W.kor_d, (W.kor_s + 0.8) / 2, W.kor_d + 0.30],
+};
+const SZACHT_SALON = [XU - W.sz_g, R.salon[1], XU, PDZ - 1.13 - W.szafa];
+const SZACHT_LAZ = [XP, W.lw_b, XP + W.lw_a, W.ls_b];
+const WNEKA_SZAFA = [XU - W.sz_g, PDZ - 1.13 - W.szafa, XU, PDZ - 1.13];
+// otwory drzwiowe w ścianach [x0, y0, x1, y1]
+const DRZWI = [
+  [0.26, -TW, 1.06, 0],                                   // wejście 0,80
+  [-DZ, PDZ - 0.71, 0, PDZ - 0.01],                       // salon 0,70
+  [-DZ, 1.00, 0, 1.80],                                   // pokój 1 0,80
+  [W.kor_s, 0.10, XP, 0.70],                              // łazienka 0,60
+  [W.kor_s, W.kor_d - 0.85, XP, W.kor_d - 0.05],          // kuchnia 0,80
+];
+const osc = (W.ku_b - 0.36 - 2.0 - 0.5) / 2;
+const OKNA = [   // ściany zewnętrzne: [x0, y0, x1, y1]
+  [XL - ZEWN, R.salon[1], XL, R.salon[3]],
+  [XL - ZEWN, R.pokoj1[1], XL, R.pokoj1[3]],
+  [XR, W.ls_b - 0.9, XR + ZEWN, W.ls_b - 0.1],
+  [XR, R.kuchnia[1] + 0.36 + osc, XR + ZEWN, R.kuchnia[1] + 0.36 + osc + 2.0],
+];
+const H_SCIAN = 1.05, H_PARAPET = 0.90;   // ściany i wysokie meble ucięte na H_SCIAN (przekrój „domek dla lalek”)
+
+// ===================== SCENA =====================
+const SZER = innerWidth, WYS = innerHeight;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(SZER, WYS);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.getElementById('scena').appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xFBF8F1);
+
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, metalness: 0, ...o });
+const M = {
+  sciana: mat(0xF4EFE7), ciecie: mat(0x2B2320, { roughness: 0.9 }), szacht: mat(0xBDB6AC, { roughness: 0.95 }),
+  biel: mat(0xF7F5F1), bez: mat(0xD9CDBA), szary: mat(0xA9A39B), grafit: mat(0x4A4542), czern: mat(0x1E1B1A, { roughness: 0.4 }),
+  dab: mat(0xC09A6B), dabJasny: mat(0xD8BC92), zloto: mat(0xCEA852, { metalness: 0.6, roughness: 0.35 }),
+  stal: mat(0xC8CCCF, { metalness: 0.7, roughness: 0.3 }), ziel: mat(0x6F8F5E), zielCiem: mat(0x4F6E45),
+  szklo: new THREE.MeshPhysicalMaterial({ color: 0xBFD8E6, transparent: true, opacity: 0.35, roughness: 0.05 }),
+  lustro: mat(0xDDE6EA, { metalness: 0.9, roughness: 0.08 }), tkanina: mat(0xCFC6B8, { roughness: 0.95 }),
+  dywan: mat(0xE6DDCD, { roughness: 1 }), posciel: mat(0xFAF7F2, { roughness: 0.95 }), koc: mat(0xD9C7A6, { roughness: 1 }),
+  plytkiTlo: mat(0xDAD5CC), ciecieMebel: mat(0xA39A90, { roughness: 0.9 }),
+};
+
+// tekstury podłóg (proceduralne, canvas)
+function tekstura(rys, powt) {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  rys(c.getContext('2d'));
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  t.userData.powt = powt; return t;
+}
+const deski = () => tekstura(g => {
+  g.fillStyle = '#D9BC91'; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 8; i++) {
+    const s = (i * 53) % 7;
+    g.fillStyle = ['#D6B88B', '#DCC198', '#D2B283', '#DEC49C', '#D8BA8E', '#D4B587', '#DBC095'][s];
+    g.fillRect(i * 64, 0, 64, 512);
+    g.fillStyle = 'rgba(120,85,50,0.25)'; g.fillRect(i * 64, 0, 2, 512);
+    const off = (i * 197) % 512; g.fillRect(i * 64, off, 64, 2);
+  }
+}, 1.6);
+const plytki = (a, b) => tekstura(g => {
+  g.fillStyle = a; g.fillRect(0, 0, 512, 512);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    g.fillStyle = (i + j) % 2 ? a : b; g.fillRect(i * 128 + 2, j * 128 + 2, 124, 124);
+  }
+  g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 4;
+  for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, 512); g.stroke();
+                                 g.beginPath(); g.moveTo(0, i * 128); g.lineTo(512, i * 128); g.stroke(); }
+}, 1.2);
+
+// pomocnicze: prostopadłościan w układzie planu (x, y) i wysokości z
+function box(x0, y0, x1, y1, z0, z1, m, cien = true, zaokr = 0) {
+  const w = x1 - x0, d = y1 - y0, h = z1 - z0;
+  const g = zaokr > 0 ? new RoundedBoxGeometry(w, h, d, 3, Math.min(zaokr, w / 2, h / 2, d / 2)) : new THREE.BoxGeometry(w, h, d);
+  const o = new THREE.Mesh(g, m);
+  o.position.set((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+  o.castShadow = cien; o.receiveShadow = true; scene.add(o); return o;
+}
+function wysoki(x0, y0, x1, y1, z0, z1, m) {   // mebel wyższy niż cięcie – ucięty jak ściany, z ciemnym przekrojem
+  return box(x0, y0, x1, y1, z0, Math.min(z1, H_SCIAN), [m, m, M.ciecieMebel, m, m, m]);
+}
+function walec(x, y, r, z0, z1, m, seg = 32, r2 = r) {
+  const o = new THREE.Mesh(new THREE.CylinderGeometry(r2, r, z1 - z0, seg), m);
+  o.position.set(x, (z0 + z1) / 2, -y); o.castShadow = true; o.receiveShadow = true; scene.add(o); return o;
+}
+function kula(x, y, z, r, m) {
+  const o = new THREE.Mesh(new THREE.SphereGeometry(r, 24, 16), m);
+  o.position.set(x, z, -y); o.castShadow = true; scene.add(o); return o;
+}
+function podloga(r, tex) {
+  const t = tex.clone(); t.needsUpdate = true;
+  t.repeat.set((r[2] - r[0]) / t.userData.powt, (r[3] - r[1]) / t.userData.powt);
+  const o = box(r[0], r[1], r[2], r[3], -0.02, 0, new THREE.MeshStandardMaterial({ map: t, roughness: 0.8 }), false);
+  return o;
+}
+
+// ===================== ŚCIANY (raster jak na planie 2D, potem łączenie w prostopadłościany) =====================
+const RES = 0.02, GX0 = -4.2, GY0 = -3.9, NX = Math.round(8.6 / RES), NY = Math.round(9.0 / RES);
+const siatka = new Uint8Array(NX * NY);   // 0 puste, 1 ściana, 2 okno
+const ix = x => Math.round((x - GX0) / RES), iy = y => Math.round((y - GY0) / RES);
+function wypelnij(r, v, grow = 0) {
+  for (let j = iy(r[1] - grow); j < iy(r[3] + grow); j++) for (let i = ix(r[0] - grow); i < ix(r[2] + grow); i++) siatka[j * NX + i] = v;
+}
+const WNETRZA = [R.korytarz, R.wnekaKor, R.salon, R.salonUskok, R.pokoj1, R.lazWaska, R.lazSzeroka, R.kuchnia];
+WNETRZA.forEach(r => wypelnij(r, 1, ZEWN));
+WNETRZA.forEach(r => wypelnij(r, 0));
+wypelnij([-DZ, -TW, W.kor_s + ZEWN, 0], 1);             // ściana wejściowa
+wypelnij([XU + 0.20, -3.6, W.kor_s, -TW], 0);           // klatka schodowa
+wypelnij(SZACHT_LAZ, 0);                                // szacht – osobna bryła
+DRZWI.forEach(r => wypelnij(r, 0));
+OKNA.forEach(r => { for (let j = iy(r[1]); j < iy(r[3]); j++) for (let i = ix(r[0]); i < ix(r[2]); i++) if (siatka[j * NX + i]) siatka[j * NX + i] = 2; });
+
+const scianaMat = [M.sciana, M.sciana, M.ciecie, M.sciana, M.sciana, M.sciana];
+const przebiegi = new Map();   // łączenie: poziome przebiegi, potem w pionie identyczne
+for (let j = 0; j < NY; j++) {
+  let i = 0;
+  while (i < NX) {
+    const v = siatka[j * NX + i];
+    if (!v) { i++; continue; }
+    let k = i; while (k < NX && siatka[j * NX + k] === v) k++;
+    const key = `${i},${k},${v}`;
+    const p = przebiegi.get(key);
+    if (p && p.j1 === j) p.j1 = j + 1; else { if (p) dodajSciane(p); przebiegi.set(key, { i0: i, i1: k, j0: j, j1: j + 1, v }); }
+    i = k;
+  }
+}
+przebiegi.forEach(dodajSciane);
+function dodajSciane(p) {
+  const x0 = GX0 + p.i0 * RES, x1 = GX0 + p.i1 * RES, y0 = GY0 + p.j0 * RES, y1 = GY0 + p.j1 * RES;
+  if (p.v === 1) { const o = box(x0, y0, x1, y1, 0, H_SCIAN, scianaMat); o.material = scianaMat; }
+  else {
+    const o = box(x0, y0, x1, y1, 0, H_PARAPET, scianaMat); o.material = scianaMat;
+    const sx = (x1 - x0) < (y1 - y0);   // okno w ścianie pionowej (oś y)
+    const g = sx ? [x0 + (x1 - x0) * 0.45, y0, x0 + (x1 - x0) * 0.55, y1] : [x0, y0 + (y1 - y0) * 0.45, x1, y0 + (y1 - y0) * 0.55];
+    box(g[0], g[1], g[2], g[3], H_PARAPET, H_SCIAN + 0.02, M.szklo, false);
+    box(x0, y0, x1, y1, H_PARAPET - 0.01, H_PARAPET + 0.015, M.biel, false);   // parapet
+  }
+}
+// szachty – szare bryły do wysokości cięcia
+const szachtGora = mat(0x8E877F, { roughness: 0.95 });
+box(...SZACHT_SALON, 0, H_SCIAN, [M.szacht, M.szacht, szachtGora, M.szacht, M.szacht, M.szacht]);
+box(...SZACHT_LAZ, 0, H_SCIAN, [M.szacht, M.szacht, szachtGora, M.szacht, M.szacht, M.szacht]);
+
+// podłogi
+const tDeski = deski(), tKuch = plytki('#E9E4DA', '#E1DACE'), tLaz = plytki('#EEEAE3', '#E4DED4'), tKor = plytki('#E3DCCF', '#DAD2C3');
+podloga(R.salon, tDeski); podloga([-DZ, R.salonUskok[1], XU, R.salonUskok[3]], tDeski); podloga(R.pokoj1, tDeski);
+podloga(R.kuchnia, tKuch); podloga(R.lazWaska, tLaz); podloga(R.lazSzeroka, tLaz); podloga(R.korytarz, tKor); podloga(R.wnekaKor, tKor);
+DRZWI.forEach(r => box(r[0], r[1], r[2], r[3], -0.02, 0.003, M.dabJasny, false));       // progi
+box(0.28, -1.9, W.kor_s, -TW, -0.03, -0.005, M.szary, false);                            // spocznik klatki
+// grunt pod budynkiem (delikatny cień kontaktowy)
+const grunt = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.ShadowMaterial({ opacity: 0.12 }));
+grunt.rotation.x = -Math.PI / 2; grunt.position.y = -0.025; grunt.receiveShadow = true; scene.add(grunt);
+
+// ===================== WYPOSAŻENIE =====================
+// --- KUCHNIA: ciąg przy ścianie od łazienki (stałe elementy) ---
+const KX1 = R.kuchnia[2], KY0 = R.kuchnia[1], KY1 = R.kuchnia[3];
+const zlew = [KX1 - 0.20 - 0.80, KY0, KX1 - 0.20, KY0 + 0.60];
+const kuchenka = [zlew[0] - 0.10 - 0.60, KY0, zlew[0] - 0.10, KY0 + 0.60];
+const pralka = [kuchenka[0] - 0.10 - 0.45, KY0, kuchenka[0] - 0.10, KY0 + 0.60];
+box(zlew[0], zlew[1], zlew[2], zlew[3] - 0.02, 0, 0.86, M.biel);
+box(zlew[0], zlew[1], zlew[2], zlew[3], 0.86, 0.90, M.stal);
+for (const k of [0, 1]) box(zlew[0] + 0.06 + k * 0.36, zlew[1] + 0.14, zlew[0] + 0.38 + k * 0.36, zlew[3] - 0.08, 0.84, 0.905, M.szary, false);
+walec(zlew[0] + 0.40, zlew[1] + 0.07, 0.015, 0.90, 1.12, M.stal);
+box(kuchenka[0], kuchenka[1], kuchenka[2], kuchenka[3], 0, 0.86, M.biel);
+box(kuchenka[0] + 0.02, kuchenka[1] + 0.02, kuchenka[2] - 0.02, kuchenka[3] - 0.02, 0.86, 0.885, M.czern);
+for (const [dx, dy] of [[0.17, 0.17], [0.43, 0.17], [0.17, 0.43], [0.43, 0.43]]) walec(kuchenka[0] + dx, kuchenka[1] + dy, 0.07, 0.885, 0.9, M.grafit);
+box(kuchenka[0] + 0.05, kuchenka[3] - 0.01, kuchenka[2] - 0.05, kuchenka[3], 0.15, 0.65, M.grafit, false);   // drzwiczki piekarnika
+box(pralka[0], pralka[1], pralka[2], pralka[3], 0, 0.85, M.biel);
+box(pralka[0] + 0.05, pralka[1] + 0.12, pralka[2] - 0.05, pralka[3] - 0.08, 0.85, 0.86, M.szary, false);   // klapa (ładowana od góry)
+box(XP + 0.05, KY0, XP + 0.45, KY0 + 0.30, 1.25, 1.95, M.biel);                                          // kocioł gazowy nad pralką
+box(XP + 0.12, KY0 + 0.30, XP + 0.38, KY0 + 0.305, 1.32, 1.42, M.grafit, false);
+// naprzeciw: szafki dolne + górne + lodówka (jak na zdjęciach)
+const szafkiX0 = XP + 0.08, szafkiX1 = KX1 - 0.95;
+box(szafkiX0, KY1 - 0.60, szafkiX1, KY1, 0, 0.86, M.biel);
+box(szafkiX0, KY1 - 0.62, szafkiX1, KY1, 0.86, 0.90, M.dab);
+for (let x = szafkiX0 + 0.3; x < szafkiX1; x += 0.6) box(x - 0.08, KY1 - 0.605, x + 0.08, KY1 - 0.60, 0.70, 0.72, M.zloto, false);
+wysoki(KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1, 0, 1.80, M.biel);                                       // lodówka
+box(KX1 - 0.40, KY1 - 0.655, KX1 - 0.38, KY1 - 0.65, 0.9, 1.5, M.stal, false);
+// stolik 2-os. pod oknem + 2 krzesła
+const st = [KX1 - 0.62, 2.70, KX1 - 0.02, 3.30];
+box(st[0], st[1], st[2], st[3], 0.72, 0.75, M.dab);
+for (const [x, y] of [[st[0] + 0.04, st[1] + 0.04], [st[2] - 0.04, st[1] + 0.04], [st[0] + 0.04, st[3] - 0.04], [st[2] - 0.04, st[3] - 0.04]]) walec(x, y, 0.02, 0, 0.72, M.grafit, 12);
+function krzeslo(x, y, obrot) {   // obrót: kierunek oparcia (0 = oparcie od strony -y)
+  box(x - 0.21, y - 0.21, x + 0.21, y + 0.21, 0.43, 0.47, M.dabJasny);
+  for (const [a, b] of [[-0.18, -0.18], [0.18, -0.18], [-0.18, 0.18], [0.18, 0.18]]) walec(x + a, y + b, 0.015, 0, 0.43, M.grafit, 10);
+  const o = { 0: [-0.21, -0.21, 0.21, -0.17], 1: [-0.21, 0.17, 0.21, 0.21], 2: [-0.21, -0.21, -0.17, 0.21], 3: [0.17, -0.21, 0.21, 0.21] }[obrot];
+  box(x + o[0], y + o[1], x + o[2], y + o[3], 0.47, 0.88, M.dabJasny);
+}
+krzeslo((st[0] + st[2]) / 2, st[1] - 0.14, 0);
+krzeslo((st[0] + st[2]) / 2, st[3] + 0.14, 1);
+
+// --- ŁAZIENKA (stałe: wanna pod oknem, WC przy szachcie, umywalka) ---
+const wanna = [XR - 0.72, 0.02, XR - 0.02, W.ls_b - 0.02];
+box(...wanna, 0, 0.55, M.biel, true, 0.04);
+box(wanna[0] + 0.07, wanna[1] + 0.08, wanna[2] - 0.07, wanna[3] - 0.08, 0.30, 0.552, mat(0xE8EEF0), false);
+walec(wanna[0] + 0.35, wanna[3] - 0.10, 0.015, 0.55, 0.75, M.stal);
+const wc = [XP + 0.55, W.lw_b - 0.66, XP + 0.93, W.lw_b];
+box(wc[0], wc[3] - 0.18, wc[2], wc[3], 0, 0.80, M.biel, true, 0.03);
+walec((wc[0] + wc[2]) / 2, wc[1] + 0.24, 0.18, 0, 0.40, M.biel, 32, 0.19);
+const umyw = [wanna[0] - 0.50, W.ls_b - 0.40, wanna[0] - 0.06, W.ls_b];
+box(umyw[0], umyw[1], umyw[2], umyw[3], 0, 0.80, M.dabJasny);
+box(umyw[0] - 0.01, umyw[1] - 0.02, umyw[2] + 0.01, umyw[3], 0.80, 0.86, M.biel, true, 0.02);
+walec((umyw[0] + umyw[2]) / 2, umyw[1] + 0.20, 0.13, 0.83, 0.865, mat(0xE8EEF0), 32);
+for (let z = 0.35; z <= 1.05; z += 0.1) box(wanna[0] - 0.55, 0.03, wanna[0] - 0.08, 0.06, z, z + 0.025, M.biel, false);   // grzejnik drabinkowy
+box(wanna[0] - 0.55, 0.03, wanna[0] - 0.52, 0.06, 0.3, 1.1, M.biel, false); box(wanna[0] - 0.11, 0.03, wanna[0] - 0.08, 0.06, 0.3, 1.1, M.biel, false);
+
+// --- SALON ---
+const sY1 = PDZ;   // ścianka działowa salon/pokój 1
+// sofa 3-os. 2,0 × 0,9 przy ściance działowej (poza łukiem drzwi)
+const sofa = [-3.25, sY1 - 0.90, -1.25, sY1 - 0.02];
+box(sofa[0], sofa[1], sofa[2], sofa[3], 0.08, 0.42, M.tkanina, true, 0.05);
+box(sofa[0], sofa[3] - 0.22, sofa[2], sofa[3], 0.08, 0.85, M.tkanina, true, 0.06);
+box(sofa[0], sofa[1], sofa[0] + 0.18, sofa[3], 0.08, 0.62, M.tkanina, true, 0.06);
+box(sofa[2] - 0.18, sofa[1], sofa[2], sofa[3], 0.08, 0.62, M.tkanina, true, 0.06);
+for (let k = 0; k < 3; k++) box(sofa[0] + 0.2 + k * 0.54, sofa[1] + 0.04, sofa[0] + 0.72 + k * 0.54, sofa[3] - 0.22, 0.42, 0.52, M.bez, true, 0.05);
+box(sofa[0] + 0.25, sofa[3] - 0.32, sofa[0] + 0.65, sofa[3] - 0.20, 0.52, 0.85, mat(0xCEA852, { roughness: 0.8 }), true, 0.05);
+box(sofa[2] - 0.65, sofa[3] - 0.32, sofa[2] - 0.25, sofa[3] - 0.20, 0.52, 0.85, mat(0xE9E2D6), true, 0.05);
+for (const [x, y] of [[sofa[0] + 0.05, sofa[1] + 0.05], [sofa[2] - 0.05, sofa[1] + 0.05]]) walec(x, y, 0.025, 0, 0.08, M.dab, 10);
+// dywan, stolik kawowy
+box(-3.25, -1.75, -1.25, -0.25, 0, 0.012, M.dywan, false);
+box(-2.75, -1.25, -1.75, -0.70, 0.38, 0.42, M.dab, true, 0.01);
+for (const [x, y] of [[-2.70, -1.20], [-1.80, -1.20], [-2.70, -0.75], [-1.80, -0.75]]) walec(x, y, 0.02, 0, 0.38, M.grafit, 10);
+walec(-2.05, -0.95, 0.06, 0.42, 0.52, mat(0xE9E2D6), 20, 0.05);
+// szafka RTV + TV przy ścianie naprzeciw sofy
+const rtv = [-2.85, R.salon[1], -1.65, R.salon[1] + 0.40];
+box(...rtv, 0.10, 0.50, M.biel);
+box(rtv[0], rtv[1], rtv[2], rtv[3], 0, 0.10, M.dab);
+box(rtv[0] + 0.08, rtv[1] + 0.08, rtv[2] - 0.08, rtv[1] + 0.14, 0.50, 0.53, M.grafit, false);
+box(rtv[0] + 0.05, rtv[1] + 0.09, rtv[2] - 0.05, rtv[1] + 0.13, 0.53, 1.20, M.czern);                        // TV
+// fotel przy oknie, lampa, roślina
+box(-3.52, -2.55, -2.75, -1.80, 0.06, 0.42, M.bez, true, 0.08);
+box(-3.52, -2.55, -3.32, -1.80, 0.06, 0.82, M.bez, true, 0.08);
+box(-3.52, -2.55, -2.75, -2.40, 0.06, 0.62, M.bez, true, 0.06);
+box(-3.52, -1.95, -2.75, -1.80, 0.06, 0.62, M.bez, true, 0.06);
+walec(-1.02, sY1 - 0.28, 0.20, 0.50, 0.53, M.dab, 28);                                   // stolik boczny z lampką
+walec(-1.02, sY1 - 0.28, 0.02, 0, 0.50, M.zloto, 10);
+walec(-1.02, sY1 - 0.28, 0.04, 0.53, 0.75, M.zloto, 12, 0.01);
+walec(-1.02, sY1 - 0.28, 0.12, 0.72, 0.92, mat(0xF2E8D5, { emissive: 0x6b5a3a, emissiveIntensity: 0.25 }), 24, 0.08);
+walec(-3.32, R.salon[1] + 0.28, 0.17, 0, 0.38, mat(0xE6DFD3), 24, 0.20);
+kula(-3.32, R.salon[1] + 0.28, 0.62, 0.26, M.ziel); kula(-3.22, R.salon[1] + 0.36, 0.82, 0.18, M.zielCiem);
+// szafa we wnęce 1,78 przy ścianie od klatki (głęb. 0,60)
+const sz = [XU - 0.60, WNEKA_SZAFA[1] + 0.01, XU - 0.005, WNEKA_SZAFA[3] - 0.01];
+wysoki(...sz, 0, 2.10, M.biel);
+for (let k = 1; k < 3; k++) box(sz[0] - 0.003, sz[1] + k * (sz[3] - sz[1]) / 3 - 0.003, sz[0], sz[1] + k * (sz[3] - sz[1]) / 3 + 0.003, 0.05, H_SCIAN, M.szary, false);
+for (let k = 0; k < 3; k++) box(sz[0] - 0.02, sz[1] + (k + 0.5) * (sz[3] - sz[1]) / 3 - 0.01, sz[0], sz[1] + (k + 0.5) * (sz[3] - sz[1]) / 3 + 0.01, 0.95, 1.25, M.zloto, false);
+
+// --- POKÓJ 1: sypialnia ---
+const p1 = R.pokoj1;
+const lozko = [-2.65, p1[3] - 2.02, -1.05, p1[3] - 0.02];
+box(lozko[0], lozko[1], lozko[2], lozko[3], 0, 0.30, M.dab, true, 0.02);
+box(lozko[0] + 0.03, lozko[1] + 0.03, lozko[2] - 0.03, lozko[3] - 0.05, 0.30, 0.50, M.posciel, true, 0.06);
+box(lozko[0] + 0.01, lozko[1] + 0.02, lozko[2] - 0.01, lozko[3] - 0.65, 0.50, 0.56, M.koc, true, 0.03);
+box(lozko[0], lozko[3] - 0.08, lozko[2], lozko[3], 0, 1.05, M.tkanina, true, 0.03);                      // wezgłowie
+for (const x of [lozko[0] + 0.12, lozko[0] + 0.86]) box(x, lozko[3] - 0.50, x + 0.62, lozko[3] - 0.12, 0.50, 0.64, M.posciel, true, 0.06);
+box(lozko[0] + 0.05, lozko[1] + 0.12, lozko[2] - 0.05, lozko[1] + 0.40, 0.555, 0.575, mat(0xCEA852, { roughness: 0.9 }), false);   // pled
+for (const x0 of [lozko[0] - 0.47, lozko[2] + 0.02]) {
+  box(x0, p1[3] - 0.42, x0 + 0.45, p1[3] - 0.02, 0, 0.50, M.dabJasny, true, 0.01);
+  walec(x0 + 0.22, p1[3] - 0.22, 0.05, 0.50, 0.78, M.zloto, 12, 0.012);
+  walec(x0 + 0.22, p1[3] - 0.22, 0.12, 0.72, 0.90, mat(0xF2E8D5, { emissive: 0x6b5a3a, emissiveIntensity: 0.2 }), 24, 0.08);
+}
+box(-3.35, p1[1] + 0.95, -1.25, p1[3] - 2.10, 0, 0.012, M.dywan, false);
+// szafa 2-drzwiowa 1,20 × 0,60 przy ściance działowej
+const szp = [-2.45, p1[1] + 0.01, -1.25, p1[1] + 0.61];
+wysoki(...szp, 0, 2.10, M.biel);
+box((szp[0] + szp[2]) / 2 - 0.003, szp[3], (szp[0] + szp[2]) / 2 + 0.003, szp[3] + 0.003, 0.05, H_SCIAN, M.szary, false);
+for (const s of [-1, 1]) box((szp[0] + szp[2]) / 2 + s * 0.06 - 0.01, szp[3], (szp[0] + szp[2]) / 2 + s * 0.06 + 0.01, szp[3] + 0.02, 0.95, 1.25, M.zloto, false);
+// biurko przy oknie + krzesło
+const biurko = [XL + 0.02, p1[1] + 0.62, XL + 0.62, p1[1] + 1.82];
+box(biurko[0], biurko[1], biurko[2], biurko[3], 0.72, 0.75, M.dabJasny);
+for (const [x, y] of [[biurko[0] + 0.04, biurko[1] + 0.04], [biurko[2] - 0.04, biurko[1] + 0.04], [biurko[0] + 0.04, biurko[3] - 0.04], [biurko[2] - 0.04, biurko[3] - 0.04]]) box(x - 0.02, y - 0.02, x + 0.02, y + 0.02, 0, 0.72, M.grafit);
+box(biurko[0] + 0.15, biurko[1] + 0.40, biurko[0] + 0.38, biurko[1] + 0.75, 0.75, 0.765, M.grafit, false);   // laptop
+box(biurko[0] + 0.12, biurko[1] + 0.40, biurko[0] + 0.14, biurko[1] + 0.75, 0.765, 0.98, M.grafit, false);
+krzeslo(biurko[2] + 0.30, (biurko[1] + biurko[3]) / 2, 3);
+walec(biurko[0] + 0.30, biurko[3] - 0.15, 0.08, 0.75, 0.95, mat(0xE6DFD3), 16, 0.09);
+kula(biurko[0] + 0.30, biurko[3] - 0.15, 1.05, 0.13, M.ziel);
+
+// --- KORYTARZ ---
+const wk = R.wnekaKor;
+wysoki(wk[0] + 0.01, wk[1] + 0.02, wk[2] - 0.01, wk[3] - 0.01, 0, 2.15, M.dab);                              // szafa we wnęce z frontem
+box((wk[0] + wk[2]) / 2 - 0.003, wk[1] + 0.015, (wk[0] + wk[2]) / 2 + 0.003, wk[1] + 0.02, 0.05, H_SCIAN, M.grafit, false);
+for (const s of [-1, 1]) box((wk[0] + wk[2]) / 2 + s * 0.05 - 0.01, wk[1] - 0.005, (wk[0] + wk[2]) / 2 + s * 0.05 + 0.01, wk[1] + 0.02, 0.95, 1.25, M.zloto, false);
+box(W.kor_s - 0.30, 1.20, W.kor_s - 0.005, 2.00, 0, 0.90, M.dabJasny);                                  // szafka na buty
+box(W.kor_s - 0.30, 1.20, W.kor_s - 0.005, 2.00, 0.90, 0.92, M.biel);
+box(W.kor_s - 0.30, 1.35, W.kor_s - 0.27, 1.85, 0.92, 1.18, M.lustro, false);                          // lustro na szafce
+
+// ===================== ŚWIATŁO =====================
+scene.add(new THREE.HemisphereLight(0xFFFBF2, 0xD9CCB8, 1.25));
+const slonce = new THREE.DirectionalLight(0xFFF3DF, 1.9);
+slonce.position.set(-6, 14, 8); slonce.castShadow = true;
+slonce.shadow.mapSize.set(4096, 4096); slonce.shadow.radius = 6; slonce.shadow.bias = -0.0004; slonce.shadow.normalBias = 0.02;
+Object.assign(slonce.shadow.camera, { left: -8, right: 8, top: 8, bottom: -8, near: 1, far: 40 });
+scene.add(slonce);
+const dopel = new THREE.DirectionalLight(0xFFFFFF, 0.45); dopel.position.set(8, 10, -6); scene.add(dopel);
+
+if (SIATKA) { const g = new THREE.GridHelper(12, 12, 0xCC3333, 0xCC3333); g.position.set(0, 0.03, -0.5); scene.add(g); }
+
+// ===================== KAMERA =====================
+const SRODEK = new THREE.Vector3(-0.1, 0.0, -0.55);
+const camera = new THREE.PerspectiveCamera(24, SZER / WYS, 0.5, 100);
+const KAM = { '1': [6.4, 18.5, 14.2], '2': [-7.4, 18.5, -13.6] }[VIEW];
+camera.position.set(SRODEK.x + KAM[0], KAM[1], SRODEK.z + KAM[2]);
+camera.lookAt(SRODEK.x, { '1': 0.6, '2': -0.6 }[VIEW], SRODEK.z);
+camera.updateMatrixWorld();
+
+// ===================== ETYKIETY =====================
+const pole = { salon: 14.65, pokoj1: 12.22, korytarz: 5.54, kuchnia: 6.71, lazienka: 2.88 };
+const num = v => v.toFixed(2).replace('.', ',');
+const ETYKIETY = [
+  ['POKÓJ 2 · SALON', pole.salon, -2.05, -2.45],
+  ['POKÓJ 1', pole.pokoj1, -1.75, 2.05],
+  ['KORYTARZ', pole.korytarz, 0.66, 2.75],
+  ['KUCHNIA', pole.kuchnia, 2.25, 3.20],
+  ['ŁAZIENKA', pole.lazienka, 1.80, 0.45],
+  ['wejście · klatka schodowa', null, 0.80, -1.05],
+];
+for (const [n, a, x, y] of ETYKIETY) {
+  const v = new THREE.Vector3(x, 0.15, -y).project(camera);
+  const el = document.createElement('div');
+  el.className = 'etykieta' + (a == null ? ' opis' : '');
+  el.innerHTML = a == null ? n : `${n}<small>${num(a)} m²</small>`;
+  el.style.left = ((v.x + 1) / 2 * SZER) + 'px'; el.style.top = ((1 - v.y) / 2 * WYS) + 'px';
+  document.body.appendChild(el);
+}
+
+renderer.render(scene, camera);
+await document.fonts.ready;
+renderer.render(scene, camera);
+window.__gotowe = true;
+</script>
+</body>
+</html>
