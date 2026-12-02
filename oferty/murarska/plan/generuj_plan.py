@@ -31,7 +31,7 @@ SZACHT = (XP, 1.04, XP + 1.11, 1.47)                            # szacht (rury g
 XR = XP + 2.31                                                  # wspólne lico ściany okiennej prawej elewacji (kuchnia 2,30 – różnicę 0,01 pomijamy)
 LAZ_SZEROKA = (XP + 1.11, 0.0, XR, 1.47)                        # 1,20 × 1,47 – rozszerzenie w stronę kuchni
 KUCHNIA = (XP, 1.47 + DZ, XR, 1.47 + DZ + 2.94)
-SZAFA_KOR = (0.0, 4.25, 1.32, 4.55)                             # wnęka z zabudową za końcem korytarza, gł. ok. 0,30 (korytarz 4,25 bez wnęki)
+SZAFA_KOR = (0.26, 4.25, 1.06, 4.55)                            # wnęka z szafą 0,80 × 0,30 w ścianie końcowej, wyśrodkowana (korytarz 4,25 bez wnęki)
 
 # drzwi: (oś ściany 'x'|'y', lico ściany od strony korytarza, grubość ze znakiem (w stronę pomieszczenia),
 #         od, do, zawias 'a'|'b' (mniejsza/większa współrzędna), czy położenie pewne)
@@ -179,8 +179,10 @@ dashed_rect(SZACHT_SALON)
 text(P(SZACHT_SALON[0] - 0.08, -2.62), 'szacht (prawdopodobnie)', SANSB(20), fill=SZARY, anchor='rm')
 text(P(SZACHT_SALON[0] - 0.08, -2.82), '1,34 × 0,67', SANS(20), fill=SZARY, anchor='rm')
 mebel(SZAFA_KOR)
-text(srodek(SZAFA_KOR), 'wnęka/szafa ok. 0,30', SANSB(16), fill=SZARY)
-d.line([P(0.0, 4.25), P(1.32, 4.25)], fill=CZERN, width=5)   # front zabudowy (drzwiczki)
+x, y = srodek(SZAFA_KOR)
+text((x, y - 9), 'wnęka/szafa', SANSB(14), fill=SZARY)
+text((x, y + 9), '0,80 × 0,30', SANS(14), fill=SZARY)
+d.line([P(SZAFA_KOR[0], 4.25), P(SZAFA_KOR[2], 4.25)], fill=CZERN, width=5)   # front zabudowy (drzwiczki)
 # łazienka
 rect(WANNA, fill=MEBEL, outline=CZERN, width=3)
 rect((WANNA[0] + 0.07, WANNA[1] + 0.08, WANNA[2] - 0.07, WANNA[3] - 0.08), outline=SZARY, width=2)

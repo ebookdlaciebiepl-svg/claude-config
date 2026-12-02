@@ -14,7 +14,7 @@ Wymiary wnętrz w metrach. Plan do narysowania po ustaleniu układu pomieszczeń
 ## Drzwi (szerokość)
 Wejściowe 0,80 · kuchnia 0,80 · łazienka 0,60 · pokój 1 0,80 · salon (pokój 2) 0,70.
 
-Położenie i otwieranie: drzwi salonu 0,10 od drzwi wejściowych, potem ścianka 0,20, potem drzwi pokoju 1 – oba skrzydła otwierają się do pokoi na ściankę działową między nimi. Łazienka – do środka, na ścianę od klatki schodowej. Kuchnia – na korytarz, przy końcu korytarza. Na końcu korytarza wnęka z zabudową (szafą) ok. 0,30 głębokości na całą szerokość – poza 4,25 korytarza.
+Położenie i otwieranie: drzwi salonu 0,10 od drzwi wejściowych, potem ścianka 0,20, potem drzwi pokoju 1 – oba skrzydła otwierają się do pokoi na ściankę działową między nimi. Łazienka – do środka, na ścianę od klatki schodowej. Kuchnia – na korytarz, przy końcu korytarza. Na końcu korytarza wnęka z szafą 0,80 × ok. 0,30 w ścianie końcowej (na szkicu wyśrodkowana) – poza 4,25 korytarza.
 
 ## Okna
 | Gdzie | Szerokość | Wysokość okna | Parapet od podłogi | Uwagi |
