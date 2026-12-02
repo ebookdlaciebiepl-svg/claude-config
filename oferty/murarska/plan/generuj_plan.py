@@ -13,18 +13,19 @@ OUT = os.path.join(HERE, 'plan-mieszkania-szkic')
 WYSOKOSC = 2.42
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
 DZ = 0.10                # ściany działowe (od właściciela)
-TW = 0.24                # ściana wejściowa: lico ścianki działowej → klatka = 2,90 − 1,81 = 1,09 = PDZ + TW
-PDZ = 0.85               # lico ścianki salon/pokój 1 od strony salonu (drzwi salonu 0,10–0,80, ścianka 0,20, drzwi pokoju 1 1,00–1,80)
+L_SALON = 4.23           # salon ściana–ściana wzdłuż korytarza
+PDZ = 0.81               # lico ścianki salon/pokój 1 (salon): drzwi salonu 0,01–0,71 od ścianki = 0,10–0,80 od wejścia
+TW = 1.13 - PDZ          # ściana z drzwiami kończy się 1,13 od ścianki → lico ściany wejściowej od klatki (0,32)
 
 KORYTARZ = (0.0, 0.0, 1.32, 4.25)                               # x0, y0, x1, y1
 XL = -DZ - 3.52                                                 # wspólne lico ściany okiennej lewej elewacji
 XU = XL + 3.70                                                  # lico salonu od strony klatki (salon 3,70 do okna)
-SALON = (XL, PDZ - 4.24, -DZ, PDZ)                              # 4,24 wzdłuż korytarza; część przy korytarzu 3,52 od okna
+SALON = (XL, PDZ - L_SALON, -DZ, PDZ)                           # 4,23 wzdłuż korytarza; część przy korytarzu 3,52 od okna
 SALON_USKOK = (-DZ, SALON[1], XU, -TW)                          # ORIENTACYJNIE: salon o 0,18 głębszy przy klatce
-COFNIECIE = -SALON[1]                                           # wynika z drzwi i 4,24 (właściciel podawał ok. 3,30)
+COFNIECIE = -SALON[1]                                           # od lica drzwi wejściowych do ściany salonu od klatki (3,42)
 POKOJ1 = (XL, PDZ + DZ, -DZ, PDZ + DZ + 3.51)                   # 3,52 do okna × 3,51 wzdłuż korytarza
-SZAFA_SALON = (XU - 0.67, -TW - 1.81, XU, -TW)                  # szafa (mebel) plecami do klatki: od ściany wejściowej 1,81 (2,90 od ścianki działowej)
-SZACHT_SALON = (XU - 0.67, SALON[1], XU, SZAFA_SALON[1])        # ORIENTACYJNIE: szacht 1,34 × 0,67 w narożniku – ściana od klatki 3,03
+SZAFA_SALON = (XU - 0.67, PDZ - 2.92, XU, PDZ - 1.13)           # wcięcie na szafę 1,79 (1,13–2,92 od ścianki), szafa plecami do klatki
+SZACHT_SALON = (XU - 0.67, SALON[1], XU, SZAFA_SALON[1])        # szacht ok. 1,33 (rys. 1,31 – do 4,23) × 0,67 – ściana od klatki 3,03
 XP = 1.32 + DZ                                                  # lico prawych pomieszczeń
 LAZ_WASKA = (XP, 0.0, XP + 1.11, 1.04)                          # 1,11 × 1,04 – od wejścia; ściana od klatki prosta
 SZACHT = (XP, 1.04, XP + 1.11, 1.47)                            # szacht (rury gazowe) między łazienką a kuchnią
@@ -36,15 +37,15 @@ SZAFA_KOR = (0.26, 4.25, 1.06, 4.55)                            # wnęka z szaf�
 # drzwi: (oś ściany 'x'|'y', lico ściany od strony korytarza, grubość ze znakiem (w stronę pomieszczenia),
 #         od, do, zawias 'a'|'b' (mniejsza/większa współrzędna), czy położenie pewne)
 DRZWI = [
-    ('y', 0.0, -ZEWN, 0.26, 1.06, 'a', True),                   # wejście 0,80 – otwierane do korytarza
-    ('x', 0.0, -DZ, 0.10, 0.80, 'b', True),                     # salon 0,70 – 0,10 od wejścia, skrzydło na ściankę działową
+    ('y', 0.0, -TW, 0.26, 1.06, 'a', True),                   # wejście 0,80 – otwierane do korytarza
+    ('x', 0.0, -DZ, PDZ - 0.71, PDZ - 0.01, 'b', True),                     # salon 0,70 – 0,10 od wejścia, skrzydło na ściankę działową
     ('x', 0.0, -DZ, 1.00, 1.80, 'a', True),                     # pokój 1 0,80 – za ścianką 0,20, skrzydło na ściankę działową
     ('x', 1.32, DZ, 0.10, 0.70, 'a', True),                     # łazienka 0,60 – do środka, na ścianę od klatki
     ('x', 1.42, -DZ, 3.40, 4.20, 'b', True),                    # kuchnia 0,80 – otwierana NA korytarz, w stronę końca korytarza
 ]
 # okna: (x lica wewn., y0, y1, zewnątrz +1/-1, czy założenie)
 OKNA = [
-    (SALON[0], SALON[1], SALON[3], -1, False),                  # salon 4,24, parapet 0,91
+    (SALON[0], SALON[1], SALON[3], -1, False),                  # salon 4,23, parapet 0,91
     (POKOJ1[0], POKOJ1[1], POKOJ1[3], -1, False),               # pokój 1 3,52, parapet 0,91
     (LAZ_SZEROKA[2], 1.47 - 0.10 - 0.80, 1.47 - 0.10, +1, False),  # łazienka ok. 0,80 (zdjęcie)
     (KUCHNIA[2], KUCHNIA[1] + 0.36 + 0.04, KUCHNIA[1] + 0.40 + 2.00, +1, False),  # kuchnia 2,00: 0,36 od ściany łazienki, 0,50 od lewej (+0,04 ościeża z każdej strony)
@@ -120,6 +121,7 @@ for r in POMIESZCZENIA:
     rect(r, fill=CZERN, grow=ZEWN)
 for r in POMIESZCZENIA:
     rect(r, fill=TLO)
+rect((-DZ, -TW, KORYTARZ[2] + ZEWN, 0.0), fill=CZERN)            # ściana wejściowa (grubsza)
 rect((XU + 0.20, -3.0, 1.32, -TW), fill=TLO)                    # klatka schodowa (poza mieszkaniem)
 rect(SZACHT, fill=(214, 207, 196))
 for i in range(-4, 10):                                         # kreskowanie szachtu (45°)
@@ -166,7 +168,7 @@ mebel(SZAFA_SALON, krzyz=True)
 x, y = srodek(SZAFA_SALON)
 d.rectangle([x - 34, y - 26, x + 34, y + 24], fill=MEBEL)
 text((x, y - 12), 'szafa', SANSB(18), fill=SZARY)
-text((x, y + 12), '1,81', SANS(16), fill=SZARY)
+text((x, y + 12), '1,79', SANS(16), fill=SZARY)
 rect(SZACHT_SALON, fill=(214, 207, 196))
 for i in range(-14, 8):                                         # kreskowanie (45°)
     x0 = SZACHT_SALON[0] + i * 0.12
@@ -175,9 +177,8 @@ for i in range(-14, 8):                                         # kreskowanie (4
     if xa < xb:
         d.line([P(xa, SZACHT_SALON[1] + xa - x0), P(xb, SZACHT_SALON[1] + xb - x0)], fill=SZARY, width=2)
 rect(SZACHT_SALON, outline=CZERN, width=3)
-dashed_rect(SZACHT_SALON)
-text(P(SZACHT_SALON[0] - 0.08, -2.62), 'szacht (prawdopodobnie)', SANSB(20), fill=SZARY, anchor='rm')
-text(P(SZACHT_SALON[0] - 0.08, -2.82), '1,34 × 0,67', SANS(20), fill=SZARY, anchor='rm')
+text(P(SZACHT_SALON[0] - 0.08, -2.62), 'szacht', SANSB(20), fill=SZARY, anchor='rm')
+text(P(SZACHT_SALON[0] - 0.08, -2.82), 'ok. 1,33 × 0,67', SANS(20), fill=SZARY, anchor='rm')
 mebel(SZAFA_KOR)
 x, y = srodek(SZAFA_KOR)
 text((x, y - 9), 'wnęka/szafa', SANSB(14), fill=SZARY)
@@ -223,14 +224,15 @@ text(P((KOCIOL[0] + KOCIOL[2]) / 2, KOCIOL[3] + 0.11), 'gazowy', SANS(15), fill=
 # powierzchnie liczone z pomiarów właściciela (nie z geometrii szkicu)
 A = {
     'korytarz': 1.32 * 4.25,
-    'salon': 3.70 * 4.24 - 1.34 * 0.67,
+    'salon': 3.70 * 4.23 - 1.33 * 0.67,
     'pokój 1': 3.52 * 3.51,
     'łazienka': 1.11 * 1.04 + 1.20 * 1.47,
     'kuchnia': 2.30 * 2.94,
 }
 SUMA = sum(A.values())
-assert abs(SUMA - 42.44) < 0.01, SUMA
-assert abs(A['salon'] - 14.79) < 0.01 and abs(A['pokój 1'] - 12.36) < 0.01 and abs(A['łazienka'] - 2.92) < 0.01
+assert abs(SUMA - 42.41) < 0.01, SUMA
+assert abs(TW - 0.32) < 1e-9 and abs(COFNIECIE - 3.42) < 1e-9   # spójność odcinków ściany salonu
+assert abs(A['salon'] - 14.76) < 0.01 and abs(A['pokój 1'] - 12.36) < 0.01 and abs(A['łazienka'] - 2.92) < 0.01
 WYSTAJE = POKOJ1[3] - KORYTARZ[3]                # o ile pokój 1 wychodzi poza koniec korytarza
 
 def opis(cx, cy, nazwa, r_pole, wym, fs=38):
@@ -239,7 +241,7 @@ def opis(cx, cy, nazwa, r_pole, wym, fs=38):
     text((x, y + 2), f'{num(r_pole)} m²', SANSB(fs - 4), fill=ZLOTO_T)
     text((x, y + 48), wym, SANS(26), fill=SZARY)
 
-opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], '3,70 × 4,24 − szacht 1,34 × 0,67')
+opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], '3,70 × 4,23 − szacht ok. 1,33 × 0,67')
 opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], '3,52 × 3,51')
 opis(2.72, 2.92, 'KUCHNIA', A['kuchnia'], '2,30 × 2,94', fs=30)
 x, y = P(0.66, 2.35)
@@ -281,15 +283,15 @@ wymiar((POKOJ1[0], YT), (POKOJ1[2], YT), '3,52', -100, False)
 wymiar((KORYTARZ[0], YT), (KORYTARZ[2], YT), '1,32', -100, False)
 wymiar((KUCHNIA[0], YT), (KUCHNIA[2], YT), '2,30', -100, False)
 wymiar((SALON[0], POKOJ1[1]), (SALON[0], POKOJ1[3]), '3,51', -110, True)
-wymiar((SALON[0], SALON[1]), (SALON[0], SALON[3]), '4,24', -110, True)
+wymiar((SALON[0], SALON[1]), (SALON[0], SALON[3]), '4,23', -110, True)
 wymiar((LAZ_SZEROKA[2], 0.0), (LAZ_SZEROKA[2], 1.47), '1,47', 115, True)
 wymiar((LAZ_SZEROKA[2], KUCHNIA[1]), (LAZ_SZEROKA[2], KUCHNIA[3]), '2,94', 115, True)
 wymiar((SALON[0], SALON[1]), (SZACHT_SALON[0], SALON[1]), '3,03', 70, False)
 wymiar((SALON[0], SALON[1]), (SALON_USKOK[2], SALON[1]), '3,70 (salon do okna)', 140, False, fs=26)
-wymiar((1.32, -COFNIECIE), (1.32, 0.0), f'ok. {num(COFNIECIE)}', 40, True, fs=26)
+wymiar((1.32, -COFNIECIE), (1.32, 0.0), num(COFNIECIE), 40, True, fs=26)
 
 # 7) wejście, klatka schodowa
-x, y = P(0.66, -ZEWN)
+x, y = P(0.66, -TW)
 d.polygon([(x, y + 14), (x - 22, y + 54), (x + 22, y + 54)], fill=ZLOTO)
 d.line([(x, y + 54), (x, y + 110)], fill=ZLOTO, width=8)
 text((x + 22, y + 140), 'WEJŚCIE', SANSB(30))
@@ -298,7 +300,6 @@ text((x + 22, y + 226), 'schodowa', SANS(28), fill=SZARY)
 
 # 8) znaczniki założeń (numery jak w legendzie)
 znacznik(P(SZACHT_SALON[0] - 0.30, -3.10), 1)
-znacznik((P(1.32, 0)[0] + 64, P(0, -COFNIECIE / 2)[1] + 150), 2)
 
 # 9) tytuł
 text((W // 2, 92), 'Mieszkanie – ul. Murarska, Wrocław · SZKIC do weryfikacji', SERIF(64))
@@ -325,8 +326,7 @@ yy = LY + 180
 dashed((LX, yy), (LX + 70, yy), ZALOZ, 5, 14, 8)
 text((LX + 90, yy), 'orientacyjne (do sprawdzenia na miejscu):', SANSB(23), fill=ZALOZ, anchor='lm')
 zal = [
-    '1  szacht w narożniku salonu (prawdopodobnie) i uskok salonu 0,18 przy klatce',
-    f'2  cofnięcie salonu ok. {num(COFNIECIE)} (podano ok. 3,30)',
+    '1  uskok salonu 0,18 przy klatce (salon 3,70, pokój 1 3,52, okna w jednej linii)',
 ]
 for i, s in enumerate(zal):
     cx_, cy_ = LX + 18, LY + 224 + i * 38
