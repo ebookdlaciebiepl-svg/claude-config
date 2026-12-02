@@ -4,7 +4,7 @@ Wymiary wnętrz w metrach. Plan do narysowania po ustaleniu układu pomieszczeń
 
 | Pomieszczenie | Wymiary | Powierzchnia (wyliczona) |
 |---|---|---|
-| Korytarz | dł. 4,25 × szer. 1,32; wysokość 2,42 | 5,61 m² |
+| Korytarz | dł. 4,25 (bez wnęki z szafą ok. 0,30 na końcu) × szer. 1,32; wysokość 2,42 | 5,61 m² |
 | Łazienka (kształt L) | dł. całk. 2,33; od wejścia część wąska 1,11 × 1,04, potem szersza 1,20 × 1,47 (przy wannie); ściana od klatki prosta, zwężenie przez szacht (rury gazowe) między łazienką a kuchnią | ok. 2,92 m² |
 | Kuchnia | od korytarza do okna 2,30 × szer. 2,94 | 6,76 m² |
 | Pokój 1 (drugi po lewej od wejścia) | od korytarza do okna 3,52 × wzdłuż korytarza 3,51 (za salonem); „przy oknie 2,16” – do wyjaśnienia | 12,36 m² |
@@ -14,7 +14,7 @@ Wymiary wnętrz w metrach. Plan do narysowania po ustaleniu układu pomieszczeń
 ## Drzwi (szerokość)
 Wejściowe 0,80 · kuchnia 0,80 · łazienka 0,60 · pokój 1 0,80 · salon (pokój 2) 0,70.
 
-Położenie i otwieranie: drzwi salonu 0,10 od drzwi wejściowych, potem ścianka 0,20, potem drzwi pokoju 1 – oba skrzydła otwierają się do pokoi na ściankę działową między nimi. Łazienka – do środka, na ścianę od klatki schodowej. Kuchnia – na korytarz, w stronę końca korytarza. Na końcu korytarza zabudowana szafa.
+Położenie i otwieranie: drzwi salonu 0,10 od drzwi wejściowych, potem ścianka 0,20, potem drzwi pokoju 1 – oba skrzydła otwierają się do pokoi na ściankę działową między nimi. Łazienka – do środka, na ścianę od klatki schodowej. Kuchnia – na korytarz, przy końcu korytarza. Na końcu korytarza wnęka z zabudową (szafą) ok. 0,30 głębokości na całą szerokość – poza 4,25 korytarza.
 
 ## Okna
 | Gdzie | Szerokość | Wysokość okna | Parapet od podłogi | Uwagi |
