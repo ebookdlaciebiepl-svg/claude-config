@@ -21,7 +21,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 Zanim zadzwoni pierwszy kupujący… dzieje się więcej, niż widać w ogłoszeniu.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Najpierw analiza: ceny podobnych mieszkań w okolicy, stan prawny i mocne strony nieruchomości. Potem przygotowanie: porządek i aranżacja, zdjęcia w dziennym świetle, rolka i opis. Na koniec selekcja – rozmowa z każdym zainteresowanym przed prezentacją, aby mieszkanie oglądali tylko poważni kupujący.
 

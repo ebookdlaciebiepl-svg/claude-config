@@ -42,7 +42,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 42 m² do urządzenia po swojemu – Wrocław, ul. Murarska.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Mieszkanie własnościowe: dwa niezależne, dobrze doświetlone pokoje, ustawna kuchnia, łazienka i korytarz. 3. piętro (budynek bez windy), Wrocław, Fabryczna. Nowa instalacja gazowa, stan do remontu, dostępne od zaraz. W pobliżu zieleń, sklepy i placówki oświatowe, wygodny dojazd do centrum.
 
@@ -82,7 +82,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 42 m² do urządzenia po swojemu – Wrocław, ul. Murarska.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Mieszkanie własnościowe: dwa niezależne, dobrze doświetlone pokoje, ustawna kuchnia, łazienka i korytarz. 3. piętro (budynek bez windy), Wrocław, Fabryczna. Nowa instalacja gazowa, stan do remontu, dostępne od zaraz. W pobliżu zieleń, sklepy i placówki oświatowe, wygodny dojazd do centrum.
 

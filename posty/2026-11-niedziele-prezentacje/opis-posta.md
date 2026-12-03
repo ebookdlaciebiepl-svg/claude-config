@@ -1,6 +1,6 @@
 Prezentacja mieszkania w niedzielę? Czasem tak. Ale nie jako standard.
 
-👉 Więcej porad: https://nieruchomosci-bez-stresu.org
+👉 Więcej porad: https://www.nieruchomosci-bez-stresu.org
 
 Niedziele i święta staram się zostawiać dla rodziny. Nie zawsze się udaje – gdy klientom bardzo zależy na konkretnym terminie, dopasowuję się.
 
@@ -13,6 +13,6 @@ Prezentacja w niedzielę lub święto – standard czy wyjątek? Proszę napisa�
 
 Maciej Styczek | METROHOUSE Wrocław
 📞 572 518 617 | ✉️ mstyczek@metrohouse.pl
-🌐 https://nieruchomosci-bez-stresu.org
+🌐 https://www.nieruchomosci-bez-stresu.org
 
 #nieruchomoscibezstresu #nieruchomosciwroclaw #agentnieruchomosci #metrohouse #sprzedazmieszkania #kupnomieszkania #rynekwtorny #wroclaw

@@ -75,7 +75,8 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - https://nieruchomoscibezstresu.netlify.app to ta sama strona (domyślna subdomena Netlify serwisu .org), a nie osobna wizytówka.
 - Zawartość: informacje o marce, sekcje „O nas” i „Co zyskują Państwo”, kontakt z przyciskami telefonu i e-maila (dane z sekcji „Baner kontaktowy”).
 - Polityka prywatności: https://nieruchomosci-bez-stresu.org/polityka-prywatnosci/ (administrator danych: Quality&Print sp. z o.o.).
-- W materiałach (opisy profili na Instagramie, TikToku i Facebooku, CTA rolek, grafiki) używaj wyłącznie adresu https://nieruchomosci-bez-stresu.org.
+- W materiałach (opisy profili na Instagramie, TikToku i Facebooku, CTA rolek, grafiki) używaj wyłącznie adresu https://www.nieruchomosci-bez-stresu.org.
+- Do czasu przeniesienia domeny (styczeń 2027) w materiałach używaj adresu z www: https://www.nieruchomosci-bez-stresu.org – adres bez www pokazuje jeszcze starą wersję strony.
 - Facebook marki (link do udostępniania): https://www.facebook.com/share/19zJCiRUDr/
 
 ## Rolki

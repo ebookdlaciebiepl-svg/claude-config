@@ -21,7 +21,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 Sprzedają Państwo mieszkanie? Te dokumenty warto mieć wcześniej.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Podstawa: akt notarialny lub inny dokument nabycia oraz numer księgi wieczystej (jeśli jest założona). Zaświadczenia: o braku zaległości (spółdzielnia lub zarządca) i o osobach zameldowanych. Dodatkowo: rzut mieszkania, świadectwo charakterystyki energetycznej, dokumenty remontów. Szczegóły zależą od rodzaju własności – chętnie sprawdzę je indywidualnie.
 

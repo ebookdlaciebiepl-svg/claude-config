@@ -21,7 +21,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 Zanim podpiszą Państwo umowę z agentem – 5 pytań, które warto zadać.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Jak ustalił Pan cenę? Gdzie i jak będzie promowana oferta? Jak często dostanę informację o postępach? Kto prowadzi prezentacje? Co dokładnie obejmuje wynagrodzenie? Dobry agent odpowie konkretnie – bez ogólników.
 

@@ -432,11 +432,11 @@ def mit_fakt(mit, fakt):
                       [P('FAKT', 'fakt'), G(30), T(fakt, M700, 50, 32)]])
 
 
-LINK = '👉 Więcej porad: https://nieruchomosci-bez-stresu.org'
+LINK = '👉 Więcej porad: https://www.nieruchomosci-bez-stresu.org'
 BASE_TAGS = '#nieruchomoscibezstresu #nieruchomosciwroclaw #agentnieruchomosci #metrohouse #sprzedazmieszkania #kupnomieszkania #wroclaw'
 STOPKA = '''Maciej Styczek | METROHOUSE Wrocław
 📞 572 518 617 | ✉️ mstyczek@metrohouse.pl
-🌐 https://nieruchomosci-bez-stresu.org'''
+🌐 https://www.nieruchomosci-bez-stresu.org'''
 
 KARUZELE = [
     dict(dir='01-zanim-pokaze', seed=1, c=('#0F4C5C', '#1A8A8A'),
@@ -481,7 +481,7 @@ KARUZELE = [
          opis='Pierwsze wrażenie kupujący mają ze zdjęć. Krótka lista, którą można zrobić jeszcze dziś. '
               'Poradnik PDF wyślę każdemu, kto napisze komentarz „PORADNIK”.',
          pytanie='Chcą Państwo pełną listę? Proszę napisać „PORADNIK” 👇',
-         link='👉 Poradnik i kalkulator: https://nieruchomosci-bez-stresu.org',
+         link='👉 Poradnik i kalkulator: https://www.nieruchomosci-bez-stresu.org',
          tagi='#homestaging #zdjecianieruchomosci'),
     dict(dir='04-wylacznosc-mity', seed=4, c=('#123D2E', '#1F7A55'),
          tytul='Umowa na wyłączność – mity i fakty',

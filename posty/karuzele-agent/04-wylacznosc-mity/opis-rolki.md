@@ -21,7 +21,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 Umowa na wyłączność – pułapka czy korzyść?
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 Mit: „Tracę kontrolę nad sprzedażą”. Fakt: to Państwo akceptują cenę, termin i kupującego. Mit: „Więcej agentów = szybsza sprzedaż”. Fakt: ta sama oferta w kilku cenach i wersjach budzi nieufność kupujących. Jedna osoba odpowiada za wynik – jeden plan, jedna cena, jeden kontakt dla Państwa.
 

@@ -22,7 +22,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 30 minut, które zmieniają zdjęcia oferty.
 
-👉 Poradnik i kalkulator: https://nieruchomosci-bez-stresu.org
+👉 Poradnik i kalkulator: https://www.nieruchomosci-bez-stresu.org
 
 Światło: odsłonięte okna, zdjęcia w dzień, włączone lampy. Mniej znaczy więcej: puste blaty, schowane drobiazgi, zamknięta deska sedesu. Szczegóły: pościelone łóżko, świeże ręczniki, kwiat lub owoce na stole.
 

@@ -1,6 +1,6 @@
 Sprzedają Państwo mieszkanie? Spokojna sprzedaż zaczyna się na długo przed pierwszym ogłoszeniem.
 
-👉 Więcej porad: https://nieruchomosci-bez-stresu.org
+👉 Więcej porad: https://www.nieruchomosci-bez-stresu.org
 
 1. Wycena – cena oparta na transakcjach z okolicy, nie na życzeniach. 2. Dokumenty – księga wieczysta i zaświadczenia przygotowane wcześniej, bez nerwowego kompletowania w ostatniej chwili.
 
@@ -14,6 +14,6 @@ Który krok jest dla Państwa najtrudniejszy? Proszę napisać w komentarzu 👇
 
 Maciej Styczek | METROHOUSE Wrocław
 📞 572 518 617 | ✉️ mstyczek@metrohouse.pl
-🌐 https://nieruchomosci-bez-stresu.org
+🌐 https://www.nieruchomosci-bez-stresu.org
 
 #nieruchomoscibezstresu #nieruchomosciwroclaw #agentnieruchomosci #metrohouse #sprzedazmieszkania #wroclaw #wycenanieruchomosci #homestaging #ksiegawieczysta

@@ -23,7 +23,7 @@ Maciej Styczek | METROHOUSE Wrocław
 
 Sprzedają Państwo mieszkanie? 3 rzeczy, które warto zrobić przed ogłoszeniem.
 
-👉 https://nieruchomosci-bez-stresu.org
+👉 https://www.nieruchomosci-bez-stresu.org
 
 1. Przygotowanie wnętrza – porządek, światło, drobne naprawy.
 2. Zdjęcia i rolka – pierwsze wrażenie kupujący mają w telefonie.
