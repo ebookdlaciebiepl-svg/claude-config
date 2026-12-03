@@ -76,6 +76,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - Zawartość: informacje o marce, sekcje „O nas” i „Co zyskują Państwo”, kontakt z przyciskami telefonu i e-maila (dane z sekcji „Baner kontaktowy”).
 - Polityka prywatności: https://nieruchomosci-bez-stresu.org/polityka-prywatnosci/ (administrator danych: Quality&Print sp. z o.o.).
 - W materiałach (opisy profili na Instagramie, TikToku i Facebooku, CTA rolek, grafiki) używaj wyłącznie adresu https://nieruchomosci-bez-stresu.org.
+- Facebook marki (link do udostępniania): https://www.facebook.com/share/19zJCiRUDr/
 
 ## Rolki
 
