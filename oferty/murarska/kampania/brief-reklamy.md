@@ -7,7 +7,7 @@ Ten brief niczego nie uruchamia – kampanię zakłada i opłaca właściciel ko
 ## 1. Cel kampanii
 
 - **Rekomendacja: Zaangażowanie → Wiadomości** (Messenger + Instagram Direct, opcjonalnie WhatsApp). Najkrótsza droga do rozmowy i umówienia prezentacji; przycisk „Wyślij wiadomość”, powitanie i szybkie odpowiedzi z `teksty.md`.
-- **Alternatywa: Kontakty (leady) → Formularz kontaktowy** (imię, telefon, pytanie „Kiedy pasuje Państwu prezentacja?”, zgoda + link do polityki prywatności https://nieruchomosci-bez-stresu.org/polityka-prywatnosci/). Typ formularza „Wyższa intencja” (ekran potwierdzenia) – mniej, ale lepszych kontaktów.
+- **Alternatywa: Kontakty (leady) → Formularz kontaktowy** (imię, telefon, pytanie „Kiedy pasuje Państwu prezentacja?”, zgoda + link do polityki prywatności https://www.nieruchomosci-bez-stresu.org/polityka-prywatnosci/). Typ formularza „Wyższa intencja” (ekran potwierdzenia) – mniej, ale lepszych kontaktów.
 - Leady obsłużyć w ciągu 1 godziny w godzinach pracy (szybkość kontaktu decyduje o umówieniu prezentacji).
 
 ## 2. Kategoria specjalna – SPRAWDZIĆ przy zakładaniu
