@@ -3,6 +3,7 @@
 #   szkic     -> plan-mieszkania-szkic.jpg/.pdf (z oznaczeniami do weryfikacji)
 #   koncowy   -> plan-mieszkania.jpg/.pdf (wersja do ogłoszenia)
 #   bez_mebli -> plan-mieszkania-bez-mebli.jpg/.pdf (wersja do ogłoszenia, bez mebli i wyposażenia)
+#   propozycja -> plan-propozycja-aranzacji.jpg/.pdf (nowa propozycja aranżacji: otwarta kuchnia, ta sama geometria)
 # Układ współrzędnych w metrach (wymiary wnętrz), x w prawo, y w górę; linia drzwi wejściowych y=0.
 # Pomieszczenia rozsunięte o grubość ścian działowych. Po odpowiedziach właściciela poprawiaj sekcję PARAMETRY.
 import math
@@ -15,10 +16,12 @@ from PIL import Image, ImageDraw, ImageFont
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONTS = os.path.join(HERE, '..', '..', '..', 'assets', 'fonty')
 TRYB = sys.argv[1] if len(sys.argv) > 1 else 'szkic'
-assert TRYB in ('szkic', 'koncowy', 'bez_mebli'), TRYB
+assert TRYB in ('szkic', 'koncowy', 'bez_mebli', 'propozycja'), TRYB
 KONC = TRYB != 'szkic'
 MEBLE = TRYB != 'bez_mebli'
-OUT = os.path.join(HERE, {'szkic': 'plan-mieszkania-szkic', 'koncowy': 'plan-mieszkania', 'bez_mebli': 'plan-mieszkania-bez-mebli'}[TRYB])
+PROP = TRYB == 'propozycja'
+OUT = os.path.join(HERE, {'szkic': 'plan-mieszkania-szkic', 'koncowy': 'plan-mieszkania', 'bez_mebli': 'plan-mieszkania-bez-mebli',
+                          'propozycja': 'plan-propozycja-aranzacji'}[TRYB])
 WYSOKOSC = 2.42
 WYS_OKNO = 2.16          # wysokość mieszkania przy samym oknie (pomiar właściciela)
 ZEWN = 0.28              # ściany zewnętrzne – grubość poglądowa
@@ -64,6 +67,8 @@ DRZWI = [
     ('x', kor_s, DZ, 0.10, 0.70, 'a', True),                    # łazienka 0,60 – do środka, na ścianę od klatki
     ('x', XP, -DZ, kor_d - 0.85, kor_d - 0.05, 'b', True),      # kuchnia 0,80 – otwierana NA korytarz, przy końcu korytarza
 ]
+if PROP:
+    DRZWI = DRZWI[:4]                                           # propozycja: kuchnia otwarta, bez drzwi
 OSCIEZE = (ku_b - 0.36 - 2.00 - 0.50) / 2                       # różnica szerokości kuchni rozłożona na ościeża
 # okna: (x lica wewn., y0, y1, zewnątrz +1/-1, czy założenie)
 OKNA = [
@@ -89,6 +94,35 @@ assert WOLNE_KUCHNIA >= 0, WOLNE_KUCHNIA                         # ciąg mieści
 SZAFKI = (XP + 0.10, KY1 - 0.60, KX1 - 0.95, KY1)
 LODOWKA = (KX1 - 0.95, KY1 - 0.65, KX1 - 0.35, KY1)
 STOLIK = (KX1 - 0.55, 2.72, KX1, 3.32)
+
+# ---- tryb propozycja: nowy układ na tej samej geometrii (ściany zewn., szachty, okna, piony bez zmian) ----
+SCIANA_USUN = (kor_s, KUCHNIA[1], XP, kor_d)                    # ścianka 0,10 korytarz/kuchnia – do usunięcia
+BLAT = (XP, KY0, ZLEW[2], KY0 + 0.60)                           # ciągła zabudowa wzdłuż ściany z pionami (zlew, płyta, pralka, kocioł)
+SLUPEK = (XP, KY1 - 0.60, XP + 1.00, KY1)                       # lodówka + słupek
+STOL = (KX1 - 0.80, BLAT[3] + 0.70, KX1, BLAT[3] + 1.80)        # stół 0,80 × 1,10 przy oknie kuchni
+KRZ = 0.42
+KRZESLA = [(STOL[0] - 0.02 - KRZ, STOL[1] + 0.12), (STOL[0] - 0.02 - KRZ, STOL[3] - 0.12 - KRZ),
+           (STOL[0] + 0.19, STOL[1] - 0.02 - KRZ), (STOL[0] + 0.19, STOL[3] + 0.02)]
+ZABUDOWA_KOR = (0.0, 1.95, 0.50, 3.60)                          # szafa w przedpokoju gł. 0,50
+PRYSZNIC = (LAZ_SZEROKA[2] - 0.80, 0.0, LAZ_SZEROKA[2], ls_b)  # prysznic walk-in w miejscu wanny
+UMYW_P = (LAZ_SZEROKA[0], ls_b - 0.32, PRYSZNIC[0] - 0.02, ls_b)
+GRZ_P = (PRYSZNIC[0] - 0.50, 0.0, PRYSZNIC[0] - 0.05, 0.07)
+LOZKO = (XL + 0.45, POKOJ1[3] - 2.00, XL + 2.05, POKOJ1[3])    # łóżko 160 × 200, wezgłowie przy ścianie końcowej
+NOCNE = [(LOZKO[0] - 0.40, LOZKO[3] - 0.40, LOZKO[0], LOZKO[3]), (LOZKO[2], LOZKO[3] - 0.40, LOZKO[2] + 0.40, LOZKO[3])]
+SZAFA_P1 = (-DZ - 0.60, 1.95, -DZ, POKOJ1[3])                   # szafa 0,60 wzdłuż ściany od korytarza, za drzwiami
+BIURKO = (XL, 1.05, XL + 0.60, 2.25)                            # biurko 1,20 × 0,60 przy oknie
+KRZ_B = (BIURKO[2] + 0.02, 1.43, BIURKO[2] + 0.47, 1.88)
+SOFA = (XL + 0.55, PDZ - 0.90, XL + 2.65, PDZ)                  # sofa 2,10 × 0,90 przy ściance od pokoju 1
+STOLIK_K = (XL + 1.15, -1.05, XL + 2.05, -0.50)
+RTV = (XL + 0.85, SALON[1], XL + 2.35, SALON[1] + 0.40)
+# samosprawdzenie: przejścia ≥ 0,70 i drzwi niezablokowane
+assert STOL[1] - BLAT[3] >= 0.70 - 1e-9                         # blat – stół
+assert XP - ZABUDOWA_KOR[2] >= 0.70 and SLUPEK[0] - ZABUDOWA_KOR[2] >= 0.70   # przedpokój przy zabudowie
+assert SZAFA_P1[0] - LOZKO[2] >= 0.70                           # łóżko – szafa
+assert SZAFA_P1[1] > 1.80 and ZABUDOWA_KOR[1] > 1.80            # skrzydło drzwi pokoju 1 (y 1,00–1,80) wolne
+assert -DZ - 0.70 - SOFA[2] >= 0.10                             # skrzydło drzwi salonu (0,70) nie zahacza o sofę
+assert KRZESLA[0][0] >= SLUPEK[2] and KRZESLA[3][1] + KRZ <= KY1 # krzesła mieszczą się
+assert UMYW_P[2] - UMYW_P[0] >= 0.35 and LOZKO[1] > BIURKO[3]
 
 W = H = 2400
 S = 160                  # px na metr
@@ -156,6 +190,9 @@ for r in POMIESZCZENIA:
     rect(r, fill=CZERN, grow=ZEWN)
 for r in POMIESZCZENIA:
     rect(r, fill=TLO)
+if PROP:                                                        # usunięta ścianka: kontur przerywany
+    rect(SCIANA_USUN, fill=TLO)
+    dashed_rect(SCIANA_USUN, ZLOTO, 3)
 rect((-DZ, -TW, KORYTARZ[2] + ZEWN, 0.0), fill=CZERN)            # ściana wejściowa (grubsza)
 rect((XU + 0.20, -3.0, kor_s, -TW), fill=TLO)                    # klatka schodowa (poza mieszkaniem)
 rect(SZACHT, fill=(214, 207, 196))
@@ -217,6 +254,7 @@ if MEBLE:                                                       # meble i wyposa
     text((x, y + 12), num(szafa), SANS(16), fill=SZARY)
     mebel(SZAFA_KOR)
     d.line([P(SZAFA_KOR[0], kor_d), P(SZAFA_KOR[2], kor_d)], fill=CZERN, width=5)   # front zabudowy (drzwiczki)
+if MEBLE and not PROP:
     # łazienka
     rect(WANNA, fill=MEBEL, outline=CZERN, width=3)
     rect((WANNA[0] + 0.07, WANNA[1] + 0.08, WANNA[2] - 0.07, WANNA[3] - 0.08), outline=SZARY, width=2)
@@ -257,6 +295,89 @@ if MEBLE:                                                       # meble i wyposa
     x, y = srodek(KOCIOL)                                           # podpis wewnątrz symbolu kotła
     text((x, y - 8), 'kocioł', SANSB(12))
     text((x, y + 8), 'gazowy', SANSB(12))
+if PROP:
+    # łazienka: prysznic walk-in w miejscu wanny, WC bez zmian
+    rect(PRYSZNIC, fill=(232, 236, 236), outline=CZERN, width=3)
+    d.line([P(PRYSZNIC[0], 0.45), P(PRYSZNIC[0], ls_b)], fill=(120, 150, 160), width=6)   # szklana ścianka
+    cx, cy = P((PRYSZNIC[0] + PRYSZNIC[2]) / 2, ls_b - 0.30)
+    d.ellipse([cx - 8, cy - 8, cx + 8, cy + 8], outline=SZARY, width=2)
+    text(P((PRYSZNIC[0] + PRYSZNIC[2]) / 2, 0.75), 'prysznic', SANSB(16), fill=SZARY)
+    text(P((PRYSZNIC[0] + PRYSZNIC[2]) / 2, 0.60), 'walk-in', SANSB(16), fill=SZARY)
+    rect(WC, fill=MEBEL, outline=SZARY, width=3)
+    x0, ytop = P(WC[0], WC[3])[0], P(0, WC[3])[1]
+    x1 = P(WC[2], 0)[0]
+    d.rectangle([x0, ytop, x1, ytop + round(0.17 * S)], fill=MEBEL, outline=SZARY, width=3)
+    d.ellipse([x0 + 5, ytop + round(0.17 * S), x1 - 5, P(0, WC[1])[1]], fill=MEBEL, outline=SZARY, width=3)
+    text((round((x0 + x1) / 2), P(0, WC[1])[1] + 16), 'WC', SANSB(16), fill=SZARY)
+    mebel(UMYW_P)
+    d.ellipse([P(UMYW_P[0] + 0.05, UMYW_P[3] - 0.04), P(UMYW_P[2] - 0.05, UMYW_P[1] + 0.05)], outline=SZARY, width=2)
+    rect(GRZ_P, fill=SZARY)
+    # aneks kuchenny: ciągła zabudowa, płyta indukcyjna, pralka pod blatem, kocioł gazowy bez zmian
+    mebel(BLAT)
+    for k in (0, 1):
+        zx = ZLEW[0] + 0.06 + k * 0.36
+        rect((zx, ZLEW[1] + 0.12, zx + 0.30, ZLEW[3] - 0.08), outline=SZARY, width=2)
+    rect(KUCHENKA, fill=(70, 62, 60))
+    for dx, dy in ((0.16, 0.17), (0.44, 0.17), (0.16, 0.43), (0.44, 0.43)):
+        x, y = P(KUCHENKA[0] + dx, KUCHENKA[1] + dy)
+        d.ellipse([x - 11, y - 11, x + 11, y + 11], outline=(200, 192, 180), width=2)
+    rect(PRALKA, outline=SZARY, width=2)
+    text(P((PRALKA[0] + PRALKA[2]) / 2, PRALKA[1] + 0.44), 'pralka', SANSB(15), fill=SZARY)
+    rect(KOCIOL, fill=(228, 222, 210))
+    dashed_rect(KOCIOL, CZERN, 3)
+    x, y = srodek(KOCIOL)
+    text((x, y - 8), 'kocioł', SANSB(12))
+    text((x, y + 8), 'gazowy', SANSB(12))
+    text(P((ZLEW[0] + ZLEW[2]) / 2, BLAT[3] + 0.12), 'zlew', SANS(17), fill=SZARY)
+    text(P((KUCHENKA[0] + KUCHENKA[2]) / 2, BLAT[3] + 0.12), 'płyta indukcyjna', SANS(17), fill=SZARY)
+    mebel(SLUPEK)
+    x, y = srodek(SLUPEK)
+    text((x, y - 10), 'lodówka', SANSB(16), fill=SZARY)
+    text((x, y + 10), '+ słupek', SANS(15), fill=SZARY)
+    for kx, ky in KRZESLA:
+        rect((kx, ky, kx + KRZ, ky + KRZ), fill=TLO, outline=SZARY, width=3)
+    mebel(STOL)
+    x, y = srodek(STOL)
+    text((x, y - 10), 'stół', SANSB(16), fill=SZARY)
+    text((x, y + 10), '0,80 × 1,10', SANS(14), fill=SZARY)
+    # przedpokój: szafa wnękowa
+    mebel(ZABUDOWA_KOR, krzyz=True)
+    x, y = srodek(ZABUDOWA_KOR)
+    d.rectangle([x - 30, y - 26, x + 30, y + 24], fill=MEBEL)
+    text((x, y - 12), 'szafa', SANSB(16), fill=SZARY)
+    text((x, y + 12), num(ZABUDOWA_KOR[3] - ZABUDOWA_KOR[1]), SANS(15), fill=SZARY)
+    # sypialnia: łóżko 160 × 200, szafki nocne, szafa, biurko do pracy zdalnej
+    mebel(LOZKO)
+    for k in (0, 1):
+        px = LOZKO[0] + 0.10 + k * 0.72
+        rect((px, LOZKO[3] - 0.42, px + 0.68, LOZKO[3] - 0.10), fill=TLO, outline=SZARY, width=2)
+    rect((LOZKO[0], LOZKO[1], LOZKO[2], LOZKO[3] - 0.55), fill=(228, 218, 196), outline=SZARY, width=3)
+    x, y = srodek((LOZKO[0], LOZKO[1], LOZKO[2], LOZKO[3] - 0.55))
+    text((x, y - 12), 'łóżko', SANSB(18), fill=SZARY)
+    text((x, y + 12), '160 × 200', SANS(16), fill=SZARY)
+    for r in NOCNE:
+        mebel(r)
+    mebel(SZAFA_P1, krzyz=True)
+    x, y = srodek(SZAFA_P1)
+    d.rectangle([x - 32, y - 26, x + 32, y + 24], fill=MEBEL)
+    text((x, y - 12), 'szafa', SANSB(16), fill=SZARY)
+    text((x, y + 12), num(SZAFA_P1[3] - SZAFA_P1[1]), SANS(15), fill=SZARY)
+    rect(KRZ_B, fill=TLO, outline=SZARY, width=3)
+    mebel(BIURKO)
+    x, y = srodek(BIURKO)
+    lbl = Image.new('RGBA', (180, 40), (0, 0, 0, 0))
+    ImageDraw.Draw(lbl).text((90, 20), 'biurko 1,20', font=SANSB(16), fill=SZARY, anchor='mm')
+    lbl = lbl.rotate(90, expand=True)
+    img.paste(lbl, (x - 20, y - 90), lbl)
+    # salon: sofa, stolik kawowy, szafka RTV
+    mebel(SOFA)
+    rect((SOFA[0], SOFA[3] - 0.25, SOFA[2], SOFA[3]), fill=(228, 218, 196), outline=SZARY, width=2)
+    for k in (1, 2):
+        xx = SOFA[0] + k * (SOFA[2] - SOFA[0]) / 3
+        d.line([P(xx, SOFA[1] + 0.05), P(xx, SOFA[3] - 0.25)], fill=SZARY, width=2)
+    text(P((SOFA[0] + SOFA[2]) / 2, SOFA[1] + 0.30), 'sofa', SANSB(17), fill=SZARY)
+    mebel(STOLIK_K)
+    mebel(RTV, 'szafka RTV', fs=16)
 rect(SZACHT_SALON, outline=CZERN, width=3)                      # krawędź szachtu nad obrysem szafy
 x, y = srodek(SZAFA_KOR)                                        # wnęka w korytarzu – podpis w obu wariantach
 text((x, y - 9), 'wnęka/szafa' if MEBLE else 'wnęka', SANSB(14), fill=SZARY)
@@ -288,18 +409,53 @@ def opis(cx, cy, nazwa, r_pole, wym, fs=38):
     text((x, y + 2), f'{num(r_pole)} m²', SANSB(fs - 4), fill=ZLOTO_T)
     text((x, y + 48), wym, SANS(26), fill=SZARY)
 
-opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], f'{xx_(sal_g, sal_d)} − szacht {xx_(sz_d, sz_g)}')
-opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], xx_(p1_g, p1_d))
-opis(2.45, 3.22, 'KUCHNIA', A['kuchnia'], xx_(ku_a, ku_b), fs=30)
-x, y = P(0.66, 2.35)
-for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), CZERN), (f'{num(A["korytarz"])} m²', SANSB(28), ZLOTO_T), (xx_(kor_s, kor_d), SANS(22), SZARY)]):
-    text((x, y - 60 + i * 40), s, f, fill=c)
+DZIENNA = r2(A['korytarz'] + A['kuchnia'])                     # propozycja: przedpokój + aneks kuchenny z jadalnią
+assert r2(DZIENNA + A['salon'] + A['pokój 1'] + A['łazienka']) == POW_CEL
+if PROP:
+    opis(-1.95, -2.05, 'POKÓJ 2 · SALON', A['salon'], f'{xx_(sal_g, sal_d)} − szacht {xx_(sz_d, sz_g)}')
+    x, y = P(-1.62, 1.62)
+    text((x, y - 40), 'POKÓJ 1 · SYPIALNIA', SANSB(26))
+    text((x, y + 2), f'{num(A["pokój 1"])} m²', SANSB(28), fill=ZLOTO_T)
+    text((x, y + 40), xx_(p1_g, p1_d), SANS(22), fill=SZARY)
+    x, y = P(1.72, 3.03)
+    d.rectangle([x - 150, y - 70, x + 150, y + 72], fill=TLO)
+    for i, (s, f, c) in enumerate([('STREFA DZIENNA', SANSB(28), CZERN), (f'{num(DZIENNA)} m²', SANSB(28), ZLOTO_T),
+                                   ('przedpokój + aneks', SANS(21), SZARY), ('kuchenny z jadalnią', SANS(21), SZARY)]):
+        text((x, y - 50 + i * 34), s, f, fill=c)
+else:
+    opis(-1.95, -1.35, 'POKÓJ 2 · SALON', A['salon'], f'{xx_(sal_g, sal_d)} − szacht {xx_(sz_d, sz_g)}')
+    opis(-1.85, 2.85, 'POKÓJ 1', A['pokój 1'], xx_(p1_g, p1_d))
+    opis(2.45, 3.22, 'KUCHNIA', A['kuchnia'], xx_(ku_a, ku_b), fs=30)
+    x, y = P(0.66, 2.35)
+    for i, (s, f, c) in enumerate([('KORY-', SANSB(30), CZERN), ('TARZ', SANSB(30), CZERN), (f'{num(A["korytarz"])} m²', SANSB(28), ZLOTO_T), (xx_(kor_s, kor_d), SANS(22), SZARY)]):
+        text((x, y - 60 + i * 40), s, f, fill=c)
 x, y = P(1.85, -0.62)
 text((x, y), 'ŁAZIENKA', SANSB(26), anchor='lm')
 text((x + 150, y), f'{num(A["łazienka"])} m²', SANSB(26), fill=ZLOTO_T, anchor='lm')
 etykieta_szachtu(SZACHT, xx_(lw_a, ls_b - lw_b))
 text(P(1.85, -0.85), f'kształt L: {xx_(lw_a, lw_b)} + {xx_(ls_a, ls_b)}', SANS(22), fill=SZARY, anchor='lm')
 text(P(1.85, -1.05), 'szer. okna w łazience ' + ('' if KONC else 'ok. ') + '0,80', SANS(22), fill=SZARY, anchor='lm')
+if PROP:                                                        # opis zmian z korzyściami
+    bx, by = 1545, 1405
+    text((bx, by), 'CO ZYSKUJĄ PAŃSTWO', SANSB(26), anchor='lm')
+    d.line([(bx, by + 24), (bx + 120, by + 24)], fill=ZLOTO, width=3)
+    PUNKTY = [
+        ('Większa strefa dzienna', f'kuchnia otwarta na przedpokój ({num(DZIENNA)} m²),', 'stół dla 4 osób przy oknie'),
+        ('Wygodna sypialnia', 'łóżko 160 × 200, szafki nocne', f'i szafa {num(SZAFA_P1[3] - SZAFA_P1[1])} m'),
+        ('Miejsce do pracy zdalnej', 'biurko 1,20 m przy oknie w sypialni', ''),
+        ('Więcej miejsca do przechowywania', f'szafa w przedpokoju {num(ZABUDOWA_KOR[3] - ZABUDOWA_KOR[1])} m, szafa w salonie', f'{num(szafa)} m, pełna zabudowa kuchenna'),
+        ('Nowoczesna łazienka', 'prysznic walk-in w miejscu wanny', ''),
+    ]
+    yy = by + 62
+    for i, (t, l1, l2) in enumerate(PUNKTY):
+        d.ellipse([bx, yy - 14, bx + 28, yy + 14], fill=ZLOTO)
+        text((bx + 14, yy + 1), str(i + 1), SANSB(17), fill=TLO)
+        text((bx + 42, yy), t, SANSB(22), anchor='lm')
+        for l in (l1, l2):
+            if l:
+                yy += 30
+                text((bx + 42, yy), l, SANS(20), fill=SZARY, anchor='lm')
+        yy += 44
 
 # 6) linie wymiarowe
 def wymiar(p, q, label, off, vertical, fs=30):
@@ -348,7 +504,10 @@ if not KONC:
     znacznik(P(SZACHT_SALON[0] - 0.30, -3.10), 1)
 
 # 9) tytuł
-if KONC:
+if PROP:
+    TYTUL = 'Nowa propozycja aranżacji – ul. Murarska, Wrocław'
+    PODTYTUL = f'{num(SUMA)} m²  ·  2 pokoje  ·  propozycja podziału przestrzeni'
+elif KONC:
     TYTUL = 'Plan mieszkania – ul. Murarska, Wrocław'
     PODTYTUL = f'Powierzchnia {num(SUMA)} m² (wg księgi wieczystej)  ·  2 pokoje  ·  wysokość {num(WYSOKOSC)} m (przy oknie {num(WYS_OKNO)} m)'
 else:
@@ -370,7 +529,7 @@ text((LX + 90, yy), 'okno (wysokość parapetów ok. 0,9 m)', SANS(23), anchor='
 yy = LY + 92
 d.line([(LX + 8, yy + 18), (LX + 8, yy - 26)], fill=CZERN, width=5)
 d.arc([LX + 8 - 44, yy + 18 - 44, LX + 8 + 44, yy + 18 + 44], 270, 360, fill=SZARY, width=3)
-text((LX + 90, yy), 'drzwi z kierunkiem otwierania (wejście, pokój 1, kuchnia 0,80 · salon 0,70 · łazienka 0,60)', SANS(23), anchor='lm')
+text((LX + 90, yy), 'drzwi z kierunkiem otwierania (wejście, pokój 1' + ('' if PROP else ', kuchnia') + ' 0,80 · salon 0,70 · łazienka 0,60)', SANS(23), anchor='lm')
 yy = LY + 136
 d.rectangle([LX, yy - 9, LX + 70, yy + 9], fill=CZERN)
 text((LX + 90, yy), f'ściany: działowe {num(DZ)} m; zewnętrzne – grubość poglądowa', SANS(23), anchor='lm')
@@ -380,6 +539,12 @@ for k in range(0, 70, 12):
     d.line([(LX + k, yy + 13), (LX + min(k + 27, 70), yy + 13 - (min(k + 27, 70) - k))], fill=SZARY, width=2)
 text((LX + 90, yy), 'szacht (pion instalacyjny)', SANS(23), anchor='lm')
 yy = LY + 224
+if PROP:
+    dashed((LX, yy - 8), (LX + 70, yy - 8), ZLOTO, 3, 14, 8)
+    dashed((LX, yy + 8), (LX + 70, yy + 8), ZLOTO, 3, 14, 8)
+    text((LX + 90, yy), 'ścianka działowa do usunięcia (propozycja: otwarcie kuchni na przedpokój)', SANS(23), anchor='lm')
+    text((LX, yy + 52), 'Propozycja poglądowa – zmiany ścian działowych wymagają sprawdzenia konstrukcji i ewentualnych zgód (wspólnota/nadzór budowlany).', SANSB(21), fill=ZALOZ, anchor='lm')
+    text((LX, yy + 88), 'Kocioł gazowy pozostaje w kuchni. Przy instalacji gazowej otwarcie kuchni wymaga sprawdzenia przepisów (m.in. wentylacji, ewentualnie drzwi lub ścianki).', SANS(20), fill=ZALOZ, anchor='lm')
 if not KONC:
     dashed((LX, yy), (LX + 70, yy), ZALOZ, 5, 14, 8)
     text((LX + 90, yy), 'orientacyjne (do sprawdzenia na miejscu):', SANSB(23), fill=ZALOZ, anchor='lm')
@@ -395,7 +560,9 @@ d.rectangle([sx, sy - 8, sx + S // 2, sy + 8], fill=CZERN)
 d.rectangle([sx + S // 2, sy - 8, sx + S, sy + 8], outline=CZERN, width=3)
 text((sx, sy + 30), '0', SANS(22))
 text((sx + S, sy + 30), '1 m', SANS(22))
-if KONC:
+if PROP:
+    text((W // 2, H - 36), f'Powierzchnie wg obecnego układu (razem {num(POW_CEL)} m² wg księgi wieczystej; pas po usuniętej ściance ok. {num(pole(SCIANA_USUN))} m² niewliczony). Meble przykładowe.', SANS(20), fill=SZARY)
+elif KONC:
     text((W // 2, H - 40), f'Plan poglądowy. Wymiary wnętrz orientacyjne (pomiar taśmą), uzgodnione z powierzchnią {num(POW_CEL)} m² wg księgi wieczystej.', SANS(22), fill=SZARY)
 else:
     text((W // 2, H - 64), f'Wymiary orientacyjne, uzgodnione z powierzchnią {num(POW_CEL)} m²; pomiary taśmą z dokładnością ok. ±1–2 cm.', SANS(20), fill=SZARY)
