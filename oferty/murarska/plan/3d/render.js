@@ -1,5 +1,6 @@
 // Render wizualizacji 3D do JPG (2400×1800): node render.js [katalog_three]
 // UKLAD=propozycja node render.js … → nowa propozycja aranżacji (plan-3d-propozycja*.jpg)
+// UKLAD=luksus node render.js … → wersja premium (plan-3d-luksus*.jpg)
 // aranzacja.html ładuje three.js z CDN (jsDelivr). Bez dostępu do CDN podaj lokalną kopię pakietu
 // three@0.160.0 (np. z `npm pack three@0.160.0`) – zapytania do CDN zostaną obsłużone z dysku.
 const http = require('http');
@@ -32,10 +33,10 @@ const serwer = http.createServer((req, res) => {
       route.fulfill({ path: path.join(THREE_DIR, rel), contentType: 'text/javascript' });
     });
   }
-  const PROP = process.env.UKLAD === 'propozycja';
-  const nazwa = PROP ? 'plan-3d-propozycja' : 'plan-3d-aranzacja';
+  const PROP = process.env.UKLAD === 'propozycja', LUX = process.env.UKLAD === 'luksus';
+  const nazwa = LUX ? 'plan-3d-luksus' : PROP ? 'plan-3d-propozycja' : 'plan-3d-aranzacja';
   const widoki = [['1', nazwa + '.jpg'], ['2', nazwa + '-widok-2.jpg']];
-  const extra = (process.env.SIATKA ? '&grid=1' : '') + (PROP ? '&layout=propozycja' : '');
+  const extra = (process.env.SIATKA ? '&grid=1' : '') + (LUX ? '&layout=luksus' : PROP ? '&layout=propozycja' : '');
   for (const [v, plik] of widoki) {
     await page.goto(`http://127.0.0.1:${port}/oferty/murarska/plan/3d/aranzacja.html?view=${v}${extra}`);
     await page.waitForFunction(() => window.__gotowe === true, null, { timeout: 300000 });
