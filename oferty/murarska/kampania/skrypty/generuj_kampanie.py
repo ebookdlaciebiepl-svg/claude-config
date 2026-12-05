@@ -2,6 +2,7 @@
 # Koncept „Dziś / Po odświeżeniu”: zdjęcie stanu obecnego nad wizualizacją AI (każda wizualizacja z etykietą).
 # Uzycie: python3 -I generuj_kampanie.py ZRODLA_DIR OUT_DIR   (ZRODLA: 16.jpg..25.jpg, poza repo)
 # Rolka: klatki RGB -> ffmpeg (bez muzyki, cicha ścieżka AAC). Teksty sprawdzane na kontrast >= 4.5:1.
+# Rolki w „stylu 1” (styl1(): pasek górny z flagami i Metrohouse, pasek dolny z kontaktem, śnieg) – karuzela bez zmian.
 import os, subprocess, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
@@ -26,6 +27,7 @@ CENA_S, CENA_M2_S = '430 000 zł', '10 238 zł/m²'
 
 # ---------- kontrast (WCAG) ----------
 WORST = [99, '']
+BOXES = []   # prostokąty napisów bieżącej klatki – śnieg (styl1) ich nie zasłania
 def _L(a):
     a = np.asarray(a, dtype=float) / 255
     a = np.where(a <= 0.03928, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
@@ -34,8 +36,8 @@ def _L(a):
 def text(img, xy, s, f, fill, anchor='la', check=True):
     """Tekst z asercją kontrastu względem najjaśniejszego i najciemniejszego piksela tła pod napisem."""
     d = ImageDraw.Draw(img)
+    box = d.textbbox(xy, s, font=f, anchor=anchor); BOXES.append(box)
     if check:
-        box = d.textbbox(xy, s, font=f, anchor=anchor)
         box = (max(0, box[0]), max(0, box[1]), min(img.width, box[2]), min(img.height, box[3]))
         L = _L(img.convert('RGB').crop(box))
         lt = _L(np.array([fill[:3]]))[0]
@@ -315,6 +317,29 @@ LOGO_S, LOGO_M = logo_round(130)
 # strefa bezpieczna Reels: kluczowy tekst w y 250..1520, x < 960
 SAFE = (250, 1520, 960)
 
+# ---------- „styl 1” – wspólna oprawa rolek (wzór: rolka BF z flagami) ----------
+# Paski wycięte 1:1 z klatek rolki-wzoru (mediana klatek, bez płatków); flagi wchodzą po jednej, z każdym nowym zdjęciem.
+PASEK_G, PASEK_D = (Image.open(f'{REPO}/assets/baner/pasek-{n}.png').convert('RGB') for n in ('gorny', 'dolny'))
+FLAGI_X = (120, 220, 318, 416, 514, 612, 712)   # początek pola flagi w pasku: PL, UK, UA, KR, IT, CN; 712 = koniec
+SNIEG = np.random.default_rng(7).random((110, 4))  # płatek: x, faza y, wielkość (większy = szybszy), faza kołysania
+KROPKI = {d: rmask(d, d, d / 2) for d in range(4, 15)}
+
+def styl1(img, t, flagi=6, logo=True):
+    """Gotowa klatka -> RGB: śnieg (omija napisy z text()), pasek górny z `flagi` flagami, pasek dolny, „RYNEK WTÓRNY”."""
+    img = img.convert('RGBA'); m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
+    for x, ph, v, k in SNIEG:
+        m.paste(KROPKI[round(4 + 10 * v * v)], (round(x * W + 14 * np.sin(0.9 * t + 6.28 * k)), round((ph * H + (60 + 80 * v) * t) % H)))
+    for b in BOXES: d.rectangle((b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8), fill=0)
+    img.paste(WHITE, (0, 0), m)
+    img.paste(PASEK_G, (0, 0)); img.paste(PASEK_D, (0, H - PASEK_D.height))
+    d = ImageDraw.Draw(img)
+    d.rectangle((FLAGI_X[flagi], 0, 712, 88), fill=PASEK_G.getpixel((116, 40)))   # flagi, które jeszcze nie weszły
+    f = SANSB(30); s = 'RYNEK WTÓRNY'; pw = round(d.textlength(s, font=f)) + 60   # złota pigułka jak etykieta we wzorze
+    d.rounded_rectangle((40, 116, 40 + pw, 174), 29, fill=GOLD)
+    text(img, (40 + pw / 2, 145), s, f, BLACK, 'mm')
+    if logo: img.paste(LOGO_S, (W - 130 - 40, 112), LOGO_M)   # logo marki zawsze w tym samym rogu, pod paskiem
+    return img.convert('RGB')
+
 def faded(img, a, draw):
     # a >= 1: rysuj wprost na klatce (z asercją kontrastu); a < 1: na warstwie z przezroczystością (wejście)
     if a >= 1: return draw(img, True)
@@ -446,13 +471,14 @@ SCENES = [  # (czas trwania, funkcja)
     (2.6, sc_end),
 ]
 
-def frame_at(t):
-    t0 = 0
+_s = np.cumsum([d for d, _ in SCENES])
+FLAGI_T = (0, 0.25, _s[0], _s[0] + 0.5, _s[1], _s[1] + 0.5)   # nowa flaga z każdym nowym zdjęciem: start sceny, odsłonięcie wizualizacji
+
+def frame_at(t, flagi=None):
+    BOXES.clear(); t0 = 0
     for i, (dur, fn) in enumerate(SCENES):
-        if t < t0 + dur or i == len(SCENES) - 1:
-            img = fn(t - t0, dur)
-            if i < len(SCENES) - 1: img.paste(LOGO_S, (W - 130 - 40, 90), LOGO_M)  # logo zawsze w tym samym rogu
-            return img.convert('RGB')
+        if t < t0 + dur or i == len(SCENES) - 1:   # plansza końcowa ma duże logo – bez logo w rogu
+            return styl1(fn(t - t0, dur), t, flagi or sum(t >= x for x in FLAGI_T), i < len(SCENES) - 1)
         t0 += dur
 
 def encode(mp4, frame_fn, n):
@@ -480,7 +506,7 @@ def main():
     total = sum(d for d, _ in SCENES); n = round(total * FPS)
     # kontrola kontrastu tekstów rolki: klatki końcowe scen, teksty na panelach/pigułkach (asercje w text())
     for dur, fn in SCENES: fn(dur - 0.01, dur)
-    frame_at(3.7).save(f'{OUT}/okladka-kampania.jpg', quality=92)
+    frame_at(3.7, 6).save(f'{OUT}/okladka-kampania.jpg', quality=92)   # okładka: komplet flag
     encode(f'{OUT}/rolka-kampania.mp4', frame_at, n)
     print(f'rolka: {total:.1f} s, {n} klatek; najniższy kontrast {WORST[0]:.2f}:1 ({WORST[1]!r})')
 

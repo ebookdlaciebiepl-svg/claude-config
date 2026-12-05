@@ -135,7 +135,7 @@ Pytania szybkiej odpowiedzi: „Chcę umówić prezentację” · „Proszę o w
 
 Pliki: `rolka-kampania-v2.mp4` (24,3 s, 1080×1920), okładka `okladka-kampania-v2.jpg`; generator `skrypty/generuj_rolke_v2.py`.
 
-- Układ: kuchnia → łazienka → korytarz → salon; za każdym razem najpierw zdjęcie „DZIŚ · stan obecny”, potem wizualizacja „PO ODŚWIEŻENIU” z napisem „Wizualizacja – propozycja aranżacji”. U góry przez całą rolkę: „RYNEK WTÓRNY”.
+- Układ: kuchnia → łazienka → korytarz → salon; za każdym razem najpierw zdjęcie „DZIŚ · stan obecny”, potem wizualizacja „PO ODŚWIEŻENIU” z napisem „Wizualizacja – propozycja aranżacji”. Oprawa taka sama jak w rolce v1 („styl 1”): u góry pasek z flagami (wchodzą po jednej, z każdym nowym zdjęciem) i logo Metrohouse, pod nim „RYNEK WTÓRNY”; u dołu pasek z kontaktem; delikatny śnieg.
 - Hook w rolce: „SŁONECZNIE I CICHO – 2 pokoje · 42 m² · Wrocław, ul. Murarska · czynsz ok. 400 zł/mies.”
 - Test A/B z `rolka-kampania.mp4`: ten sam tekst, ta sama grupa i budżet – zmienia się tylko kreacja. W reklamie płatnej teksty z pkt 3 bez zmian.
 - Rolka jest bez muzyki (cicha ścieżka) – przed publikacją dodać w CapCut utwór z Epidemic Sound. Jeśli Meta zapyta o treści wygenerowane przez AI – zaznaczyć, że rolka zawiera wizualizacje AI.

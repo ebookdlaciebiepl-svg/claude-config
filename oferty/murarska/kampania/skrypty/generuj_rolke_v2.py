@@ -1,9 +1,9 @@
 # Rolka MURARSKA v2 (test A/B do rolka-kampania.mp4): pełny ekran 9:16, na zmianę „DZIŚ · stan obecny” (zdjęcie)
 # -> „PO ODŚWIEŻENIU” (wizualizacja AI z etykietą). Inna kolejność pokoi i inne kadry niż w v1, różne przejścia:
-# zasłona ze złotą linią (poziomo / pionowo / po skosie), koło, przesunięcia. U góry stale „RYNEK WTÓRNY”.
+# zasłona ze złotą linią (poziomo / pionowo / po skosie), koło, przesunięcia. Oprawa „styl 1” jak w v1 (g.styl1).
 # Użycie: python3 -I generuj_rolke_v2.py ZRODLA_DIR OUT_DIR FOTO_DIR
 #   ZRODLA_DIR: 18/19/20/25.jpg (wizualizacje AI) i 24.jpg; FOTO_DIR: NNNN-poprawione.jpg (zdjęcia realne) – poza repo.
-# Helpery, dane oferty 1:1, asercje kontrastu i kodowanie: generuj_kampanie.py (wyników v1 nie zmienia).
+# Helpery, dane oferty 1:1, asercje kontrastu, oprawa i kodowanie: generuj_kampanie.py.
 import functools, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I nie dodaje katalogu skryptu do ścieżki
 import generuj_kampanie as g
@@ -12,8 +12,8 @@ from PIL import Image, ImageDraw, ImageFilter
 
 FOTO = sys.argv[3]
 W, H, FPS = g.W, g.H, g.FPS
-DY = 70                 # treść plansz niżej niż w v1 – miejsce na „RYNEK WTÓRNY”
-TOP_Y, LAB_Y = 288, 366  # etykieta u góry (widoczna też w kadrze 4:5: y 285..1635), pod nią oznaczenia zdjęć
+DY = 70       # treść plansz niżej niż w v1 – wyśrodkowana w strefie bezpiecznej
+LAB_Y = 296   # oznaczenia zdjęć: w strefie bezpiecznej i w kadrze 4:5 (y 285..1635)
 g.dark_bg = functools.lru_cache(None)(g.dark_bg)  # tło plansz liczone raz; wywołujący robią .copy()
 
 def shot(im, real, a, b):
@@ -55,12 +55,6 @@ def clip(mv, real):
             yy = g.pill(img, 40, LAB_Y, 'PO ODŚWIEŻENIU', g.SANSB(30), 'ai'); g.pill(img, 40, yy + 10, g.AI_LABEL, g.SANS(28), 'ai')
         return img
     return fn
-
-def top_tag(img):
-    # „RYNEK WTÓRNY” – stale u góry, złoto na ciemnej pigułce (kontrast sprawdzany na każdej klatce)
-    f = g.SANSB(32); s = 'RYNEK WTÓRNY'; pw = round(ImageDraw.Draw(img).textlength(s, font=f)) + 64; ph = 56
-    g.panel(img, ((W - pw) / 2, TOP_Y, (W + pw) / 2, TOP_Y + ph), 0.9, ph // 2, g.GOLD + (255,))
-    g.text(img, (W / 2, TOP_Y + ph / 2), s, f, g.GOLD + (255,), 'mm')
 
 def _aa(draw):
     # maska / linia wygładzona: rysunek 2x i pomniejszenie
@@ -126,11 +120,6 @@ for i, (_, _, hold, _, T) in enumerate(SEQ):
     V.append((_t - Tin, Tin + hold + T, _t + hold, _t + hold + T)); _t += hold + T
 TOTAL = _t
 
-def finish(img, last=False):
-    top_tag(img)
-    if not last: img.paste(g.LOGO_S, (W - 130 - 40, 90), g.LOGO_M)   # logo zawsze w tym samym rogu (jak w v1)
-    return img.convert('RGB')
-
 def fr(k, t, cap=True):
     img = SEQ[k][0](t - V[k][0], V[k][1])
     if cap and SEQ[k][1]: caption(img, *SEQ[k][1])
@@ -146,15 +135,19 @@ def blend(i, t, u, kind=None):
     return Image.blend(img, nxt, u)              # następny pokój: podpisy przenikają się w miejscu
 
 def frame_at(t):
+    g.BOXES.clear()
     i = next((k for k, v in enumerate(V) if t < v[3]), len(SEQ) - 1)
     mid = t > V[i][2] and i < len(SEQ) - 1
-    return finish(blend(i, t, g.ease((t - V[i][2]) / SEQ[i][4])) if mid else fr(i, t), i == len(SEQ) - 1)
+    img = blend(i, t, g.ease((t - V[i][2]) / SEQ[i][4])) if mid else fr(i, t)
+    # oprawa jak w v1 („styl 1”); nowa flaga, gdy zaczyna wchodzić kolejne zdjęcie; plansza końcowa bez logo w rogu
+    return g.styl1(img, t, sum(t >= v[0] for v in V[:6]), i < len(SEQ) - 1)
 
 def cover():
     # okładka: kuchnia w połowie zasłony – po lewej wizualizacja (z etykietami), po prawej stan obecny
-    img = blend(0, V[0][2] + 0.35, 0.62)
+    g.BOXES.clear(); t = V[0][2] + 0.35
+    img = blend(0, t, 0.62)
     g.pill(img, 700, LAB_Y, 'DZIŚ · stan obecny', g.SANSB(30), 'real')
-    return finish(img)
+    return g.styl1(img, t)
 
 def main():
     os.makedirs(g.OUT, exist_ok=True)
