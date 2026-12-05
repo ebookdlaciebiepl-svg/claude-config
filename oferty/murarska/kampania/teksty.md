@@ -128,3 +128,63 @@ Wrocław, ul. Murarska · 42 m² (29)
 > Dzień dobry, dziękuję za zainteresowanie mieszkaniem przy ul. Murarskiej (42 m², 430 000 zł). Kiedy byłby dla Państwa dogodny termin prezentacji? Chętnie umówię też bezpłatne wyliczenie zdolności kredytowej ze specjalistą Credipass. Maciej Styczek, METROHOUSE Wrocław, tel. 572 518 617.
 
 Pytania szybkiej odpowiedzi: „Chcę umówić prezentację” · „Proszę o więcej zdjęć i plan” · „Chcę sprawdzić zdolność kredytową”.
+
+---
+
+## 4. Rolka v2 – „stare → nowe” na pełnym ekranie (opis FB + IG)
+
+Pliki: `rolka-kampania-v2.mp4` (24,3 s, 1080×1920), okładka `okladka-kampania-v2.jpg`; generator `skrypty/generuj_rolke_v2.py`.
+
+- Układ: kuchnia → łazienka → korytarz → salon; za każdym razem najpierw zdjęcie „DZIŚ · stan obecny”, potem wizualizacja „PO ODŚWIEŻENIU” z napisem „Wizualizacja – propozycja aranżacji”. U góry przez całą rolkę: „RYNEK WTÓRNY”.
+- Hook w rolce: „SŁONECZNIE I CICHO – 2 pokoje · 42 m² · Wrocław, ul. Murarska · czynsz ok. 400 zł/mies.”
+- Test A/B z `rolka-kampania.mp4`: ten sam tekst, ta sama grupa i budżet – zmienia się tylko kreacja. W reklamie płatnej teksty z pkt 3 bez zmian.
+- Rolka jest bez muzyki (cicha ścieżka) – przed publikacją dodać w CapCut utwór z Epidemic Sound. Jeśli Meta zapyta o treści wygenerowane przez AI – zaznaczyć, że rolka zawiera wizualizacje AI.
+
+### Facebook (rolka v2)
+
+Słonecznie i cicho: 2 osobne pokoje, 42 m², czynsz ok. 400 zł/mies. – Wrocław, ul. Murarska (rynek wtórny). Proszę zobaczyć pokój po pokoju, jak mieszkanie wygląda dziś i jak może wyglądać po odświeżeniu 👇
+
+👉 https://www.nieruchomosci-bez-stresu.org
+
+🏠 42 m² (wg księgi wieczystej), 2 osobne pokoje + oddzielna kuchnia, łazienka z wanną, korytarz; wysokość 2,42 m
+☀️ wymienione okna na wschód i zachód – słonecznie i cicho
+🏛️ 2. piętro, kamienica z 1930 r. (3 kondygnacje), cicha boczna uliczka, zieleń
+🔥 własne ogrzewanie gazowe z piecem dwufunkcyjnym, domofon, światłowód, piwnica 3 m²
+🔑 dostępne od zaraz, pełne umeblowanie i wyposażenie
+💰 czynsz ok. 400 zł/mies. (obejmuje m.in. wodę, ścieki, śmieci, administrację)
+📍 Fabryczna – okolica Pilczyc i Kozanowa: blisko Parku Zachodniego i Parku Pilczyckiego, tramwaje i autobusy przy ul. Legnickiej, szkoły, sklepy, ogólnodostępne parkingi
+
+Cena: 430 000 zł (10 238 zł/m²)
+
+Zdjęcia oznaczone „Wizualizacja – propozycja aranżacji” pokazują możliwy wygląd po odświeżeniu – nie przedstawiają stanu obecnego lokalu.
+
+☕ Bonus: bezpłatne wyliczenie zdolności kredytowej w 30 minut – w biurze Metrohouse przy ul. Kniaziewicza 38, ze specjalistą Credipass, przy gorącej kawie.
+
+Zapraszam Państwa na prezentację – proszę wysłać wiadomość lub zadzwonić 📩
+
+Maciej Styczek | METROHOUSE Wrocław
+📞 572 518 617 | ✉️ mstyczek@metrohouse.pl
+🌐 https://www.nieruchomosci-bez-stresu.org
+
+#nieruchomoscibezstresu #mieszkaniewroclaw #nieruchomosciwroclaw #rynekwtorny #metrohouse #wroclaw #fabryczna #pilczyce #kozanow
+
+### Instagram (rolka v2)
+
+Słonecznie i cicho: 2 osobne pokoje, 42 m², czynsz ok. 400 zł/mies. – Wrocław, ul. Murarska. Dziś i po odświeżeniu – pokój po pokoju ➡️
+
+Rynek wtórny: 2 osobne pokoje + oddzielna kuchnia, łazienka z wanną, korytarz. 2. piętro, kamienica z 1930 r., cicha boczna uliczka. Wymienione okna na wschód i zachód, własne ogrzewanie gazowe, domofon, światłowód, piwnica 3 m². Dostępne od zaraz, z pełnym umeblowaniem i wyposażeniem.
+
+Cena: 430 000 zł (10 238 zł/m²)
+
+Zdjęcia oznaczone „Wizualizacja – propozycja aranżacji” pokazują możliwy wygląd po odświeżeniu – nie przedstawiają stanu obecnego lokalu.
+
+☕ Bonus: bezpłatne wyliczenie zdolności kredytowej w 30 min ze specjalistą Credipass (biuro Metrohouse, ul. Kniaziewicza 38).
+
+Zapraszam Państwa na prezentację – proszę wysłać wiadomość 📩 Link w bio 👆
+
+Maciej Styczek | METROHOUSE Wrocław
+📞 572 518 617
+
+#nieruchomoscibezstresu #mieszkaniewroclaw #nieruchomosciwroclaw #mieszkanienasprzedaz #rynekwtorny #wroclaw #fabryczna #pilczyce #kozanow #kamienica #mieszkanienastart #pierwszemieszkanie #dwapokoje #aranzacjawnetrz #metrohouse
+
+(15 hashtagów)

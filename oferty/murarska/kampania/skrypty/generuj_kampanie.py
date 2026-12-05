@@ -323,16 +323,16 @@ def faded(img, a, draw):
     ov.putalpha(Image.eval(ov.getchannel('A'), lambda v: round(v * a)))
     img.alpha_composite(ov)
 
-def r_header(img, l1, l2, a=1.0):
+def r_header(img, l1, l2, a=1.0, dy=0):
     def dr(tg, ck):
         if l1 is None:  # hook: tytuł szeryfowy + cena bezszeryfowa (czytelne cyfry)
             h = '42 m² W KAMIENICY Z 1930 R.'
             text(tg, (W / 2, 272), h, fit(h, SERIF, 96, 840), GOLD + (255,), 'ma', ck)
             text(tg, (W / 2, 372), l2, fit(l2, SANSB, 66, 840), WHITE + (255,), 'ma', ck)
             gold_rule(tg, W // 2, 470, 160); return
-        text(tg, (W / 2, 290), l1, fit(l1, SERIF, 96, 840), GOLD + (255,), 'ma', ck)
-        gold_rule(tg, W // 2, 408, 160)
-        text(tg, (W / 2, 432), l2, fit(l2, SANS, 42, 840), LIGHT + (255,), 'ma', ck)
+        text(tg, (W / 2, 290 + dy), l1, fit(l1, SERIF, 96, 840), GOLD + (255,), 'ma', ck)
+        gold_rule(tg, W // 2, 408 + dy, 160)
+        text(tg, (W / 2, 432 + dy), l2, fit(l2, SANS, 42, 840), LIGHT + (255,), 'ma', ck)
     faded(img, a, dr)
 
 BASES = {}
@@ -365,12 +365,12 @@ def sc_pair(t, dur, pair, l1, l2, first=False):
             img = layer
     return img
 
-def sc_dane(t, dur):
+def sc_dane(t, dur, dy=0, dane=DANE):
     img = dark_bg(W, H, 24).copy()
-    r_header(img, 'NAJWAŻNIEJSZE DANE', 'Wrocław, ul. Murarska', ease(t / 0.3))
-    panel(img, (60, 500, 1020, 1520), 0.75, 28, GOLD + (255,))
-    y = 530
-    for i, (k, v, s) in enumerate(DANE):
+    r_header(img, 'NAJWAŻNIEJSZE DANE', 'Wrocław, ul. Murarska', ease(t / 0.3), dy)
+    panel(img, (60, 500 + dy, 1020, 524 + dy + 166 * len(dane)), 0.75, 28, GOLD + (255,))
+    y = 530 + dy
+    for i, (k, v, s) in enumerate(dane):
         a = ease((t - 0.15 - 0.22 * i) / 0.3)
         if a <= 0: break
         cena = k == 'CENA'
@@ -405,26 +405,26 @@ def sc_plan(t, dur):
     pill(img, 64, yy + 10, AI_LABEL, SANS(28), 'ai')
     return img
 
-def sc_cta(t, dur):
+def sc_cta(t, dur, dy=0):
     img = dark_bg(W, H, 19).copy()
     a = ease(t / 0.3)
-    panel(img, (60, 300, 1020, 1520), 0.8, 28, GOLD + (255,))
-    faded(img, a, cta_text)
+    panel(img, (60, 300 + dy, 1020, 1520), 0.8, 28, GOLD + (255,))
+    faded(img, a, lambda ov, ck: cta_text(ov, ck, dy))
     return img
 
-def cta_text(ov, ck):
+def cta_text(ov, ck, dy=0):
     rows = [('Zapraszamy na prezentację', SERIF, 80, GOLD_L, 360), ('BONUS', SANSB, 34, GOLD, 520),
             ('Bezpłatne wyliczenie', SERIF, 84, WHITE, 580), ('zdolności kredytowej', SERIF, 84, WHITE, 675),
             ('w 30 minut', SANSB, 70, GOLD_L, 800), ('ze specjalistą Credipass', SANS, 40, WHITE, 935),
             ('biuro Metrohouse, ul. Kniaziewicza 38', SANS, 40, WHITE, 995), ('przy gorącej kawie', SANS, 40, WHITE, 1055)]
-    for s, mk, sz, c, y in rows: text(ov, (W / 2, y), s, fit(s, mk, sz, 840), c + (255,), 'ma', ck)
-    gold_rule(ov, W // 2, 1150, 200)
+    for s, mk, sz, c, y in rows: text(ov, (W / 2, y + dy), s, fit(s, mk, sz, 840), c + (255,), 'ma', ck)
+    gold_rule(ov, W // 2, 1150 + dy, 200)
     # przycisk
     f = SANSB(44); s = 'PROSZĘ WYSŁAĆ WIADOMOŚĆ'; d = ImageDraw.Draw(ov); tw = d.textlength(s, font=f)
     bw = min(tw + 100, 860); x0 = (W - bw) / 2
-    d.rounded_rectangle((x0, 1210, x0 + bw, 1320), 55, fill=GOLD + (255,))
-    text(ov, (W / 2, 1265), s, fit(s, SANSB, 44, bw - 80), BLACK + (255,), 'mm', ck)
-    text(ov, (W / 2, 1380), 'tel. 572 518 617', SANSB(46), WHITE + (255,), 'ma', ck)
+    d.rounded_rectangle((x0, 1210 + dy, x0 + bw, 1320 + dy), 55, fill=GOLD + (255,))
+    text(ov, (W / 2, 1265 + dy), s, fit(s, SANSB, 44, bw - 80), BLACK + (255,), 'mm', ck)
+    text(ov, (W / 2, 1380 + dy), 'tel. 572 518 617', SANSB(46), WHITE + (255,), 'ma', ck)
 
 END = None
 def sc_end(t, dur):
@@ -455,6 +455,16 @@ def frame_at(t):
             return img.convert('RGB')
         t0 += dur
 
+def encode(mp4, frame_fn, n):
+    # klatki RGB -> H.264 + cicha ścieżka AAC (bez muzyki)
+    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+           '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
+           '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart',
+           '-c:a', 'aac', '-b:a', '128k', mp4]
+    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    for i in range(n): pr.stdin.write(frame_fn(i / FPS).tobytes())
+    pr.stdin.close(); assert pr.wait() == 0
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     # --- karuzela ---
@@ -471,14 +481,7 @@ def main():
     # kontrola kontrastu tekstów rolki: klatki końcowe scen, teksty na panelach/pigułkach (asercje w text())
     for dur, fn in SCENES: fn(dur - 0.01, dur)
     frame_at(3.7).save(f'{OUT}/okladka-kampania.jpg', quality=92)
-    mp4 = f'{OUT}/rolka-kampania.mp4'
-    cmd = ['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-           '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-shortest',
-           '-c:v', 'libx264', '-preset', 'slow', '-crf', '19', '-pix_fmt', 'yuv420p', '-profile:v', 'high', '-movflags', '+faststart',
-           '-c:a', 'aac', '-b:a', '128k', mp4]
-    pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)
-    for i in range(n): pr.stdin.write(frame_at(i / FPS).tobytes())
-    pr.stdin.close(); assert pr.wait() == 0
+    encode(f'{OUT}/rolka-kampania.mp4', frame_at, n)
     print(f'rolka: {total:.1f} s, {n} klatek; najniższy kontrast {WORST[0]:.2f}:1 ({WORST[1]!r})')
 
-main()
+if __name__ == '__main__': main()  # import = same helpery (generuj_rolke_v2.py)
