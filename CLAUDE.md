@@ -24,6 +24,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 - `assets/logo/` – pliki logo (jest): `logo-jasne-tlo.webp`, `logo-ciemne-tlo.webp`.
 - `assets/baner/` – baner kontaktowy (jest): `baner-kontakt.webp`, `baner-kontakt-maly.png`.
+- `assets/wzory/` – wzory stylu (jest): `rolka-wzor-styl-1.mp4` (standard rolek – styl 1).
 - `assets/fonty/` – czcionki marki.
 - `assets/szablony-canva/` – linki do szablonów w Canva.
 - `muzyka/` – lista wybranych utworów z Epidemic Sound.
@@ -71,10 +72,13 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 ## Strona internetowa
 
-- Adres: https://nieruchomoscibezstresu.netlify.app (hosting Netlify, plan darmowy).
+- Adres główny: https://nieruchomosci-bez-stresu.org (hosting Netlify). Zawiera kalkulator (https://nieruchomosci-bez-stresu.org/kalkulator/) i poradnik.
+- https://nieruchomoscibezstresu.netlify.app to ta sama strona (domyślna subdomena Netlify serwisu .org), a nie osobna wizytówka.
 - Zawartość: informacje o marce, sekcje „O nas” i „Co zyskują Państwo”, kontakt z przyciskami telefonu i e-maila (dane z sekcji „Baner kontaktowy”).
-- Używaj tego adresu w opisach profili (Instagram, TikTok, Facebook) i w CTA rolek.
-- Własna domena (np. nieruchomoscibezstresu.pl) – do decyzji; można ją podłączyć później w Netlify.
+- Polityka prywatności: https://nieruchomosci-bez-stresu.org/polityka-prywatnosci/ (administrator danych: Quality&Print sp. z o.o.).
+- W materiałach (opisy profili na Instagramie, TikToku i Facebooku, CTA rolek, grafiki) używaj wyłącznie adresu https://www.nieruchomosci-bez-stresu.org.
+- Do czasu przeniesienia domeny (styczeń 2027) w materiałach używaj adresu z www: https://www.nieruchomosci-bez-stresu.org – adres bez www pokazuje jeszcze starą wersję strony.
+- Facebook marki (link do udostępniania): https://www.facebook.com/share/19zJCiRUDr/
 
 ## Rolki
 
@@ -89,6 +93,17 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   4. CTA (wezwanie do działania, np. kontakt lub wiadomość).
   5. Plansza końcowa: logo + baner kontaktowy.
 - Scenariusze rolek zapisuj w katalogu `scenariusze/` według tej struktury.
+
+### Standard rolek – styl 1 (obowiązkowy, ujednolicony)
+
+Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadectwo GRATIS”). Wszystkie rolki mają te elementy tak samo jak we wzorze:
+
+- **Górny pasek** na samej górze kadru (ok. 0–80 px): czarne tło, cienka złota linia pod spodem, po lewej ikona domku i flagi, po prawej logo Metrohouse z gwiazdkami.
+- **Pojawiające się flagi:** z każdym nowym zdjęciem / ujęciem dochodzi jedna flaga, w kolejności 🇵🇱 PL → 🇬🇧 UK → 🇺🇦 UA → 🇰🇷 KR → 🇮🇹 IT → 🇨🇳 CN; po pokazaniu wszystkich zostają do końca rolki. Na okładce – pełny zestaw.
+- **Gwiazdki / śnieg:** drobne białe punkty spadające powoli na całym kadrze (pod napisami, żeby nie pogarszały czytelności).
+- **Dolny pasek:** złota linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617”, logo Metrohouse po prawej.
+- **Etykieta kategorii** (np. „RYNEK WTÓRNY”) wysoko, tuż przy górnym pasku.
+- Wyjątek: rolki, w których użytkownik wprost prosi o brak imienia i nazwiska (np. oferta własnego mieszkania), mają dolny pasek bez imienia i nazwiska.
 
 ## Muzyka
 
