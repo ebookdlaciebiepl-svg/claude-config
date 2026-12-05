@@ -1,6 +1,6 @@
 # Plan publikacji – Nieruchomości bez stresu
 
-Dni są umowne (Dzień 1, 2, …), bez konkretnych dat. Godziny są orientacyjne (dni robocze, 18:00–20:00) – warto je zweryfikować w statystykach kont.
+Dni są umowne (Dzień 1, 2, …), bez konkretnych dat – poza pozycjami z datą (pogrubione). Godziny są orientacyjne (dni robocze, 18:00–20:00) – warto je zweryfikować w statystykach kont.
 Przed każdą publikacją: sprawdzić treść z `CLAUDE.md` i checklistą na dole.
 
 | Dzień | Co publikujemy | Pliki | Opis | Godzina (orientacyjnie) |
@@ -16,6 +16,8 @@ Przed każdą publikacją: sprawdzić treść z `CLAUDE.md` i checklistą na dol
 | 9 | Rolka MURARSKA „pojawia się” IG/FB/TikTok – **po potwierdzeniu ceny**; w opisie obowiązkowo „wizualizacja aranżacji” | `oferty/murarska/rolka-murarska-pojawia-sie-okladka.mp4` lub `…-okladka-bez-ceny.mp4` (alternatywnie wersje bez okładki) | `oferty/murarska/opis-rolki.md` | 18:00–20:00 |
 | 10 | Karuzela FB/IG „Sprzedają Państwo mieszkanie? 5 kroków” + rolka IG/FB/TikTok + post FB z samym wideo (tekst = sekcja Facebook z `opis-rolki.md`) | `posty/2026-11-sprzedaz-mieszkania/slajd-1.jpg` … `slajd-5.jpg`, `rolka.mp4` (z muzyką; `rolka-bez-muzyki.mp4` = cisza), `okladka-rolki.jpg` | `posty/2026-11-sprzedaz-mieszkania/opis-posta.md`, `…/opis-rolki.md` | 18:00–20:00 |
 | 11 | Rolka ofertowa – mieszkanie po remoncie – po uzupełnieniu danych (cena, metraż, pokoje, piętro, lokalizacja); firmuje METROHOUSE, bez imienia i nazwiska agenta | `oferty/mieszkanie-remont/rolka-oferta.mp4` (z muzyką; `rolka-oferta-bez-muzyki.mp4` = cisza), `okladka-oferta.jpg` | `oferty/mieszkanie-remont/opis-rolki.md` | 18:00–20:00 |
+| **Czw 10.12.2026** | Rolka MURARSKA – kampania „Dziś / po odświeżeniu” FB + IG (organicznie; ten sam post można potem promować w Meta Ads) – **przed publikacją: potwierdzić 2. piętro i stan „pełne umeblowanie i wyposażenie”, dodać muzykę z Epidemic Sound** | `oferty/murarska/kampania/rolka-kampania.mp4`, okładka `okladka-kampania.jpg` (alternatywa do testu A/B: `rolka-kampania-v2.mp4` – w przygotowaniu) | `oferty/murarska/kampania/teksty.md` (sekcje 1 i 2) | 18:00–20:00 |
+| **Pt 11.12.2026** | Karuzela MURARSKA FB + IG, 10 slajdów 4:5 | `oferty/murarska/kampania/karuzela-01.jpg` … `karuzela-10.jpg` | `oferty/murarska/kampania/teksty.md` (sekcje 1 i 2) | 18:00–20:00 |
 
 `…/` = `posty/karuzele-agent/`. Pliki `rolka.mp4` w `posty/karuzele-agent/0X-*/` przygotowuje osobno inny proces – przed publikacją sprawdzić, czy istnieją.
 
