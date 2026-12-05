@@ -113,12 +113,17 @@ SEQ = [
     (lambda lt, total: g.sc_cta(lt, total, DY - 10), None, 3.5, 'cut', 0),
     (sc_end, None, 2.6, 'cut', 0),
 ]
-assert all(a[3] != b[3] for a, b in zip(SEQ[:8], SEQ[1:8]))
-V, _t = [], 0   # dla ujęcia: (początek widoczności, czas widoczności, początek przejścia, koniec)
-for i, (_, _, hold, _, T) in enumerate(SEQ):
-    Tin = SEQ[i - 1][4] if i else 0
-    V.append((_t - Tin, Tin + hold + T, _t + hold, _t + hold + T)); _t += hold + T
-TOTAL = _t
+def ustaw(seq):
+    """Sekwencja i jej czasy (v3 podmienia sekwencję). V – dla ujęcia: (początek widoczności, czas widoczności, początek przejścia, koniec)."""
+    global SEQ, V, TOTAL
+    assert all(a[3] != b[3] for a, b in zip(seq[:8], seq[1:8]))
+    SEQ, V, t = seq, [], 0
+    for i, (_, _, hold, _, T) in enumerate(seq):
+        Tin = seq[i - 1][4] if i else 0
+        V.append((t - Tin, Tin + hold + T, t + hold, t + hold + T)); t += hold + T
+    TOTAL = t
+ustaw(SEQ)
+PO_KOLEI = False   # v3: podpisy dwóch pokoi nigdy naraz – stary gaśnie, zanim wejdzie nowy
 
 def fr(k, t, cap=True):
     img = SEQ[k][0](t - V[k][0], V[k][1])
@@ -131,16 +136,17 @@ def blend(i, t, u, kind=None):
     if not (ca and cb): return trans(kind or SEQ[i][3], fr(i, t), fr(i + 1, t), u)
     img = trans(kind or SEQ[i][3], fr(i, t, False), fr(i + 1, t, False), u)
     if ca is cb: caption(img, *ca); return img   # stare -> nowe w tym samym pokoju
+    if PO_KOLEI: nxt = img.copy(); caption(nxt, *(ca if u < 0.5 else cb)); return Image.blend(img, nxt, abs(1 - 2 * u))
     nxt = img.copy(); caption(img, *ca); caption(nxt, *cb)
     return Image.blend(img, nxt, u)              # następny pokój: podpisy przenikają się w miejscu
 
-def frame_at(t):
+def frame_at(t, flagi=None):
     g.BOXES.clear()
     i = next((k for k, v in enumerate(V) if t < v[3]), len(SEQ) - 1)
     mid = t > V[i][2] and i < len(SEQ) - 1
     img = blend(i, t, g.ease((t - V[i][2]) / SEQ[i][4])) if mid else fr(i, t)
     # oprawa jak w v1 („styl 1”); nowa flaga, gdy zaczyna wchodzić kolejne zdjęcie; plansza końcowa bez logo w rogu
-    return g.styl1(img, t, sum(t >= v[0] for v in V[:6]), i < len(SEQ) - 1)
+    return g.styl1(img, t, flagi or sum(t >= v[0] for v in V[:6]), i < len(SEQ) - 1)
 
 def cover():
     # okładka: kuchnia w połowie zasłony – po lewej wizualizacja (z etykietami), po prawej stan obecny
@@ -149,14 +155,14 @@ def cover():
     g.pill(img, 700, LAB_Y, 'DZIŚ · stan obecny', g.SANSB(30), 'real')
     return g.styl1(img, t)
 
-def main():
+def main(w='v2', okladka=cover):
     os.makedirs(g.OUT, exist_ok=True)
     n = round(TOTAL * FPS); assert 20 <= TOTAL <= 30
-    cover().save(f'{g.OUT}/okladka-kampania-v2.jpg', quality=92)
+    okladka().save(f'{g.OUT}/okladka-kampania-{w}.jpg', quality=92)
     if sys.argv[4:]:   # opcjonalnie: czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[4:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
         return
-    g.encode(f'{g.OUT}/rolka-kampania-v2.mp4', frame_at, n)
-    print(f'rolka v2: {TOTAL:.1f} s, {n} klatek; najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})')
+    g.encode(f'{g.OUT}/rolka-kampania-{w}.mp4', frame_at, n)
+    print(f'rolka {w}: {TOTAL:.1f} s, {n} klatek; najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})')
 
 if __name__ == '__main__': main()

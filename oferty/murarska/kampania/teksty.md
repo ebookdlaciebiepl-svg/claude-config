@@ -188,3 +188,63 @@ Maciej Styczek | METROHOUSE Wrocław
 #nieruchomoscibezstresu #mieszkaniewroclaw #nieruchomosciwroclaw #mieszkanienasprzedaz #rynekwtorny #wroclaw #fabryczna #pilczyce #kozanow #kamienica #mieszkanienastart #pierwszemieszkanie #dwapokoje #aranzacjawnetrz #metrohouse
 
 (15 hashtagów)
+
+---
+
+## 5. Rolka v3 – „jak może być → jak jest dziś”, start od salonu (opis FB + IG)
+
+Pliki: `rolka-kampania-v3.mp4` (24,3 s, 1080×1920), okładka `okladka-kampania-v3.jpg`; generator `skrypty/generuj_rolke_v3.py` (silnik z v2).
+
+- Układ: salon → kuchnia → łazienka → korytarz; w każdym pomieszczeniu najpierw wizualizacja „PO ODŚWIEŻENIU” z napisem „Wizualizacja – propozycja aranżacji”, potem zdjęcie „DZIŚ · stan obecny”. Inne kadry i inny układ przejść niż w v2; oprawa „styl 1” jak w v1 i v2.
+- Hook w rolce (na wizualizacji salonu, z etykietą): „TAK MOŻE WYGLĄDAĆ 42 m² – 2 osobne pokoje · Wrocław, ul. Murarska · 430 000 zł · 10 238 zł/m²”.
+- Test z `rolka-kampania.mp4` i `rolka-kampania-v2.mp4`: ten sam tekst, ta sama grupa i budżet – zmienia się tylko kreacja. W reklamie płatnej teksty z pkt 3 bez zmian.
+- Rolka jest bez muzyki (cicha ścieżka) – przed publikacją dodać w CapCut utwór z Epidemic Sound. Jeśli Meta zapyta o treści wygenerowane przez AI – zaznaczyć, że rolka zawiera wizualizacje AI.
+
+### Facebook (rolka v3)
+
+Tak może wyglądać 42 m² we Wrocławiu: 2 osobne pokoje przy ul. Murarskiej za 430 000 zł (rynek wtórny). Proszę zobaczyć pokój po pokoju – najpierw propozycję aranżacji, potem stan obecny 👇
+
+👉 https://www.nieruchomosci-bez-stresu.org
+
+🏠 42 m² (wg księgi wieczystej), 2 osobne pokoje + oddzielna kuchnia, łazienka z wanną, korytarz; wysokość 2,42 m
+🔑 dostępne od zaraz, pełne umeblowanie i wyposażenie
+☀️ wymienione okna na wschód i zachód – słonecznie i cicho
+🏛️ 2. piętro, kamienica z 1930 r. (3 kondygnacje), cicha boczna uliczka, zieleń
+🔥 własne ogrzewanie gazowe z piecem dwufunkcyjnym, domofon, światłowód, piwnica 3 m²
+💰 czynsz ok. 400 zł/mies. (obejmuje m.in. wodę, ścieki, śmieci, administrację)
+📍 Fabryczna – okolica Pilczyc i Kozanowa: blisko Parku Zachodniego i Parku Pilczyckiego, tramwaje i autobusy przy ul. Legnickiej, szkoły, sklepy, ogólnodostępne parkingi
+
+Cena: 430 000 zł (10 238 zł/m²)
+
+Zdjęcia oznaczone „Wizualizacja – propozycja aranżacji” pokazują możliwy wygląd po odświeżeniu – nie przedstawiają stanu obecnego lokalu.
+
+☕ Bonus: bezpłatne wyliczenie zdolności kredytowej w 30 minut – w biurze Metrohouse przy ul. Kniaziewicza 38, ze specjalistą Credipass, przy gorącej kawie.
+
+Zapraszam Państwa na prezentację – proszę wysłać wiadomość lub zadzwonić 📩
+
+Maciej Styczek | METROHOUSE Wrocław
+📞 572 518 617 | ✉️ mstyczek@metrohouse.pl
+🌐 https://www.nieruchomosci-bez-stresu.org
+
+#nieruchomoscibezstresu #mieszkaniewroclaw #nieruchomosciwroclaw #rynekwtorny #metrohouse #wroclaw #fabryczna #pilczyce #kozanow
+
+### Instagram (rolka v3)
+
+Tak może wyglądać 42 m²: 2 osobne pokoje, Wrocław, ul. Murarska – 430 000 zł. Najpierw propozycja aranżacji, potem stan obecny – pokój po pokoju ➡️
+
+Rynek wtórny: 2 osobne pokoje + oddzielna kuchnia, łazienka z wanną, korytarz. 2. piętro, kamienica z 1930 r., cicha boczna uliczka. Wymienione okna na wschód i zachód, własne ogrzewanie gazowe, domofon, światłowód, piwnica 3 m². Dostępne od zaraz, z pełnym umeblowaniem i wyposażeniem. Czynsz ok. 400 zł/mies.
+
+Cena: 430 000 zł (10 238 zł/m²)
+
+Zdjęcia oznaczone „Wizualizacja – propozycja aranżacji” pokazują możliwy wygląd po odświeżeniu – nie przedstawiają stanu obecnego lokalu.
+
+☕ Bonus: bezpłatne wyliczenie zdolności kredytowej w 30 min ze specjalistą Credipass (biuro Metrohouse, ul. Kniaziewicza 38).
+
+Zapraszam Państwa na prezentację – proszę wysłać wiadomość 📩 Link w bio 👆
+
+Maciej Styczek | METROHOUSE Wrocław
+📞 572 518 617
+
+#nieruchomoscibezstresu #mieszkaniewroclaw #nieruchomosciwroclaw #mieszkanienasprzedaz #rynekwtorny #wroclaw #fabryczna #pilczyce #kozanow #kamienica #mieszkanienastart #pierwszemieszkanie #dwapokoje #aranzacjawnetrz #metrohouse
+
+(15 hashtagów)
