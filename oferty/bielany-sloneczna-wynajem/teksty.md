@@ -66,6 +66,6 @@ Dom do wynajęcia – Bielany Wrocławskie, ul. Słoneczna. 201 m², 4 pokoje, d
 8. OGRÓD – Działka 455 m² · altana z miejscem na grill
 9. NAJWAŻNIEJSZE DANE: czynsz 7 000 zł miesięcznie + opłaty i media 1 200 zł miesięcznie · 201 m², działka 455 m², bliźniak z 2000 r., garaż · 4 pokoje · kaucja 12 000 zł, najem okazjonalny, minimum 12 miesięcy · dostępny od 15.12.2026 r.
 10. CTA: Zapraszam na prezentację · tel. 572 518 617 · Maciej Styczek · METROHOUSE Wrocław · oferta nr WDFEJY463
-11. Plansza końcowa: logo + baner kontaktowy + www.nieruchomosci-bez-stresu.org
+11. Plansza końcowa: logo z domkiem („NIERUCHOMOŚCI BEZ STRESU”) + baner kontaktowy + www.nieruchomosci-bez-stresu.org
 
 Muzyka: do dodania w CapCut z Epidemic Sound (rolka ma cichą ścieżkę audio).

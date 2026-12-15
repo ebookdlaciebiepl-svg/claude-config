@@ -1,5 +1,5 @@
-# Rolka „NA WYNAJEM” – dom (bliźniak), Bielany Wrocławskie, ul. Słoneczna (oferta Metrohouse WDFEJY463).
-# Pełny ekran 9:16, oprawa „styl 1” (pasek z flagami, śnieg, pasek kontaktowy), etykieta „NA WYNAJEM”.
+# Rolka „WYNAJEM” – dom (bliźniak), Bielany Wrocławskie, ul. Słoneczna (oferta Metrohouse WDFEJY463).
+# Pełny ekran 9:16, oprawa „styl 1” (pasek z flagami, śnieg, pasek kontaktowy), pigułka „WYNAJEM”, logo z domkiem.
 # Użycie: python3 -I generuj_rolke.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
 #   FOTO_DIR: zdjęcia z ogłoszenia NN.jpg (kolejność jak w ogłoszeniu, 00 = pierwsze) – poza repo.
 # Helpery (tekst z asercją kontrastu, panele, paski, śnieg, plansza końcowa, kodowanie): murarska/kampania/skrypty/generuj_kampanie.py.
@@ -11,7 +11,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = g.W, g.H, g.FPS
-ETYKIETA = 'NA WYNAJEM'
+ETYKIETA = 'WYNAJEM'
 ADRES = 'Bielany Wrocławskie, ul. Słoneczna'   # bez numeru domu
 
 # ---------- dane oferty 1:1 (dane-oferty.md) ----------
@@ -128,8 +128,35 @@ def sc_cta(t, dur):
     g.faded(img, g.ease(t / 0.3), dr)
     return img
 
-END = g.endboard(W, H, 370, 500, [('Maciej Styczek · METROHOUSE Wrocław', (g.SANSB, 40), g.WHITE)])[0]
+def logo_domek(ih, fs, gap):
+    """Logo z domkiem: złoty domek (forma jak ikona w górnym pasku), pod nim „NIERUCHOMOŚCI” (biały) i „BEZ STRESU” (złoty #CEA852)."""
+    f = g.SANSB(fs); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
+    w = round(max(d0.textlength(x, font=f) for x in ('NIERUCHOMOŚCI', 'BEZ STRESU'))) + 8; iw = ih * 480 / 400
+    k = 4; ic = Image.new('L', (round(iw * k) + 2, ih * k), 0); d = ImageDraw.Draw(ic); u = ih * k / 400; sw = round(34 * u)
+    P = lambda x, y: (x * u, y * u)
+    for a, b in [((17, 222), (240, 20)), ((240, 20), (463, 222)), ((87, 160), (87, 383)), ((87, 383), (393, 383)), ((393, 383), (393, 160))]:
+        d.line(P(*a) + P(*b), fill=255, width=sw)
+        for x, y in (a, b): d.ellipse((x * u - sw / 2, y * u - sw / 2, x * u + sw / 2, y * u + sw / 2), fill=255)   # zaokrąglone końce i narożniki
+    ic = ic.resize((round(iw), ih), Image.LANCZOS)
+    img = Image.new('RGBA', (w, ih + gap + round(fs * 2.5)), (0, 0, 0, 0))
+    img.paste(Image.new('RGBA', ic.size, g.GOLD + (255,)), ((w - ic.width) // 2, 0), ic)
+    d = ImageDraw.Draw(img)
+    d.text((w / 2, ih + gap), 'NIERUCHOMOŚCI', font=f, fill=g.WHITE + (255,), anchor='ma')
+    d.text((w / 2, ih + gap + round(fs * 1.25)), 'BEZ STRESU', font=f, fill=g.GOLD + (255,), anchor='ma')
+    return img
+LOGO_END, LOGO_ROG = logo_domek(300, 96, 44), logo_domek(64, 21, 10)
+
+def endboard():
+    """Plansza końcowa jak g.endboard, ale z logo z domkiem zamiast okrągłego logo z wazonem."""
+    img = Image.new('RGBA', (W, H), g.BLACK + (255,))
+    img.alpha_composite(LOGO_END, ((W - LOGO_END.width) // 2, 370 + (500 - LOGO_END.height) // 2))
+    s = 'Maciej Styczek · METROHOUSE Wrocław'; g.text(img, (W / 2, 920), s, g.fit(s, g.SANSB, 40, W - 200), g.WHITE, 'ma')
+    b = Image.open(g.BANER).convert('RGB'); bw = W - 120; b = b.resize((bw, round(b.height * bw / b.width)), Image.LANCZOS)
+    img.paste(b, (60, 994)); g.text(img, (W / 2, 994 + b.height + 40), g.URL, g.SANSB(38), g.GOLD, 'ma')
+    return img
+END = endboard()
 def sc_end(lt, total):
+    g.BOXES.append((90, 330, 990, 900))   # śnieg nie pada na logo z domkiem
     a = g.ease(lt / 0.4)
     return Image.blend(Image.new('RGBA', (W, H), g.BLACK + (255,)), END, a) if a < 1 else END.copy()
 
@@ -166,8 +193,11 @@ def blend(i, t, u):
     nxt = img.copy(); caption(nxt, *c); return Image.blend(img, nxt, abs(1 - 2 * u))
 
 def styl1(img, t, flagi, logo):
-    """g.styl1 z etykietą „NA WYNAJEM”: zamalowuje pigułkę „RYNEK WTÓRNY” fragmentem klatki sprzed oprawy i rysuje własną."""
-    out = g.styl1(img, t, flagi, logo); d = ImageDraw.Draw(out)
+    """g.styl1 z pigułką „WYNAJEM” (zamalowuje „RYNEK WTÓRNY” fragmentem klatki sprzed oprawy) i logo z domkiem w rogu."""
+    out = g.styl1(img, t, flagi, False); d = ImageDraw.Draw(out)
+    if logo:   # logo marki zawsze w tym samym rogu, pod paskiem – na ciemnej plakietce, żeby było czytelne na każdym zdjęciu
+        x1 = W - 40; x0 = x1 - LOGO_ROG.width - 28; y1 = 112 + LOGO_ROG.height + 28
+        ov = out.convert('RGBA'); g.panel(ov, (x0, 112, x1, y1), 0.86, 18, g.GOLD + (255,)); ov.alpha_composite(LOGO_ROG, (x0 + 14, 126)); out.paste(ov.convert('RGB'))
     out.paste(img.convert('RGB').crop((30, 106, 420, 184)), (30, 106))
     f = g.SANSB(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60
     d.rounded_rectangle((40, 116, 40 + pw, 174), 29, fill=g.GOLD)
