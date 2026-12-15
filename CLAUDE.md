@@ -30,7 +30,8 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - `assets/flagi/` – flagi górnego paska (jest): `pl.png`, `uk.png`, `ua.png`, `kr.png`, `it.png`, `cn.png`.
 - `assets/fonty/` – czcionki marki.
 - `assets/szablony-canva/` – linki do szablonów w Canva.
-- `muzyka/` – lista wybranych utworów z Epidemic Sound.
+- `muzyka/` – lista utworów: `LISTA-UTWOROW.md` (jest).
+- `muzyka/biblioteka/` – biblioteka muzyki marki, pliki MP3 (jest).
 - `scenariusze/` – scenariusze rolek.
 - `zdjecia/` – zdjęcia referencyjne i wzorcowe ujęcia.
 - `analizy/` – analizy rynku i konkurencji (jest): `2026-11-analiza-konkurencji-wroclaw.md`.
@@ -114,10 +115,12 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 
 ## Muzyka
 
+- Każda rolka ma muzykę (standard); nie publikujemy rolek bez muzyki.
 - Styl: elegancki, pianino / chill.
-- Źródło: wyłącznie Epidemic Sound (muzyka licencjonowana). Żadnych innych źródeł.
-- Głośność: spokojna, wyraźnie pod lektorem; głos musi być dobrze słyszalny.
-- Prowadź listę używanych utworów w `muzyka/` (tytuł, wykonawca, w której rolce użyty), aby zachować spójne brzmienie.
+- Źródło: biblioteka marki `muzyka/biblioteka/` (lista: `muzyka/LISTA-UTWOROW.md`) lub Epidemic Sound.
+- Utwory instrumentalne – do rolek ofertowych z napisami; wokalne – tylko do rolek wizerunkowych z małą ilością tekstu.
+- Miks: fade-in 0,5 s, fade-out na końcu; ok. −16 LUFS bez lektora, z lektorem wyraźnie pod głosem.
+- Każde użycie utworu wpisuj do `muzyka/LISTA-UTWOROW.md` (rolka, fragment).
 
 ## Zdjęcia i nagrania
 
