@@ -1,5 +1,5 @@
 # Rolka „WYNAJEM” – dom (bliźniak), Bielany Wrocławskie, ul. Słoneczna (oferta Metrohouse WDFEJY463).
-# Pełny ekran 9:16, oprawa „styl 1” (pasek z flagami, śnieg, pasek kontaktowy), pigułka „WYNAJEM”, logo z domkiem.
+# Pełny ekran 9:16, oprawa „styl 1” (pasek z flagami, śnieg, pasek kontaktowy), pigułka „WYNAJEM”, oryginalne logo, portret i plakietka Metrohouse z assets/.
 # Użycie: python3 -I generuj_rolke.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
 #   FOTO_DIR: zdjęcia z ogłoszenia NN.jpg (kolejność jak w ogłoszeniu, 00 = pierwsze) – poza repo.
 # Helpery (tekst z asercją kontrastu, panele, paski, śnieg, plansza końcowa, kodowanie): murarska/kampania/skrypty/generuj_kampanie.py.
@@ -128,37 +128,37 @@ def sc_cta(t, dur):
     g.faded(img, g.ease(t / 0.3), dr)
     return img
 
-def logo_domek(ih, fs, gap):
-    """Logo z domkiem: złoty domek (forma jak ikona w górnym pasku), pod nim „NIERUCHOMOŚCI” (biały) i „BEZ STRESU” (złoty #CEA852)."""
-    f = g.SANSB(fs); d0 = ImageDraw.Draw(Image.new('L', (1, 1)))
-    w = round(max(d0.textlength(x, font=f) for x in ('NIERUCHOMOŚCI', 'BEZ STRESU'))) + 8; iw = ih * 480 / 400
-    k = 4; ic = Image.new('L', (round(iw * k) + 2, ih * k), 0); d = ImageDraw.Draw(ic); u = ih * k / 400; sw = round(34 * u)
-    P = lambda x, y: (x * u, y * u)
-    for a, b in [((17, 222), (240, 20)), ((240, 20), (463, 222)), ((87, 160), (87, 383)), ((87, 383), (393, 383)), ((393, 383), (393, 160))]:
-        d.line(P(*a) + P(*b), fill=255, width=sw)
-        for x, y in (a, b): d.ellipse((x * u - sw / 2, y * u - sw / 2, x * u + sw / 2, y * u + sw / 2), fill=255)   # zaokrąglone końce i narożniki
-    ic = ic.resize((round(iw), ih), Image.LANCZOS)
-    img = Image.new('RGBA', (w, ih + gap + round(fs * 2.5)), (0, 0, 0, 0))
-    img.paste(Image.new('RGBA', ic.size, g.GOLD + (255,)), ((w - ic.width) // 2, 0), ic)
-    d = ImageDraw.Draw(img)
-    d.text((w / 2, ih + gap), 'NIERUCHOMOŚCI', font=f, fill=g.WHITE + (255,), anchor='ma')
-    d.text((w / 2, ih + gap + round(fs * 1.25)), 'BEZ STRESU', font=f, fill=g.GOLD + (255,), anchor='ma')
-    return img
-LOGO_END, LOGO_ROG = logo_domek(300, 96, 44), logo_domek(64, 21, 10)
+# ---------- oryginalne elementy marki (pliki zleceniodawcy w assets/, bez zmiany kolorów i proporcji) ----------
+def _wez(p, h=None, box=None):
+    im = Image.open(f'{g.REPO}/assets/{p}').convert('RGB')
+    if box: im = im.crop(box)
+    return im.resize((round(im.width * h / im.height), h), Image.LANCZOS) if h else im
+IKONA = _wez('logo/logo-domek-ikona.png', 86, (64, 64, 960, 960))   # ikona z ramką, bez pustego marginesu pliku
+PLAK = _wez('baner/metrohouse-gwiazdki.png')                        # plakietka Metrohouse z 5 gwiazdkami (wycinek z banera profilowego)
+PLAK_G = _wez('baner/metrohouse-gwiazdki.png', 90)
+TLO = IKONA.getpixel((0, 0))                                        # czerń tła plików marki – plansza końcowa bez widocznych szwów
 
 def endboard():
-    """Plansza końcowa jak g.endboard, ale z logo z domkiem zamiast okrągłego logo z wazonem."""
-    img = Image.new('RGBA', (W, H), g.BLACK + (255,))
-    img.alpha_composite(LOGO_END, ((W - LOGO_END.width) // 2, 370 + (500 - LOGO_END.height) // 2))
-    s = 'Maciej Styczek · METROHOUSE Wrocław'; g.text(img, (W / 2, 920), s, g.fit(s, g.SANSB, 40, W - 200), g.WHITE, 'ma')
-    b = Image.open(g.BANER).convert('RGB'); bw = W - 120; b = b.resize((bw, round(b.height * bw / b.width)), Image.LANCZOS)
-    img.paste(b, (60, 994)); g.text(img, (W / 2, 994 + b.height + 40), g.URL, g.SANSB(38), g.GOLD, 'ma')
-    return img
-END = endboard()
+    """Plansza końcowa: logo poziome; portret + kod QR do WhatsApp; telefon; plakietka Metrohouse z gwiazdkami; adres strony."""
+    img = Image.new('RGBA', (W, H), TLO + (255,)); boxes = []
+    def wklej(im, x, y): img.paste(im, (x, y)); boxes.append((x, y, x + im.width, y + im.height))
+    lg = _wez('logo/logo-domek-poziome.png', 300); wklej(lg, (W - lg.width) // 2, 196)
+    wklej(_wez('portret/maciej-styczek.jpg', 440), 70, 520)
+    qr = _wez('qr/whatsapp-572518617.png'); k = qr.width + 24; x, y = 950 - k, 532   # QR 1:1 (bez skalowania), biała karta ze złotą ramką
+    ImageDraw.Draw(img).rounded_rectangle((x, y, x + k, y + k), 22, fill=g.WHITE, outline=g.GOLD, width=4)
+    img.paste(qr, (x + 12, y + 12)); boxes.append((x, y, x + k, y + k))
+    n = len(g.BOXES)
+    g.text(img, (x + k / 2, y + k + 16), 'Napisz na WhatsApp', g.SANSB(32), g.GOLD, 'ma')
+    g.text(img, (W / 2, 1010), 'tel. ' + TEL, g.SANSB(80), g.WHITE, 'ma')
+    pl = _wez('baner/metrohouse-gwiazdki.png', 155); wklej(pl, (W - pl.width) // 2, 1140)
+    g.text(img, (W / 2, 1340), g.URL, g.SANSB(38), g.GOLD, 'ma')
+    assert all(bx[0] >= 40 and bx[2] <= 1040 and bx[3] <= g.SAFE[1] for bx in boxes)
+    return img, boxes + list(g.BOXES[n:])
+END, END_BOXES = endboard()
 def sc_end(lt, total):
-    g.BOXES.append((90, 330, 990, 900))   # śnieg nie pada na logo z domkiem
+    g.BOXES.extend(END_BOXES)   # śnieg omija logo, portret, telefon i plakietkę
     a = g.ease(lt / 0.4)
-    return Image.blend(Image.new('RGBA', (W, H), g.BLACK + (255,)), END, a) if a < 1 else END.copy()
+    return Image.blend(Image.new('RGBA', (W, H), TLO + (255,)), END, a) if a < 1 else END.copy()
 
 # ---------- sekwencja: (ujęcie, podpis, czas pełnej widoczności, przejście do następnego, czas przejścia) ----------
 SEQ = [
@@ -170,9 +170,10 @@ SEQ = [
     (shot('15', (0.50, 0.5, 1), (0.54, 0.5, 1.06)), CAPS[5], 1.1, 'push-down', 0.5),   # łazienka
     (shot('02', (0.58, 0.5, 1.05), (0.50, 0.5, 1)), CAPS[6], 1.2, 'wipe-down', 0.7),   # taras od ogrodu
     (shot('17', (0.42, 0.5, 1.05), (0.56, 0.5, 1)), CAPS[7], 1.4, 'fade', 0.4),        # ogród
-    (sc_dane, None, 4.2, 'cut', 0), (sc_cta, None, 3.6, 'cut', 0), (sc_end, None, 2.8, 'cut', 0),
+    (sc_dane, None, 4.2, 'cut', 0), (sc_cta, None, 3.6, 'cut', 0), (sc_end, None, 3.6, 'cut', 0),
 ]
-assert all(a[3] != b[3] for a, b in zip(SEQ[:8], SEQ[1:8]))   # żadne dwa kolejne przejścia nie są takie same
+assert all(a[3] != b[3] for a, b in zip(SEQ[:8], SEQ[1:8]))
+assert len(SEQ) >= 6   # żadne dwa kolejne przejścia nie są takie same
 V, t = [], 0   # dla ujęcia: (początek widoczności, czas widoczności, początek przejścia, koniec)
 for i, (_, _, hold, _, T) in enumerate(SEQ):
     Tin = SEQ[i - 1][4] if i else 0
@@ -192,13 +193,13 @@ def blend(i, t, u):
     if not c: return img
     nxt = img.copy(); caption(nxt, *c); return Image.blend(img, nxt, abs(1 - 2 * u))
 
-def styl1(img, t, flagi, logo):
-    """g.styl1 z pigułką „WYNAJEM” (zamalowuje „RYNEK WTÓRNY” fragmentem klatki sprzed oprawy) i logo z domkiem w rogu."""
-    out = g.styl1(img, t, flagi, False); d = ImageDraw.Draw(out)
-    if logo:   # logo marki zawsze w tym samym rogu, pod paskiem – na ciemnej plakietce, żeby było czytelne na każdym zdjęciu
-        x1 = W - 40; x0 = x1 - LOGO_ROG.width - 28; y1 = 112 + LOGO_ROG.height + 28
-        ov = out.convert('RGBA'); g.panel(ov, (x0, 112, x1, y1), 0.86, 18, g.GOLD + (255,)); ov.alpha_composite(LOGO_ROG, (x0 + 14, 126)); out.paste(ov.convert('RGB'))
-    out.paste(img.convert('RGB').crop((30, 106, 420, 184)), (30, 106))
+def styl1(img, t, flagi):
+    """g.styl1 + oryginały marki: ikona logo i plakietka Metrohouse z gwiazdkami w górnym pasku, plakietka w dolnym, pigułka „WYNAJEM”."""
+    out = g.styl1(img, t, flagi, False); d = ImageDraw.Draw(out); y0 = H - g.PASEK_D.height
+    d.rectangle((0, 0, 116, 90), fill=TLO); out.paste(IKONA, (18, 3))                         # zamiast rysowanego domku
+    d.rectangle((820, 0, W, 90), fill=TLO); out.paste(PLAK_G, (W - 14 - PLAK_G.width, 1))     # zamiast plakietki z paska-wzoru
+    d.rectangle((725, y0 + 8, W, H), fill=TLO); out.paste(PLAK, (W - 40 - PLAK.width, y0 + 8 + (g.PASEK_D.height - 8 - PLAK.height) // 2))
+    out.paste(img.convert('RGB').crop((30, 106, 420, 184)), (30, 106))                         # zamalowanie pigułki „RYNEK WTÓRNY”
     f = g.SANSB(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60
     d.rounded_rectangle((40, 116, 40 + pw, 174), 29, fill=g.GOLD)
     g.text(out, (40 + pw / 2, 145), ETYKIETA, f, g.BLACK, 'mm')
@@ -209,8 +210,8 @@ def frame_at(t, flagi=None):
     i = next((k for k, v in enumerate(V) if t < v[3]), len(SEQ) - 1)
     mid = t > V[i][2] and i < len(SEQ) - 1 and SEQ[i][4]
     img = blend(i, t, g.ease((t - V[i][2]) / SEQ[i][4])) if mid else fr(i, t)
-    # nowa flaga, gdy zaczyna wchodzić kolejne ujęcie (PL, UK, UA, KR, IT, CN); plansza końcowa bez logo w rogu
-    return styl1(img, t, flagi or sum(t >= v[0] for v in V[:6]), i < len(SEQ) - 1)
+    # nowa flaga od pierwszej klatki wejścia kolejnego ujęcia: ujęcie 1 = PL, 2 = +UK, 3 = +UA, 4 = +KR, 5 = +IT, 6 = +CN, potem komplet
+    return styl1(img, t, flagi or sum(t >= v[0] for v in V[:6]))
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True)

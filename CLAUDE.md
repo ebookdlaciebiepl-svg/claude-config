@@ -22,8 +22,10 @@ Przewodnik marki Nieruchomości bez stresu dla Claude Code: zasady tworzenia rol
 
 Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
-- `assets/logo/` – pliki logo (jest): `logo-jasne-tlo.webp`, `logo-ciemne-tlo.webp`.
-- `assets/baner/` – baner kontaktowy (jest): `baner-kontakt.webp`, `baner-kontakt-maly.png`.
+- `assets/logo/` – pliki logo (jest): `logo-jasne-tlo.webp`, `logo-ciemne-tlo.webp`, `logo-domek-ikona.png` (ikona z domkiem i gwiazdkami), `logo-domek-poziome.png` (logo poziome z domkiem).
+- `assets/baner/` – baner kontaktowy (jest): `baner-kontakt.webp`, `baner-kontakt-maly.png`, `baner-profil-wycena.jpg` (baner profilowy – źródło plakietki), `metrohouse-gwiazdki.png` (plakietka Metrohouse z gwiazdkami).
+- `assets/portret/` – portret (jest): `maciej-styczek.jpg` (w okrągłej złotej ramce).
+- `assets/qr/` – kody QR (jest): `whatsapp-572518617.png` (WhatsApp, https://wa.me/48572518617).
 - `assets/wzory/` – wzory stylu (jest): `rolka-wzor-styl-1.mp4` (standard rolek – styl 1).
 - `assets/fonty/` – czcionki marki.
 - `assets/szablony-canva/` – linki do szablonów w Canva.
@@ -91,7 +93,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   2. Prezentacja nieruchomości.
   3. Kluczowe dane: metraż, liczba pokoi, lokalizacja, cena.
   4. CTA (wezwanie do działania, np. kontakt lub wiadomość).
-  5. Plansza końcowa: logo + baner kontaktowy.
+  5. Plansza końcowa: logo + baner kontaktowy + kod QR do WhatsApp.
 - Scenariusze rolek zapisuj w katalogu `scenariusze/` według tej struktury.
 
 ### Standard rolek – styl 1 (obowiązkowy, ujednolicony)
@@ -103,6 +105,7 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 - **Gwiazdki / śnieg:** drobne białe punkty spadające powoli na całym kadrze (pod napisami, żeby nie pogarszały czytelności).
 - **Dolny pasek:** złota linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617”, logo Metrohouse po prawej.
 - **Etykieta kategorii** (np. „RYNEK WTÓRNY”) wysoko, tuż przy górnym pasku.
+- **Kod QR do WhatsApp** na planszy końcowej każdej rolki: `assets/qr/whatsapp-572518617.png` (link https://wa.me/48572518617), z podpisem „Napisz na WhatsApp”.
 - Wyjątek: rolki, w których użytkownik wprost prosi o brak imienia i nazwiska (np. oferta własnego mieszkania), mają dolny pasek bez imienia i nazwiska.
 
 ## Muzyka
