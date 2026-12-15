@@ -1,0 +1,98 @@
+/* Poradnik dla kupującego – układ wg wzoru „Sprzedaż mieszkania bez stresu” (A5), kolory z CLAUDE.md */
+@font-face { font-family: "Cormorant"; font-weight: 700; src: url("../../assets/fonty/cormorant-garamond-700.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("../../assets/fonty/montserrat-500.ttf"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("../../assets/fonty/montserrat-700.ttf"); }
+
+:root {
+  --czern: #140C0C; --zloto: #CEA852; --zloto-ciemne: #9E7A2C; /* ciemniejsze złoto: kontrast małego tekstu na kremie */
+  --krem: #F5EFE4; --ramka: #ECE2CF; --tekst: #1E1714; --jasny: #EFE7DA;
+  --gradient: linear-gradient(90deg, #AE8936, #F6DB8D 55%, #AE8936);
+}
+@page { size: 420pt 595pt; margin: 0; } /* A5 zaokrąglone tak jak w Chromium, by strona i treść miały ten sam wymiar */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Montserrat", sans-serif; font-weight: 500; color: var(--tekst); font-size: 8.3pt; line-height: 1.55; }
+b, strong { font-weight: 700; }
+
+.strona { width: 420pt; height: 595pt; position: relative; overflow: hidden; page-break-after: always;
+  background: var(--krem); padding: 15mm 12.5mm 18mm; }
+.strona:last-child { page-break-after: auto; }
+
+h1, h2, .nr, .duzy-tel { font-family: "Cormorant", serif; font-weight: 700; font-variant-numeric: lining-nums; }
+.etykieta { font-size: 6.4pt; letter-spacing: .28em; text-transform: uppercase; color: var(--zloto-ciemne); font-weight: 700; margin-bottom: 2mm; }
+h1 { font-size: 24pt; line-height: 1.05; color: var(--tekst); }
+.kreska { width: 18mm; height: 1.2mm; background: var(--zloto); margin: 4mm 0 5mm; border-radius: 1mm; }
+.nr { font-size: 46pt; line-height: .9; color: var(--zloto); }
+h2 { font-size: 21pt; line-height: 1.05; margin: 1mm 0 3.5mm; }
+p { margin-bottom: 2.6mm; }
+.sr { font-weight: 700; margin: 3mm 0 1.6mm; }
+
+ul.romby { list-style: none; margin-bottom: 2.6mm; }
+ul.romby li { position: relative; padding-left: 5.5mm; margin-bottom: 1.3mm; }
+ul.romby li::before { content: ""; position: absolute; left: .6mm; top: 1.15mm; width: 2mm; height: 2mm; background: var(--zloto); transform: rotate(45deg); }
+
+ol.kroki { list-style: none; counter-reset: k; margin-bottom: 2.6mm; }
+ol.kroki li { position: relative; padding-left: 7mm; margin-bottom: 1.5mm; counter-increment: k; }
+ol.kroki li::before { content: counter(k); position: absolute; left: 0; top: .1mm; width: 4.6mm; height: 4.6mm; border-radius: 50%;
+  background: var(--zloto); color: var(--czern); font-weight: 700; font-size: 6.6pt; text-align: center; line-height: 4.6mm; }
+
+.ramka { background: var(--ramka); border-left: 1mm solid var(--zloto); padding: 3mm 4mm; margin: 3mm 0; }
+.ramka b:first-child { color: var(--zloto-ciemne); }
+
+.dwie { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin: 2mm 0 3mm; }
+.karta { background: #FBF7F0; border: .3mm solid #E3D5BC; border-top: .9mm solid var(--zloto); padding: 2.6mm 3mm; }
+.karta h3 { font-size: 8.4pt; margin-bottom: 1.3mm; }
+.karta ul { list-style: none; }
+.karta li { padding-left: 3.6mm; position: relative; margin-bottom: .8mm; font-size: 7.7pt; line-height: 1.45; }
+.karta li::before { position: absolute; left: 0; font-weight: 700; color: var(--zloto-ciemne); }
+.plus li::before { content: "+"; }
+.minus li::before { content: "–"; }
+
+.ikona { display: inline-block; width: 4mm; height: 4mm; vertical-align: -1mm; margin-right: 1.4mm; }
+
+.stopka { position: absolute; left: 12.5mm; right: 12.5mm; bottom: 9mm; border-top: .25mm solid #D9C7A3; padding-top: 2mm;
+  display: flex; justify-content: space-between; font-size: 6pt; color: #6B5F55; }
+
+/* spis treści */
+.spis { list-style: none; }
+.spis li { display: flex; align-items: baseline; gap: 2.5mm; margin-bottom: 1.15mm; font-size: 8.6pt; }
+.spis .nr-s { font-family: "Cormorant", serif; font-weight: 700; font-variant-numeric: lining-nums; color: var(--zloto); font-size: 11.5pt; width: 6mm; }
+
+/* lista kontrolna i formularz */
+.check { list-style: none; columns: 1; }
+.check li { position: relative; padding-left: 6mm; margin-bottom: 1.25mm; font-size: 7.9pt; break-inside: avoid; }
+.check li::before { content: ""; position: absolute; left: 0; top: .6mm; width: 2.8mm; height: 2.8mm; border: .3mm solid var(--zloto-ciemne); }
+.grupa { font-weight: 700; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--zloto-ciemne); margin: 2.6mm 0 1.3mm; }
+.pole { display: flex; align-items: flex-end; gap: 2mm; margin-bottom: 3mm; font-size: 7.9pt; }
+.pole span { white-space: nowrap; }
+.pole i { flex: 1; border-bottom: .3mm solid #B9A27A; height: 3.6mm; }
+.linie i { display: block; border-bottom: .3mm solid #B9A27A; height: 6mm; }
+.tabelka { width: 100%; border-collapse: collapse; font-size: 7.7pt; margin-top: 1mm; }
+.tabelka th { text-align: left; font-weight: 700; color: var(--zloto-ciemne); font-size: 6.6pt; letter-spacing: .12em; text-transform: uppercase; padding: 1mm 0; border-bottom: .4mm solid var(--zloto); }
+.tabelka td { border-bottom: .3mm solid #D9C7A3; height: 6.3mm; }
+.tabelka td:first-child { width: 50%; }
+
+/* strony ciemne: okładka i strona końcowa */
+.ciemna { background: var(--czern); color: var(--jasny); text-align: center; }
+.ciemna::before { content: ""; position: absolute; inset: 4mm; border: .35mm solid var(--zloto); }
+.ciemna::after { content: ""; position: absolute; inset: 5.4mm; border: .2mm solid rgba(206,168,82,.45); }
+.logo { width: 33mm; height: 33mm; border-radius: 50%; display: block; margin: 0 auto; }
+.okladka .logo { margin-top: 6mm; }
+.okladka .etykieta { color: var(--zloto); margin-top: 7mm; letter-spacing: .3em; }
+.okladka h1 { color: #F7F1E6; font-size: 31pt; line-height: 1; margin-top: 4mm; text-transform: uppercase; }
+.zloty-gradient { color: #DEB654; } /* średnie złoto gradientu; background-clip:text daje w PDF Chromium ramkę wokół napisu */
+.ciemna .kreska { margin: 6mm auto; background: var(--gradient); }
+.podtytul { font-size: 10pt; line-height: 1.5; color: var(--jasny); }
+.autor { position: absolute; left: 0; right: 0; bottom: 17mm; font-size: 7.4pt; }
+.autor b { color: var(--zloto); font-size: 9pt; display: block; margin-bottom: 1mm; }
+
+.koniec .logo { width: 27mm; height: 27mm; margin-top: 4mm; }
+.koniec h2 { color: #F7F1E6; font-size: 21pt; margin: 5mm 0 3mm; }
+.koniec p { font-size: 8pt; color: var(--jasny); margin: 0 4mm 3mm; }
+.koniec p b { color: var(--zloto); }
+.duzy-tel { font-size: 30pt; line-height: 1; margin: 3mm 0 1.5mm; letter-spacing: .03em; }
+.kontakt-linie { font-size: 8pt; line-height: 1.7; }
+.kontakt-linie a { color: var(--jasny); text-decoration: none; }
+.przycisk { display: inline-block; margin: 3.5mm 0; padding: 1.8mm 5mm; border-radius: 1.6mm; background: var(--gradient); color: var(--czern); font-weight: 700; font-size: 8pt; }
+.baner { width: 100%; display: block; margin-top: 2mm; }
+.zastrzezenie { position: absolute; left: 10mm; right: 10mm; bottom: 9mm; text-align: left; font-size: 5.4pt; line-height: 1.5; color: #A89C8C; }
