@@ -39,11 +39,11 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 ### Kolory
 
-- Paleta czarno-złota: ciemne tło, złote akcenty.
-- Czerń (tło): `#140C0C` (ciepła, lekko brązowa czerń pierścienia logo).
-- Złoto (akcenty, wyróżnienia): `#CEA852` (napisy i obwódka „sznur” w logo).
-- Złoto jasne / gradient (napisy na banerze): średnio `#DEB654`, gradient od `#AE8936` (ciemny) do `#F6DB8D` (jasny).
-- Uwaga: kody HEX zostały odczytane programowo z plików logo i banera (`assets/`). Mogą zostać doprecyzowane na podstawie oryginałów z Canva; w razie rozbieżności pierwszeństwo mają wartości z Canva.
+- Paleta czarno-żółta: ciemne tło, żółte akcenty.
+- Czerń (tło): `#140C0C` (ciepła, lekko brązowa czerń); tło plików logo i pasków: `#0A0A0C`.
+- Żółty (akcent marki): `#FFCD00` – napisy, wyróżnienia, linie, ramki, logo z domkiem.
+- Złoto `#CEA852` (oraz gradient `#AE8936`–`#F6DB8D`) to dawny kolor akcentu – nie stosuj go w nowych materiałach.
+- Wzory koloru: `assets/wzory/post-wzor-styl-1.jpg` i `assets/wzory/rolka-okladka-wzor-styl-1.jpg`.
 
 ### Logo
 
@@ -63,14 +63,17 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   - tel. 572 518 617
   - mstyczek@metrohouse.pl
 - Baner nie jest już planszą końcową rolek: planszę końcową tworzą logo poziome, portret, kod QR do WhatsApp i kontakt (patrz „Standard rolek – styl 1”). Dane kontaktowe z banera obowiązują nadal.
-- Żółty `#FFCC00` to kolor marki Metrohouse – używaj go tylko w obrębie logo/bloku Metrohouse, nie jako koloru marki „Nieruchomości bez stresu”.
+- Logo i plakietki Metrohouse (żółty `#FFCC00`) zostają bez zmian; marka „Nieruchomości bez stresu” używa żółtego `#FFCD00` jako własnego akcentu.
 - Logo Metrohouse nie modyfikuj (kolory, proporcje, układ bez zmian).
 
 ### Czcionki
 
-- Nagłówki: szeryfowa, wersaliki jak w logo – nazwa do potwierdzenia.
-- Tekst i napisy: bezszeryfowa geometryczna jak na banerze (wygląda na Montserrat – do potwierdzenia).
-- Zalecenie: wybierz jedną elegancką czcionkę szeryfową (nagłówki) i jedną czystą bezszeryfową (tekst, napisy), a następnie używaj ich zawsze, bez wyjątków.
+Pliki w `assets/fonty/` (licencja OFL):
+
+- Nagłówki, ceny, telefon: Montserrat ExtraBold/Black – `montserrat-800.ttf`, `montserrat-900.ttf`.
+- Hasła, tytuły i dolny pasek: Barlow Condensed Black Italic (wąski, gruby, pochylony) – `barlow-condensed-900-italic.ttf`.
+- Tekst i napisy: Montserrat – `montserrat-500.ttf`, `montserrat-700.ttf`.
+- Używaj tych krojów zawsze, bez wyjątków.
 
 ## Strona internetowa
 
@@ -86,7 +89,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 - Format: pionowy 9:16.
 - Bez twarzy: narracja lektora lub same napisy.
-- Napisy zawsze, w spójnym stylu: kolory marki (jasny tekst na ciemnym tle, złote wyróżnienia), czcionka marki.
+- Napisy zawsze, w spójnym stylu: kolory marki (jasny tekst na ciemnym tle, żółte wyróżnienia), czcionka marki.
 - Ton: formalny i profesjonalny, zwracamy się do widzów per „Państwo”.
 - Stała struktura rolki:
   1. Hook w pierwszych sekundach.
@@ -103,7 +106,7 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 - **Górny pasek** jak we wzorach `assets/wzory/rolka-okladka-wzor-styl-1.jpg` i `assets/wzory/post-wzor-styl-1.jpg` (ok. 0–210 px): czarny, po lewej ikona domku (`assets/logo/logo-domek-ikona.png`), 6 flag (`assets/flagi/`), po prawej plakietka Metrohouse z 5 gwiazdkami (`assets/baner/metrohouse-gwiazdki.png`). Ten sam pasek obowiązuje w postach.
 - **Pojawiające się flagi:** z każdym nowym zdjęciem / ujęciem dochodzi jedna flaga, w kolejności 🇵🇱 PL → 🇬🇧 UK → 🇺🇦 UA → 🇰🇷 KR → 🇮🇹 IT → 🇨🇳 CN; po pokazaniu wszystkich zostają do końca rolki. Na okładce – pełny zestaw.
 - **Gwiazdki / śnieg:** drobne białe punkty spadające powoli na całym kadrze (pod napisami, żeby nie pogarszały czytelności).
-- **Dolny pasek:** złota linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617” – **bez logo**.
+- **Dolny pasek:** żółta linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617” – **bez logo**.
 - **Plansza końcowa:** logo poziome, portret (`assets/portret/maciej-styczek.jpg`), kod QR do WhatsApp, telefon, plakietka Metrohouse z gwiazdkami, adres www.
 - **Etykieta kategorii** (np. „RYNEK WTÓRNY”) wysoko, tuż przy górnym pasku.
 - **Kod QR do WhatsApp** na planszy końcowej każdej rolki: `assets/qr/whatsapp-572518617.png` (link https://wa.me/48572518617), z podpisem „Napisz na WhatsApp”.
@@ -145,7 +148,7 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 - [x] Miasto: Wrocław, województwo dolnośląskie.
 - [x] Kod koloru czerni: `#140C0C` (odczytany z logo; ewentualnie doprecyzować z Canva).
 - [x] Kod koloru złota: `#CEA852` (odczytany z logo; ewentualnie doprecyzować z Canva).
-- [ ] Potwierdzić czcionkę nagłówków (szeryfowa, wersaliki jak w logo).
-- [ ] Potwierdzić czcionkę tekstu i napisów (bezszeryfowa geometryczna, prawdopodobnie Montserrat).
+- [x] Czcionka nagłówków: Montserrat ExtraBold/Black; hasła: Barlow Condensed Black Italic.
+- [x] Czcionka tekstu i napisów: Montserrat (500/700).
 - [x] Pliki logo w `assets/logo/` i baner kontaktowy w `assets/baner/`.
 - [ ] Katalogi z sekcji „Struktura katalogów” (`assets/fonty/`, `assets/szablony-canva/`, `muzyka/`, `scenariusze/`, `zdjecia/`).

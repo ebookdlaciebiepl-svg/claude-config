@@ -15,12 +15,12 @@ def oprawa(img):
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, PG - 1), fill=r.TLO); img.paste(r.IKONA, (42, 25)); img.paste(r.PLAK, (732, 18))
     for fl, x in zip(r.FLAGI, r.FLAGI_X): img.paste(fl, (x, 44))
-    f = g.SANSB(30); pw = round(d.textlength(r.ETYKIETA, font=f)) + 60
+    f = r.CIEZKI(30); pw = round(d.textlength(r.ETYKIETA, font=f)) + 60
     d.rounded_rectangle((40, PG + 20, 40 + pw, PG + 78), 29, fill=g.GOLD)
     g.text(img, (40 + pw / 2, PG + 49), r.ETYKIETA, f, g.BLACK, 'mm')
     d.rectangle((0, PD, W, H), fill=r.TLO); d.rectangle((0, PD, W, PD + 4), fill=g.GOLD)
-    d.text((50, PD + 22), 'Maciej Styczek · METROHOUSE Wrocław', font=g.SANSB(32), fill=g.WHITE)
-    d.text((50, PD + 60), TEL, font=g.SANSB(40), fill=g.GOLD)
+    d.text((50, PD + 52), 'MACIEJ STYCZEK · METROHOUSE WROCŁAW', font=r.WASKI(40), fill=g.WHITE, anchor='ls')
+    d.text((50, PD + 100), TEL, font=r.WASKI(48), fill=g.GOLD, anchor='ls')
     img.paste(r._wez('portret/maciej-styczek.jpg', 100), (W - 40 - 100, PD + 8))
     return img
 
@@ -31,11 +31,11 @@ P1 = dict(tytul='DOM DO WYNAJĘCIA', cena='7 000 zł miesięcznie', media='+ op�
 def post1():
     img = Image.new('RGB', (W, H), r.TLO); d = ImageDraw.Draw(img)
     img.paste(foto('01', W, 510, 0.5, 0.45), (0, PG)); d.rectangle((0, PG + 508, W, PG + 511), fill=g.GOLD)
-    g.text(img, (W / 2, 712), P1['tytul'], g.fit(P1['tytul'], g.SERIF, 96, 960), g.GOLD, 'ma')
-    g.text(img, (W / 2, 822), ADRES, g.SANSB(38), g.WHITE, 'ma')
-    d.rounded_rectangle((60, 885, 1020, 1030), 28, fill=g.GOLD)   # blok cenowy
-    g.text(img, (W / 2, 898), P1['cena'], g.SANSB(66), g.BLACK, 'ma')
-    g.text(img, (W / 2, 982), P1['media'], g.SANSB(28), g.BLACK, 'ma')
+    g.text(img, (W / 2, 696), P1['tytul'], g.fit(P1['tytul'], r.WASKI, 112, 960), g.GOLD, 'ma')
+    g.text(img, (W / 2, 838), ADRES, r.CIEZKI(36), g.WHITE, 'ma')
+    d.rounded_rectangle((60, 892, 1020, 1032), 28, fill=g.GOLD)   # blok cenowy
+    g.text(img, (W / 2, 902), P1['cena'], r.CIEZKI(66), g.BLACK, 'ma')
+    g.text(img, (W / 2, 984), P1['media'], g.SANSB(28), g.BLACK, 'ma')
     kw = (960 - 3 * 16) / 4
     for i, s in enumerate(P1['kafle']):
         x = 60 + i * (kw + 16); d.rounded_rectangle((x, 1050, x + kw, 1120), 16, outline=g.GOLD, width=3)
@@ -49,8 +49,8 @@ P2 = dict(tytul='CO OFERUJE TEN DOM?', kolaz=[('03', 'SALON Z JADALNIĄ', 0.5), 
           warunki=['Kaucja 12 000 zł · najem okazjonalny', 'minimum 12 miesięcy · od 15.12.2026 r.'])
 def post2():
     img = Image.new('RGB', (W, H), r.TLO); d = ImageDraw.Draw(img)
-    g.text(img, (W / 2, 278), P2['tytul'], g.fit(P2['tytul'], g.SERIF, 84, 960), g.GOLD, 'ma')
-    for i, (n, lab, fx) in enumerate(P2['kolaz']):   # kolaż 2x2 w złotych ramkach
+    g.text(img, (W / 2, 268), P2['tytul'], g.fit(P2['tytul'], r.WASKI, 100, 960), g.GOLD, 'ma')
+    for i, (n, lab, fx) in enumerate(P2['kolaz']):   # kolaż 2x2 w żółtych ramkach
         x, y = 60 + (i % 2) * 490, 380 + (i // 2) * 245
         img.paste(foto(n, 470, 230, fx), (x, y)); g.gold_frame(img, (x, y, x + 469, y + 229), 4)
         ov = img.convert('RGBA'); g.pill(ov, x + 12, y + 12, lab, g.SANSB(22), 'ai'); img.paste(ov.convert('RGB'))

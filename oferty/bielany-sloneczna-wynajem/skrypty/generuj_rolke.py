@@ -8,7 +8,14 @@ import os, re, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../murarska/kampania/skrypty'))
 import generuj_kampanie as g
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+# Akcent marki: żółty #FFCD00 (zamiast dawnego złota) i grube kroje jak we wzorach zleceniodawcy – podmiana w silniku Murarskiej
+ZOLTY = (255, 205, 0)
+g.GOLD = g.GOLD_L = g.GOLD_D = ZOLTY
+WASKI = lambda s: ImageFont.truetype(f'{g.FD}/barlow-condensed-900-italic.ttf', s)   # hasła, tytuły, dolny pasek
+CIEZKI = lambda s: ImageFont.truetype(f'{g.FD}/montserrat-900.ttf', s)               # ceny, telefon, pigułka
+g.SERIF = WASKI   # tytuły rysowane przez silnik (r_header) też wąskim krojem
 
 W, H, FPS = g.W, g.H, g.FPS
 PASEK_G, PASEK_D = 211, 1768   # górny pasek 0..210, dolny od 1768 – wymiary z assets/wzory/rolka-okladka-wzor-styl-1.jpg
@@ -19,7 +26,7 @@ ADRES = 'Bielany Wrocławskie, ul. Słoneczna'   # bez numeru domu
 # ---------- dane oferty 1:1 (dane-oferty.md) ----------
 HOOK = ('DOM DO WYNAJĘCIA', [(ADRES, g.SANSB, 44, g.WHITE),
                              ('201 m² · 4 pokoje · działka 455 m²', g.SANSB, 42, g.WHITE),
-                             ('7 000 zł miesięcznie', g.SANSB, 50, g.GOLD_L)])
+                             ('7 000 zł miesięcznie', CIEZKI, 52, g.GOLD_L)])
 CAP = lambda t, s: (t, [(s, g.SANS, 42, g.LIGHT)])
 CAPS = [HOOK, CAP('SALON Z JADALNIĄ', 'Duża wspólna przestrzeń na parterze'), CAP('KOMINEK', 'Klimatyzacja · rolety antywłamaniowe'),
         CAP('KUCHNIA', 'Meble na zamówienie · sprzęt AGD'), CAP('SYPIALNIE', '3 niezależne pokoje na piętrze'),
@@ -29,9 +36,9 @@ DANE = [('CZYNSZ NAJMU', '7 000 zł miesięcznie', '+ opłaty i media 1 200 zł 
         ('POKOJE', '4 pokoje', '3 niezależne pokoje na piętrze + salon'),
         ('KAUCJA', '12 000 zł', 'najem okazjonalny · minimum 12 miesięcy'),
         ('DOSTĘPNY', 'od 15.12.2026 r.', 'pełne umeblowanie i wyposażenie')]
-CTA = [('Zapraszam na prezentację', g.SERIF, 84, g.GOLD_L, 400), ('DOM DO WYNAJĘCIA', g.SANSB, 40, g.GOLD, 560),
+CTA = [('ZAPRASZAM NA PREZENTACJĘ', g.SERIF, 104, g.GOLD_L, 400), ('DOM DO WYNAJĘCIA', CIEZKI, 40, g.GOLD, 560),
        (ADRES, g.SANS, 42, g.WHITE, 630), ('201 m² · 4 pokoje · 7 000 zł miesięcznie', g.SANSB, 42, g.WHITE, 700),
-       ('Maciej Styczek', g.SERIF, 80, g.WHITE, 1140), ('METROHOUSE Wrocław · oferta nr WDFEJY463', g.SANS, 36, g.LIGHT, 1250)]
+       ('MACIEJ STYCZEK', g.SERIF, 92, g.WHITE, 1130), ('METROHOUSE Wrocław · oferta nr WDFEJY463', g.SANS, 36, g.LIGHT, 1250)]
 TEL = '572 518 617'
 
 # Kontrola: na rolce tylko liczby z ogłoszenia, bez numeru domu
@@ -64,11 +71,11 @@ def _scrim():
 SCRIM = _scrim()
 
 def caption(img, title, lines):
-    """Podpis w dolnej tercji, w strefie bezpiecznej: tytuł szeryfowy, złota linia, fakty z ogłoszenia."""
+    """Podpis w dolnej tercji, w strefie bezpiecznej: tytuł szeryfowy, żółta linia, fakty z ogłoszenia."""
     top = 1500 - 246 - 64 * (len(lines) - 1)
     assert top >= g.SAFE[0] and 1500 <= g.SAFE[1] and 960 <= g.SAFE[2]
     g.panel(img, (60, top, 960, 1500), 0.86, 24, g.GOLD + (255,))
-    g.text(img, (510, top + 30), title, g.fit(title, g.SERIF, 96, 820), g.GOLD + (255,), 'ma')
+    g.text(img, (510, top + 24), title, g.fit(title, g.SERIF, 100, 820), g.GOLD + (255,), 'ma')
     g.gold_rule(img, 510, top + 142, 160)
     for i, (s, mk, sz, c) in enumerate(lines):
         g.text(img, (510, top + 164 + 64 * i), s, g.fit(s, mk, sz, 820), c + (255,), 'ma')
@@ -113,7 +120,7 @@ def sc_dane(t, dur, dy=70):
         a = g.ease((t - 0.15 - 0.2 * i) / 0.3)
         if a <= 0: break
         def dr(tg, ck, y=y, k=k, v=v, s=s, cena=i == 0):
-            for xy, st, f, c in [((110, y), k, g.SANSB(26), g.GOLD), ((110, y + 34), v, g.SANSB(58 if cena else 48), g.GOLD_L if cena else g.WHITE),
+            for xy, st, f, c in [((110, y), k, g.SANSB(26), g.GOLD), ((110, y + 34), v, CIEZKI(58 if cena else 48), g.GOLD_L if cena else g.WHITE),
                                  ((110, y + (106 if cena else 96)), s, g.fit(s, g.SANS, 30, 800), g.LIGHT)]:
                 g.text(tg, xy, st, f, c + (255,), 'la', ck)
         g.faded(img, a, dr); y += 166
@@ -125,7 +132,7 @@ def sc_cta(t, dur):
     def dr(ov, ck):
         for s, mk, sz, c, y in CTA: g.text(ov, (510, y), s, g.fit(s, mk, sz, 820), c + (255,), 'ma', ck)
         g.gold_rule(ov, 510, 800, 200)
-        f = g.SANSB(76); s = 'tel. ' + TEL; bw = ImageDraw.Draw(ov).textlength(s, font=f) + 110; x0 = 510 - bw / 2
+        f = CIEZKI(76); s = 'tel. ' + TEL; bw = ImageDraw.Draw(ov).textlength(s, font=f) + 110; x0 = 510 - bw / 2
         ImageDraw.Draw(ov).rounded_rectangle((x0, 880, x0 + bw, 1040), 80, fill=g.GOLD + (255,))   # przycisk z telefonem
         g.text(ov, (510, 960), s, f, g.BLACK + (255,), 'mm', ck)
     g.faded(img, g.ease(t / 0.3), dr)
@@ -148,12 +155,12 @@ def endboard():
     def wklej(im, x, y): img.paste(im, (x, y)); boxes.append((x, y, x + im.width, y + im.height))
     lg = _wez('logo/logo-domek-poziome.png', 300); wklej(lg, (W - lg.width) // 2, 296)
     wklej(_wez('portret/maciej-styczek.jpg', 440), 70, 620)
-    qr = _wez('qr/whatsapp-572518617.png'); k = qr.width + 24; x, y = 950 - k, 632   # QR 1:1 (bez skalowania), biała karta ze złotą ramką
+    qr = _wez('qr/whatsapp-572518617.png'); k = qr.width + 24; x, y = 950 - k, 632   # QR 1:1 (bez skalowania), biała karta ze żółtą ramką
     ImageDraw.Draw(img).rounded_rectangle((x, y, x + k, y + k), 22, fill=g.WHITE, outline=g.GOLD, width=4)
     img.paste(qr, (x + 12, y + 12)); boxes.append((x, y, x + k, y + k))
     n = len(g.BOXES)
     g.text(img, (x + k / 2, y + k + 16), 'Napisz na WhatsApp', g.SANSB(32), g.GOLD, 'ma')
-    g.text(img, (W / 2, 1110), 'tel. ' + TEL, g.SANSB(80), g.WHITE, 'ma')
+    g.text(img, (W / 2, 1110), 'tel. ' + TEL, CIEZKI(80), g.WHITE, 'ma')
     wklej(PLAK, (W - PLAK.width) // 2, 1236)
     g.text(img, (W / 2, 1440), g.URL, g.SANSB(38), g.GOLD, 'ma')
     assert all(bx[0] >= 40 and bx[2] <= 1040 and bx[3] <= g.SAFE[1] for bx in boxes)
@@ -199,7 +206,7 @@ def blend(i, t, u):
 
 def styl1(img, t, flagi):
     """Oprawa „styl 1” wg wzoru okładki: śnieg (omija napisy), górny pasek (ikona logo, flagi, plakietka Metrohouse z gwiazdkami),
-    dolny pasek bez logo (złota linia, nazwisko, telefon), pigułka „WYNAJEM” tuż pod górnym paskiem."""
+    dolny pasek bez logo (żółta linia, nazwisko, telefon), pigułka „WYNAJEM” tuż pod górnym paskiem."""
     img = img.convert('RGBA'); m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
     for x, ph, v, k in g.SNIEG:   # śnieg jak w g.styl1
         m.paste(g.KROPKI[round(4 + 10 * v * v)], (round(x * W + 14 * np.sin(0.9 * t + 6.28 * k)), round((ph * H + (60 + 80 * v) * t) % H)))
@@ -208,9 +215,9 @@ def styl1(img, t, flagi):
     d.rectangle((0, 0, W, PASEK_G - 1), fill=TLO); out.paste(IKONA, (42, 45)); out.paste(PLAK, (732, 38))
     for fl, x in list(zip(FLAGI, FLAGI_X))[:flagi]: out.paste(fl, (x, 64))   # miejsca flag, które jeszcze nie weszły, zostają czarne
     d.rectangle((0, PASEK_D, W, H), fill=TLO); d.rectangle((0, PASEK_D, W, PASEK_D + 4), fill=g.GOLD)
-    d.text((50, 1803), 'Maciej Styczek · METROHOUSE Wrocław', font=g.SANSB(36), fill=g.WHITE)
-    d.text((50, 1853), TEL, font=g.SANSB(48), fill=g.GOLD)
-    f = g.SANSB(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60; y = PASEK_G + 20
+    d.text((50, 1834), 'MACIEJ STYCZEK · METROHOUSE WROCŁAW', font=WASKI(42), fill=g.WHITE, anchor='ls')   # jak we wzorze: wąski pochylony krój
+    d.text((50, 1896), TEL, font=WASKI(54), fill=g.GOLD, anchor='ls')
+    f = CIEZKI(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60; y = PASEK_G + 20
     d.rounded_rectangle((40, y, 40 + pw, y + 58), 29, fill=g.GOLD)
     g.text(out, (40 + pw / 2, y + 29), ETYKIETA, f, g.BLACK, 'mm')
     return out
