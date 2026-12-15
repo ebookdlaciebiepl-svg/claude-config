@@ -11,6 +11,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 W, H, FPS = g.W, g.H, g.FPS
+PASEK_G, PASEK_D = 211, 1768   # górny pasek 0..210, dolny od 1768 – wymiary z assets/wzory/rolka-okladka-wzor-styl-1.jpg
+DY_PASEK = PASEK_G - 96        # o tyle niżej niż w silniku Murarskiej (pasek 96 px): kadry, pigułka, plansza końcowa
 ETYKIETA = 'WYNAJEM'
 ADRES = 'Bielany Wrocławskie, ul. Słoneczna'   # bez numeru domu
 
@@ -51,7 +53,8 @@ def shot(n, a, b):
         ww = full / z * im.width; hh = ww * H / W; x0, y0 = cx * im.width - ww / 2, cy * im.height - hh / 2
         assert x0 > -1 and y0 > -1 and x0 + ww < im.width + 1 and y0 + hh < im.height + 1, f'kadr poza obrazem {n}'
         img = im.transform((W, H), Image.EXTENT, (x0, y0, x0 + ww, y0 + hh), Image.BICUBIC).convert('RGBA')
-        img.alpha_composite(SCRIM); return img
+        img.alpha_composite(SCRIM)
+        out = Image.new('RGBA', (W, H), g.BLACK + (255,)); out.paste(img, (0, DY_PASEK)); return out   # kadr niżej: górny pasek jest wyższy niż w silniku Murarskiej
     return at
 
 def _scrim():
@@ -133,25 +136,26 @@ def _wez(p, h=None, box=None):
     im = Image.open(f'{g.REPO}/assets/{p}').convert('RGB')
     if box: im = im.crop(box)
     return im.resize((round(im.width * h / im.height), h), Image.LANCZOS) if h else im
-IKONA = _wez('logo/logo-domek-ikona.png', 86, (64, 64, 960, 960))   # ikona z ramką, bez pustego marginesu pliku
-PLAK = _wez('baner/metrohouse-gwiazdki.png')                        # plakietka Metrohouse z 5 gwiazdkami (wycinek z banera profilowego)
-PLAK_G = _wez('baner/metrohouse-gwiazdki.png', 90)
+IKONA = _wez('logo/logo-domek-ikona.png', 114, (72, 72, 952, 952))   # ikona z ramką, rozmiar jak we wzorze
+PLAK = _wez('baner/metrohouse-gwiazdki.png')                         # plakietka Metrohouse z 5 gwiazdkami (wycinek 1:1 ze wzoru okładki)
+FLAGI = [_wez(f'flagi/{n}.png') for n in ('pl', 'uk', 'ua', 'kr', 'it', 'cn')]
+FLAGI_X = (191, 281, 373, 464, 555, 646)                             # pozycje flag jak we wzorze (y = 64)
 TLO = IKONA.getpixel((0, 0))                                        # czerń tła plików marki – plansza końcowa bez widocznych szwów
 
 def endboard():
     """Plansza końcowa: logo poziome; portret + kod QR do WhatsApp; telefon; plakietka Metrohouse z gwiazdkami; adres strony."""
     img = Image.new('RGBA', (W, H), TLO + (255,)); boxes = []
     def wklej(im, x, y): img.paste(im, (x, y)); boxes.append((x, y, x + im.width, y + im.height))
-    lg = _wez('logo/logo-domek-poziome.png', 300); wklej(lg, (W - lg.width) // 2, 196)
-    wklej(_wez('portret/maciej-styczek.jpg', 440), 70, 520)
-    qr = _wez('qr/whatsapp-572518617.png'); k = qr.width + 24; x, y = 950 - k, 532   # QR 1:1 (bez skalowania), biała karta ze złotą ramką
+    lg = _wez('logo/logo-domek-poziome.png', 300); wklej(lg, (W - lg.width) // 2, 296)
+    wklej(_wez('portret/maciej-styczek.jpg', 440), 70, 620)
+    qr = _wez('qr/whatsapp-572518617.png'); k = qr.width + 24; x, y = 950 - k, 632   # QR 1:1 (bez skalowania), biała karta ze złotą ramką
     ImageDraw.Draw(img).rounded_rectangle((x, y, x + k, y + k), 22, fill=g.WHITE, outline=g.GOLD, width=4)
     img.paste(qr, (x + 12, y + 12)); boxes.append((x, y, x + k, y + k))
     n = len(g.BOXES)
     g.text(img, (x + k / 2, y + k + 16), 'Napisz na WhatsApp', g.SANSB(32), g.GOLD, 'ma')
-    g.text(img, (W / 2, 1010), 'tel. ' + TEL, g.SANSB(80), g.WHITE, 'ma')
-    pl = _wez('baner/metrohouse-gwiazdki.png', 155); wklej(pl, (W - pl.width) // 2, 1140)
-    g.text(img, (W / 2, 1340), g.URL, g.SANSB(38), g.GOLD, 'ma')
+    g.text(img, (W / 2, 1110), 'tel. ' + TEL, g.SANSB(80), g.WHITE, 'ma')
+    wklej(PLAK, (W - PLAK.width) // 2, 1236)
+    g.text(img, (W / 2, 1440), g.URL, g.SANSB(38), g.GOLD, 'ma')
     assert all(bx[0] >= 40 and bx[2] <= 1040 and bx[3] <= g.SAFE[1] for bx in boxes)
     return img, boxes + list(g.BOXES[n:])
 END, END_BOXES = endboard()
@@ -194,15 +198,21 @@ def blend(i, t, u):
     nxt = img.copy(); caption(nxt, *c); return Image.blend(img, nxt, abs(1 - 2 * u))
 
 def styl1(img, t, flagi):
-    """g.styl1 + oryginały marki: ikona logo i plakietka Metrohouse z gwiazdkami w górnym pasku, plakietka w dolnym, pigułka „WYNAJEM”."""
-    out = g.styl1(img, t, flagi, False); d = ImageDraw.Draw(out); y0 = H - g.PASEK_D.height
-    d.rectangle((0, 0, 116, 90), fill=TLO); out.paste(IKONA, (18, 3))                         # zamiast rysowanego domku
-    d.rectangle((820, 0, W, 90), fill=TLO); out.paste(PLAK_G, (W - 14 - PLAK_G.width, 1))     # zamiast plakietki z paska-wzoru
-    d.rectangle((725, y0 + 8, W, H), fill=TLO); out.paste(PLAK, (W - 40 - PLAK.width, y0 + 8 + (g.PASEK_D.height - 8 - PLAK.height) // 2))
-    out.paste(img.convert('RGB').crop((30, 106, 420, 184)), (30, 106))                         # zamalowanie pigułki „RYNEK WTÓRNY”
-    f = g.SANSB(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60
-    d.rounded_rectangle((40, 116, 40 + pw, 174), 29, fill=g.GOLD)
-    g.text(out, (40 + pw / 2, 145), ETYKIETA, f, g.BLACK, 'mm')
+    """Oprawa „styl 1” wg wzoru okładki: śnieg (omija napisy), górny pasek (ikona logo, flagi, plakietka Metrohouse z gwiazdkami),
+    dolny pasek bez logo (złota linia, nazwisko, telefon), pigułka „WYNAJEM” tuż pod górnym paskiem."""
+    img = img.convert('RGBA'); m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
+    for x, ph, v, k in g.SNIEG:   # śnieg jak w g.styl1
+        m.paste(g.KROPKI[round(4 + 10 * v * v)], (round(x * W + 14 * np.sin(0.9 * t + 6.28 * k)), round((ph * H + (60 + 80 * v) * t) % H)))
+    for b in g.BOXES: d.rectangle((b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8), fill=0)
+    img.paste(g.WHITE, (0, 0), m); out = img.convert('RGB'); d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, W, PASEK_G - 1), fill=TLO); out.paste(IKONA, (42, 45)); out.paste(PLAK, (732, 38))
+    for fl, x in list(zip(FLAGI, FLAGI_X))[:flagi]: out.paste(fl, (x, 64))   # miejsca flag, które jeszcze nie weszły, zostają czarne
+    d.rectangle((0, PASEK_D, W, H), fill=TLO); d.rectangle((0, PASEK_D, W, PASEK_D + 4), fill=g.GOLD)
+    d.text((50, 1803), 'Maciej Styczek · METROHOUSE Wrocław', font=g.SANSB(36), fill=g.WHITE)
+    d.text((50, 1853), TEL, font=g.SANSB(48), fill=g.GOLD)
+    f = g.SANSB(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60; y = PASEK_G + 20
+    d.rounded_rectangle((40, y, 40 + pw, y + 58), 29, fill=g.GOLD)
+    g.text(out, (40 + pw / 2, y + 29), ETYKIETA, f, g.BLACK, 'mm')
     return out
 
 def frame_at(t, flagi=None):

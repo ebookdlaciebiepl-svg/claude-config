@@ -26,7 +26,8 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - `assets/baner/` – baner kontaktowy (jest): `baner-kontakt.webp`, `baner-kontakt-maly.png`, `baner-profil-wycena.jpg` (baner profilowy – źródło plakietki), `metrohouse-gwiazdki.png` (plakietka Metrohouse z gwiazdkami).
 - `assets/portret/` – portret (jest): `maciej-styczek.jpg` (w okrągłej złotej ramce).
 - `assets/qr/` – kody QR (jest): `whatsapp-572518617.png` (WhatsApp, https://wa.me/48572518617).
-- `assets/wzory/` – wzory stylu (jest): `rolka-wzor-styl-1.mp4` (standard rolek – styl 1).
+- `assets/wzory/` – wzory stylu (jest): `rolka-wzor-styl-1.mp4` (standard rolek – styl 1), `rolka-okladka-wzor-styl-1.jpg` (okładka rolki – wzór pasków), `post-wzor-styl-1.jpg` (post – wzór górnego paska).
+- `assets/flagi/` – flagi górnego paska (jest): `pl.png`, `uk.png`, `ua.png`, `kr.png`, `it.png`, `cn.png`.
 - `assets/fonty/` – czcionki marki.
 - `assets/szablony-canva/` – linki do szablonów w Canva.
 - `muzyka/` – lista wybranych utworów z Epidemic Sound.
@@ -46,12 +47,11 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 ### Logo
 
-- Opis: logo okrągłe, złota obwódka „sznur”, czarny pierścień z napisem NIERUCHOMOŚCI BEZ STRESU złotymi wersalikami szeryfowymi, w środku ornamentalny wazon.
-- Pliki w `assets/logo/`:
-  - `logo-ciemne-tlo.webp` – na ciemne tła (rolki, ciemne kadry).
-  - `logo-jasne-tlo.webp` – na jasne tła.
-- Zawsze używaj tej samej wersji logo (właściwej dla jasności tła).
-- Logo zawsze w tym samym miejscu rolki: w rogu kadru oraz na planszy końcowej.
+- Nowe logo marki:
+  - `assets/logo/logo-domek-ikona.png` – ikona: domek w kwadracie z podwójną ramką i 5 gwiazdkami.
+  - `assets/logo/logo-domek-poziome.png` – logo poziome: ikona + NIERUCHOMOŚCI / BEZ STRESU / MACIEJ STYCZEK · METROHOUSE WROCŁAW.
+- Ikona zawsze w lewym rogu górnego paska rolki i posta; logo poziome na planszy końcowej.
+- Okrągłe logo z wazonem (`logo-jasne-tlo.webp`, `logo-ciemne-tlo.webp`) to stare logo – nie używaj go w nowych materiałach.
 - Nie rozciągaj i nie zniekształcaj logo (zachowuj proporcje).
 - Nie zmieniaj kolorów logo i nie nakładaj na nie efektów.
 
@@ -62,7 +62,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   - Maciej Styczek, METROHOUSE Wrocław
   - tel. 572 518 617
   - mstyczek@metrohouse.pl
-- Baner służy jako plansza końcowa / CTA każdej rolki (razem z krokiem 5 struktury rolki).
+- Baner nie jest już planszą końcową rolek: planszę końcową tworzą logo poziome, portret, kod QR do WhatsApp i kontakt (patrz „Standard rolek – styl 1”). Dane kontaktowe z banera obowiązują nadal.
 - Żółty `#FFCC00` to kolor marki Metrohouse – używaj go tylko w obrębie logo/bloku Metrohouse, nie jako koloru marki „Nieruchomości bez stresu”.
 - Logo Metrohouse nie modyfikuj (kolory, proporcje, układ bez zmian).
 
@@ -93,17 +93,18 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   2. Prezentacja nieruchomości.
   3. Kluczowe dane: metraż, liczba pokoi, lokalizacja, cena.
   4. CTA (wezwanie do działania, np. kontakt lub wiadomość).
-  5. Plansza końcowa: logo + baner kontaktowy + kod QR do WhatsApp.
+  5. Plansza końcowa: logo poziome + portret + kod QR do WhatsApp + kontakt.
 - Scenariusze rolek zapisuj w katalogu `scenariusze/` według tej struktury.
 
 ### Standard rolek – styl 1 (obowiązkowy, ujednolicony)
 
 Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadectwo GRATIS”). Wszystkie rolki mają te elementy tak samo jak we wzorze:
 
-- **Górny pasek** na samej górze kadru (ok. 0–80 px): czarne tło, cienka złota linia pod spodem, po lewej ikona domku i flagi, po prawej logo Metrohouse z gwiazdkami.
+- **Górny pasek** jak we wzorach `assets/wzory/rolka-okladka-wzor-styl-1.jpg` i `assets/wzory/post-wzor-styl-1.jpg` (ok. 0–210 px): czarny, po lewej ikona domku (`assets/logo/logo-domek-ikona.png`), 6 flag (`assets/flagi/`), po prawej plakietka Metrohouse z 5 gwiazdkami (`assets/baner/metrohouse-gwiazdki.png`). Ten sam pasek obowiązuje w postach.
 - **Pojawiające się flagi:** z każdym nowym zdjęciem / ujęciem dochodzi jedna flaga, w kolejności 🇵🇱 PL → 🇬🇧 UK → 🇺🇦 UA → 🇰🇷 KR → 🇮🇹 IT → 🇨🇳 CN; po pokazaniu wszystkich zostają do końca rolki. Na okładce – pełny zestaw.
 - **Gwiazdki / śnieg:** drobne białe punkty spadające powoli na całym kadrze (pod napisami, żeby nie pogarszały czytelności).
-- **Dolny pasek:** złota linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617”, logo Metrohouse po prawej.
+- **Dolny pasek:** złota linia, „Maciej Styczek · METROHOUSE Wrocław”, „572 518 617” – **bez logo**.
+- **Plansza końcowa:** logo poziome, portret (`assets/portret/maciej-styczek.jpg`), kod QR do WhatsApp, telefon, plakietka Metrohouse z gwiazdkami, adres www.
 - **Etykieta kategorii** (np. „RYNEK WTÓRNY”) wysoko, tuż przy górnym pasku.
 - **Kod QR do WhatsApp** na planszy końcowej każdej rolki: `assets/qr/whatsapp-572518617.png` (link https://wa.me/48572518617), z podpisem „Napisz na WhatsApp”.
 - Wyjątek: rolki, w których użytkownik wprost prosi o brak imienia i nazwiska (np. oferta własnego mieszkania), mają dolny pasek bez imienia i nazwiska.
