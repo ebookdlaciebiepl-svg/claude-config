@@ -43,6 +43,10 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 
 ### Logo
 
+- **Zasada (decyzja Macieja Styczka, 2026-12):** okrągłego logo-herbu „Nieruchomości bez stresu” (`logo-ciemne-tlo.webp`, `logo-jasne-tlo.webp`) NIE wstawiamy do nowych materiałów (karuzele, rolki, grafiki).
+- W rogu kadru i na planszy końcowej używaj logo Macieja Styczka: `assets/logo/logo-maciej-styczek.png` (złoty domek z pięcioma gwiazdkami na czarnym tle).
+- Poniższy opis herbu zostaje tylko jako informacja archiwalna.
+
 - Opis: logo okrągłe, złota obwódka „sznur”, czarny pierścień z napisem NIERUCHOMOŚCI BEZ STRESU złotymi wersalikami szeryfowymi, w środku ornamentalny wazon.
 - Pliki w `assets/logo/`:
   - `logo-ciemne-tlo.webp` – na ciemne tła (rolki, ciemne kadry).
