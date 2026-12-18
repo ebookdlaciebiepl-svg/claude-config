@@ -1,0 +1,428 @@
+# Rolki „PRZED → PO” – mieszkanie w Ostródzie, ul. 11 Listopada 13A/1: kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia.
+# Dwa warianty (zmienna środowiskowa WARIANT=1|2): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”).
+# Każda para: PRZED 1 s -> przejście -> PO 3 s; każda z 12 zmian (6 + 6) ma inne przejście i inny hook wzrokowy.
+# Zdjęcia „po” to wirtualna aranżacja – pod dużym „PO” zawsze podpis „propozycja aranżacji · wizualizacja”; nad nim jedno hasło korzyści.
+# Oprawa, plansze (dane, CTA, końcowa), dolny pasek i miks muzyki: generuj_rolke.py (import, bez kopiowania).
+# Użycie: [WARIANT=2] python3 -I generuj_rolke_przed_po.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
+#   FOTO_DIR: 43..60.webp (pary od zleceniodawcy) oraz agent.jpg (portret agenta, kwadrat) – poza repo.
+import glob, math, os, re, sys
+KAT = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [KAT, os.path.join(KAT, '../../murarska/kampania/skrypty')]
+import generuj_kampanie as g
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter
+# pary są w .webp; zdjęć pierwszej rolki (jej sekwencja buduje się przy imporcie, tu nieużywana) może nie być – wtedy szary kadr zastępczy
+g.src = lambda n: Image.open(p[0]).convert('RGB') if (p := glob.glob(f'{g.SRC}/{n}.*')) else Image.new('RGB', (1600, 1200), (90, 90, 90))
+import generuj_rolke as r
+
+W, H, FPS, ZOLTY, ease = r.W, r.H, r.FPS, r.ZOLTY, g.ease
+Y0, PH = r.PASEK_G, r.PASEK_D - r.PASEK_G          # pole zdjęcia między paskami
+CY = Y0 + PH // 2
+WIZ = 'propozycja aranżacji · wizualizacja'
+T_PRZED, T_PO, T_OTW = 1.0, 3.0, 1.6
+
+# Para: (przed, po, nazwa, środek kadru przed, środek kadru po, dokąd kadr PO odjeżdża, przejście, czas przejścia, hasło przy PO)
+# Ten sam środek przed/po = kadry nakładają się w przejściu. Hasła: tylko korzyści i cechy z dane-oferty.md, bez liczb.
+WARIANTY = {
+    1: dict(suf='', otw=('PAŃSTWA POMYSŁ, PAŃSTWA STYL', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA PREZENTACJĘ',
+            muz=('andriig-peaceful-peaceful-music-633095.mp3', 0.0),
+            pary=[('43', '44', 'KUCHNIA', 0.42, 0.42, 0.48, 'suwak', 0.6, 'Kolor frontów? Państwa wybór'),
+                  ('45', '46', 'SALON', 0.42, 0.42, 0.60, 'blysk', 0.5, 'Kominek w roli głównej'),
+                  ('48', '47', 'POKÓJ', 0.45, 0.34, 0.52, 'kostka', 0.6, 'Ustawna przestrzeń, dowolne kolory ścian'),
+                  ('49', '50', 'SYPIALNIA', 0.42, 0.42, 0.72, 'kolo', 0.6, 'Jasny pokój, naturalne światło'),
+                  ('52', '51', 'ŁAZIENKA', 0.50, 0.50, 0.50, 'zaluzje', 0.6, 'Gotowa na Państwa aranżację'),
+                  ('54', '53', 'SPIŻARNIA', 0.45, 0.45, 0.40, 'swiatlo', 0.9, 'Światło z okna dachowego')]),
+    2: dict(suf='-2', otw=('A WIECZOREM? PRZED I PO', 'Propozycja aranżacji na wieczór · wizualizacja'), cta='ZAPRASZAMY NA OGLĘDZINY',
+            muz=('velariomusic-peaceful-music-605271.mp3', 60.0),
+            pary=[('43', '57', 'KUCHNIA', 0.42, 0.42, 0.46, 'zmierzch', 0.8, 'Ciepłe światło na wieczór'),
+                  ('45', '56', 'SALON', 0.42, 0.42, 0.60, 'drzwi', 0.6, 'Wieczór przy kominku'),
+                  ('48', '60', 'POKÓJ', 0.45, 0.36, 0.54, 'wjazd', 0.7, 'Jedna przestrzeń, różne nastroje'),
+                  ('49', '59', 'SYPIALNIA', 0.42, 0.42, 0.70, 'zegar', 0.7, 'Przytulnie o każdej porze'),
+                  ('52', '55', 'ŁAZIENKA', 0.50, 0.50, 0.50, 'szachownica', 0.8, 'Odważniejsze kolory? Państwa decyzja'),
+                  ('54', '58', 'SPIŻARNIA', 0.45, 0.45, 0.40, 'ostrosc', 0.7, 'Miejsce na Państwa pomysł')])}
+WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW = V['pary'], V['otw']
+NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
+assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # dwanaście różnych przejść
+assert len({p[8] for v in WARIANTY.values() for p in v['pary']}) == 12 and all(len(p[8].split()) <= 6 for v in WARIANTY.values() for p in v['pary'])
+r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
+r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
+TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
+assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036'} and 'KSIĘG' not in TXT.upper(), TXT
+
+assert all(glob.glob(f'{g.SRC}/{n}.*') for p in PARY for n in p[:2]), 'brak zdjęć par w FOTO_DIR'
+FOTO = {n: g.warm(g.src(n), True) for p in PARY for n in p[:2]}         # ten sam preset dla przed i po
+r.BG['15'] = r.BG['16'] = g.dark_bg(W, H, PARY[0][0])                    # tło plansz danych i CTA: rozmyta kuchnia
+SCRIM = r.SCRIM.crop((0, 0, W, PH))
+
+def pic(n, cx, z=1.0):
+    """Kadr pola zdjęcia (W×PH): pełna wysokość zdjęcia / z, środek cx (ułamek szerokości)."""
+    im = FOTO[n]; hh = im.height / z; ww = hh * W / PH; assert ww <= im.width
+    x0 = min(max(cx * im.width - ww / 2, 0), im.width - ww); y0 = (im.height - hh) / 2
+    out = im.transform((W, PH), Image.EXTENT, (x0, y0, x0 + ww, y0 + hh), Image.BICUBIC).convert('RGBA')
+    out.alpha_composite(SCRIM); return out
+
+def _aa(draw):
+    m = Image.new('L', (W * 2, PH * 2), 0); draw(ImageDraw.Draw(m)); return m.resize((W, PH), Image.BILINEAR)
+
+def _kolor(c): return Image.new('RGBA', (W, PH), tuple(c) + (255,))
+
+def suwak(im, xs):
+    """Pionowa żółta linia z uchwytem (‹ ›) – suwak przed/po."""
+    d = ImageDraw.Draw(im); y = PH // 2
+    d.rectangle((xs - 7, 0, xs + 6, PH), fill=g.BLACK); d.rectangle((xs - 4, 0, xs + 3, PH), fill=ZOLTY)
+    d.ellipse((xs - 54, y - 54, xs + 54, y + 54), fill=ZOLTY, outline=g.BLACK, width=4)
+    for s in (-1, 1): d.polygon([(xs + s * 40, y), (xs + s * 16, y - 20), (xs + s * 16, y + 20)], fill=g.BLACK)
+
+def _persp(dst, src):
+    """Współczynniki PIL PERSPECTIVE: czworokąt dst (wyjście) <- prostokąt src."""
+    m = [row for (x, y), (X, Y) in zip(dst, src) for row in ([x, y, 1, 0, 0, 0, -X * x, -X * y], [0, 0, 0, x, y, 1, -Y * x, -Y * y])]
+    return np.linalg.solve(np.array(m, float), np.array([c for p in src for c in p], float)).tolist()
+
+# ---------- przejścia: A, B = funkcje kadru (mnożnik zoomu), u 0..1 ----------
+# --- wariant 1 ---
+def t_suwak(A, B, u):
+    xs = round(W * (1 - ease(u))); out = B()
+    if xs > 0: out.paste(A().crop((0, 0, xs, PH)), (0, 0))
+    suwak(out, xs); return out
+
+def t_blysk(A, B, u):
+    """Biały błysk + „zoom punch”: szybki najazd na PRZED, PO wraca z najazdu."""
+    v = (2 * u) ** 2 if u < 0.5 else (2 - 2 * u) ** 2
+    return Image.blend((A if u < 0.5 else B)(1 + 0.35 * v), _kolor((255, 255, 255)), v)
+
+def t_kostka(A, B, u):
+    """Obrót kostki 3D w lewo: wspólna krawędź pełnej wysokości, zewnętrzne krawędzie ścian uciekają w głąb i ciemnieją."""
+    e = ease(u); xb = W * (1 - e); k = 0.11 * PH; out = _kolor(g.BLACK); pr = [(0, 0), (W, 0), (W, PH), (0, PH)]
+    for im, quad, cien in ((A(), [(0, k * e), (xb, 0), (xb, PH), (0, PH - k * e)], e),
+                           (B(), [(xb, 0), (W, k * (1 - e)), (W, PH - k * (1 - e)), (xb, PH)], 1 - e)):
+        if quad[1][0] - quad[0][0] < 2: continue
+        im = Image.blend(im, _kolor(g.BLACK), 0.55 * cien)
+        out.alpha_composite(im.transform((W, PH), Image.PERSPECTIVE, _persp(quad, pr), Image.BICUBIC))
+    ImageDraw.Draw(out).rectangle((xb - 3, 0, xb + 3, PH), fill=ZOLTY); return out
+
+def t_kolo(A, B, u):
+    """Odsłanianie kołem ze środka kadru, żółty pierścień na krawędzi."""
+    rr = 2 * ease(u) * 1.03 * math.hypot(W / 2, PH / 2); box = (W - rr, PH - rr, W + rr, PH + rr)
+    out = Image.composite(B(), A(), _aa(lambda d: d.ellipse(box, fill=255)))
+    out.paste(_kolor(ZOLTY), (0, 0), _aa(lambda d: d.ellipse(box, outline=255, width=16))); return out
+
+def t_zaluzje(A, B, u, n=9):
+    """Żaluzje: poziome paski odsłaniają PO kaskadą od góry, każdy z żółtą krawędzią."""
+    out = A(); b = B(); d = ImageDraw.Draw(out); h = PH / n
+    for i in range(n):
+        v = ease((u * 1.6 - 0.6 * i / (n - 1)))
+        if v <= 0: continue
+        y0, y1 = round(i * h), round(i * h + h * v)
+        out.paste(b.crop((0, y0, W, y1)), (0, y0))
+        if v < 1: d.rectangle((0, y1 - 3, W, y1 + 3), fill=ZOLTY)
+    return out
+
+def t_swiatlo(A, B, u):
+    """„Zapalenie światła”: PRZED gaśnie do ciemności, pauza, PO zapala się ciepłym światłem z mrugnięciem świetlówki."""
+    if u < 0.5: return Image.blend(A(), _kolor(g.BLACK), 0.96 * ease(u / 0.35))
+    v = (u - 0.5) / 0.5
+    b = np.interp(v, [0, 0.14, 0.24, 0.34, 1], [0.04, 0.7, 0.15, 0.8, 1])           # mrugnięcie
+    out = Image.blend(_kolor(g.BLACK), B(), float(b))
+    return Image.blend(out, _kolor((255, 196, 110)), float(0.3 * b * (1 - v)))      # ciepła poświata gaśnie
+
+# --- wariant 2 ---
+def t_zmierzch(A, B, u, soft=420):
+    """Zmierzch: miękka zasłona schodzi z góry na dół, na jej krawędzi granatowy pas – dzień przechodzi w wieczór."""
+    a = np.clip(((PH + soft) * ease(u) - np.arange(PH)) / soft, 0, 1)
+    kol = lambda v: Image.fromarray(np.repeat(np.round(v).astype(np.uint8)[:, None], W, 1))
+    out = Image.composite(B(), A(), kol(a * 255))
+    out.paste(_kolor((16, 22, 64)), (0, 0), kol((1 - np.abs(2 * a - 1)) * 150)); return out
+
+def t_drzwi(A, B, u):
+    """Drzwi: PRZED rozsuwa się od środka na boki, za nim PO lekko odjeżdża z najazdu."""
+    e = ease(u); d = round(W / 2 * e); a = A(); out = B(1.08 - 0.08 * e); dr = ImageDraw.Draw(out)
+    if d < W // 2:
+        out.paste(a.crop((d, 0, W // 2, PH)), (0, 0)); out.paste(a.crop((W // 2, 0, W - d, PH)), (W // 2 + d, 0))
+    for x in (W // 2 - d, W // 2 + d): dr.rectangle((x - 4, 0, x + 3, PH), fill=ZOLTY)
+    return out
+
+def _odbicie(u):
+    """easeOutBounce – dojazd ze sprężystym odbiciem."""
+    for a, b, c in ((1 / 2.75, 0, 0), (2 / 2.75, 1.5 / 2.75, 0.75), (2.5 / 2.75, 2.25 / 2.75, 0.9375), (1.01, 2.625 / 2.75, 0.984375)):
+        if u < a: return 7.5625 * (u - b) ** 2 + c
+    return 1.0
+
+def t_wjazd(A, B, u):
+    """Wjazd od dołu: PO nasuwa się na przyciemniane PRZED i odbija się sprężyście u góry."""
+    b = _odbicie(u); y = round(PH * (1 - b)); out = Image.blend(A(), _kolor(g.BLACK), 0.5 * min(1, b))
+    if y < PH: out.paste(B().crop((0, 0, W, PH - y)), (0, y))
+    if y > 0: ImageDraw.Draw(out).rectangle((0, y - 4, W, y + 3), fill=ZOLTY)
+    return out
+
+def t_zegar(A, B, u):
+    """Zegar: PO odsłania się ruchem wskazówki dookoła środka kadru."""
+    kat = 360 * ease(u); R = 2 * math.hypot(W, PH); rad = math.radians(kat - 90)
+    out = Image.composite(B(), A(), _aa(lambda d: d.pieslice((W - R, PH - R, W + R, PH + R), -90, kat - 90, fill=255)))
+    if 0 < u < 1:
+        d = ImageDraw.Draw(out)
+        d.line((W / 2, PH / 2, W / 2 + R * math.cos(rad), PH / 2 + R * math.sin(rad)), fill=ZOLTY, width=10)
+        d.ellipse((W / 2 - 22, PH / 2 - 22, W / 2 + 22, PH / 2 + 22), fill=ZOLTY, outline=g.BLACK, width=4)
+    return out
+
+def t_szachownica(A, B, u, nx=6, ny=8):
+    """Szachownica: kafle obracają się kaskadą po przekątnej – z PRZED na PO."""
+    a, b = A(), B(); out = _kolor(g.BLACK); d = ImageDraw.Draw(out)
+    for j in range(ny):
+        for i in range(nx):
+            v = min(1, max(0, u * 2.2 - 1.2 * (i + j) / (nx + ny - 2))); s = abs(1 - 2 * v)
+            x0, x1, y0, y1 = round(i * W / nx), round((i + 1) * W / nx), round(j * PH / ny), round((j + 1) * PH / ny)
+            w = max(1, round((x1 - x0) * s)); xx = x0 + (x1 - x0 - w) // 2
+            out.paste((a if v < 0.5 else b).crop((x0, y0, x1, y1)).resize((w, y1 - y0)), (xx, y0))
+            if 0 < v < 1: d.rectangle((xx, y0, xx + w - 1, y1 - 1), outline=ZOLTY, width=4)
+    return out
+
+def t_ostrosc(A, B, u):
+    """Przeostrzenie: PRZED rozmywa się, w rozmyciu przenika w PO, PO łapie ostrość."""
+    w = ease((u - 0.35) / 0.3); im = A() if w <= 0 else B() if w >= 1 else Image.blend(A(), B(), w)
+    rr = 44 * (1 - abs(1 - 2 * u))
+    maly = im.resize((W // 4, PH // 4), Image.BILINEAR).filter(ImageFilter.GaussianBlur(rr / 4)).resize((W, PH), Image.BICUBIC)
+    return Image.blend(im, maly, min(1, rr / 8))
+TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
+
+# ---------- hooki wzrokowe (na klatce, współrzędne kadru 1080×1920; lt = czas w parze, u = postęp przejścia, lp = czas od początku PO) ----------
+def _warstwa(img, draw):
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); draw(ImageDraw.Draw(ov))
+    ov.paste((0, 0, 0, 0), (0, 0, W, Y0)); ov.paste((0, 0, 0, 0), (0, Y0 + PH, W, H)); img.alpha_composite(ov)
+
+def _pill_w(s, f): return round(ImageDraw.Draw(Image.new('L', (1, 1))).textlength(s, font=f) + f.size * 1.4)
+
+def etykiety_suwaka(img, xs, y=460):
+    """PRZED po lewej stronie linii, PO po prawej – jadą razem z suwakiem (tylko gdy mieszczą się w kadrze)."""
+    f = r.CIEZKI(40); wa, wb = _pill_w('PRZED', f), _pill_w('PO', f)
+    if xs - 80 - wa >= 20: g.pill(img, xs - 80 - wa, y, 'PRZED', f, 'real')
+    if xs + 80 + wb <= W - 20: g.pill(img, xs + 80, y, 'PO', f, 'ai')
+
+# --- wariant 1 ---
+def h_suwak(img, lt, u, lp):
+    """Uchwyt suwaka czeka przy prawej krawędzi; w przejściu etykiety PRZED/PO jadą z linią."""
+    if u <= 0:
+        reg = img.crop((0, Y0, W, Y0 + PH)); suwak(reg, W); img.paste(reg, (0, Y0))
+    elif u < 1: etykiety_suwaka(img, round(W * (1 - ease(u))))
+
+STEMPEL = Image.new('RGBA', (460, 300), (0, 0, 0, 0))
+ImageDraw.Draw(STEMPEL).rounded_rectangle((0, 0, 459, 299), 40, fill=ZOLTY, outline=g.BLACK, width=6)
+ImageDraw.Draw(STEMPEL).text((230, 150), 'PO', font=r.WASKI(250), fill=g.BLACK, anchor='mm')   # czerń na żółtym: 14:1
+def h_blysk(img, lt, u, lp):
+    """Po błysku stempel „PO” uderza w kadr (z dużego do właściwego rozmiaru), chwilę zostaje i gaśnie."""
+    s = lt - T_PRZED - 0.25                       # od szczytu błysku
+    if not 0 <= s < 1.3: return
+    k = 1 + 1.6 * (1 - ease(s / 0.22)); a = min(1, s / 0.08) * (1 - ease((s - 1.0) / 0.3))
+    st = STEMPEL.resize((round(460 * k), round(300 * k)), Image.BICUBIC).rotate(-6, Image.BICUBIC, expand=True)
+    st.putalpha(st.getchannel('A').point(lambda v: round(v * a)))
+    ov = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ov.paste(st, (W // 2 - st.width // 2, 760 - st.height // 2)); img.alpha_composite(ov)
+
+def h_kostka(img, lt, u, lp):
+    """Biegnące żółte strzałki ››› przy prawej krawędzi – zapowiedź obrotu."""
+    if u > 0: return
+    def dr(d):
+        d.rounded_rectangle((650, CY - 70, 960, CY + 70), 70, fill=g.BLACK + (200,))
+        for i in range(3):
+            a = 70 + round(185 * max(0, math.sin(math.pi * ((lt * 2.5 - i * 0.22) % 1))))
+            x = 700 + 80 * i + round(24 * ease(lt / T_PRZED))
+            d.line([(x, CY - 38), (x + 38, CY), (x, CY + 38)], fill=ZOLTY + (a,), width=16, joint='curve')
+    _warstwa(img, dr)
+
+def h_kolo(img, lt, u, lp):
+    """Pulsujące pierścienie w środku kadru – z tego punktu otwiera się koło (napis „PO” pulsuje potem w podpisie)."""
+    if u > 0: return
+    def dr(d):
+        for ph in (0, 0.5):
+            p = (lt * 2 + ph) % 1; rr = 30 + 130 * p; a = round(255 * (1 - p))
+            d.ellipse((W / 2 - rr - 4, CY - rr - 4, W / 2 + rr + 4, CY + rr + 4), outline=g.BLACK + (a // 2,), width=18)
+            d.ellipse((W / 2 - rr, CY - rr, W / 2 + rr, CY + rr), outline=ZOLTY + (a,), width=10)
+        d.ellipse((W / 2 - 22, CY - 22, W / 2 + 22, CY + 22), fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=4)
+    _warstwa(img, dr)
+
+def h_zaluzje(img, lt, u, lp):
+    """Szybki przelot żółtego błysku po kafelkach (skośna smuga światła) tuż przed żaluzjami."""
+    p = (lt - 0.25) / 0.6
+    if not 0 < p < 1: return
+    x = -500 + (W + 900) * p; a = round(190 * math.sin(math.pi * p))
+    def dr(d):
+        d.polygon([(x, Y0), (x + 190, Y0), (x - 260, Y0 + PH), (x - 450, Y0 + PH)], fill=ZOLTY + (a // 2,))
+        d.polygon([(x + 60, Y0), (x + 110, Y0), (x - 340, Y0 + PH), (x - 390, Y0 + PH)], fill=(255, 255, 255, a))
+    _warstwa(img, dr)
+
+def h_swiatlo(img, lt, u, lp):
+    """Żarówka w środku kadru – zgaszona na PRZED, zapala się z promieniami razem ze światłem i gaśnie."""
+    on = u >= 0.5; a = round(255 * (1 - ease(lp / 0.6)))
+    if a <= 0: return
+    x, y = W // 2, CY - 120; kol = (ZOLTY if on else (150, 150, 150)) + (a,); cz = g.BLACK + (a,)
+    def dr(d):
+        d.ellipse((x - 120, y - 120, x + 120, y + 120), fill=g.BLACK + (round(a * 0.8),), outline=kol, width=6)
+        d.ellipse((x - 46, y - 66, x + 46, y + 26), fill=kol if on else None, outline=kol, width=8)        # bańka
+        d.rounded_rectangle((x - 24, y + 30, x + 24, y + 62), 8, fill=kol)                                 # gwint
+        d.line((x - 14, y - 4, x, y - 24, x + 14, y - 4), fill=cz if on else kol, width=6)                 # żarnik
+        if on:
+            k = 1 + 0.5 * max(0, 1 - (lp + 0.45) / 0.5)                                                    # promienie strzelają przy zapaleniu
+            for i in range(8):
+                c, s = math.cos(i * math.pi / 4 - math.pi / 2), math.sin(i * math.pi / 4 - math.pi / 2)
+                if s < 0.9: d.line((x + 66 * c, y - 20 + 66 * s, x + 96 * k * c, y - 20 + 96 * k * s), fill=kol, width=8)
+    _warstwa(img, dr)
+
+# --- wariant 2 ---
+def h_zmierzch(img, lt, u, lp):
+    """Słońce w plakietce zachodzi na PRZED, z przejściem zamienia się w księżyc i gaśnie."""
+    a = round(255 * (1 - ease((lp - 0.5) / 0.5)))
+    if a <= 0: return
+    x, y = 840, Y0 + 330; tlo = g.BLACK + (round(a * 0.85),); kol = ZOLTY + (a,)
+    def dr(d):
+        d.ellipse((x - 100, y - 100, x + 100, y + 100), fill=tlo, outline=kol, width=6)
+        if u < 0.5:
+            yy = y + round(26 * ease(lt / (T_PRZED + 0.4)))
+            d.ellipse((x - 30, yy - 30, x + 30, yy + 30), fill=kol)
+            for i in range(8):
+                c, s = math.cos(i * math.pi / 4 + lt), math.sin(i * math.pi / 4 + lt)
+                d.line((x + 42 * c, yy + 42 * s, x + 62 * c, yy + 62 * s), fill=kol, width=8)
+        else:
+            d.ellipse((x - 44, y - 44, x + 44, y + 44), fill=kol); d.ellipse((x - 16, y - 58, x + 62, y + 20), fill=g.BLACK + (a,))   # sierp
+            for sx, sy in ((x - 58, y - 52), (x + 50, y + 48)): d.regular_polygon((sx, sy, 9), 4, fill=kol)                        # gwiazdki
+    _warstwa(img, dr)
+
+def h_drzwi(img, lt, u, lp):
+    """Przerywana linia przez środek kadru i rozchodzące się na boki strzałki « » – tu kadr się rozsunie."""
+    if u > 0: return
+    off = 40 + round(26 * abs(math.sin(math.pi * lt * 2.5)))
+    def dr(d):
+        for y in range(Y0 - 60 + round(lt * 120) % 60, Y0 + PH, 60): d.rectangle((W // 2 - 4, y, W // 2 + 3, y + 32), fill=ZOLTY + (255,))
+        for s in (-1, 1):
+            for k in (0, 46):
+                x = W // 2 + s * (off + k); pts = [(x, CY - 44), (x + s * 40, CY), (x, CY + 44)]
+                d.line(pts, fill=g.BLACK + (255,), width=24, joint='curve'); d.line(pts, fill=ZOLTY + (255,), width=14, joint='curve')
+    _warstwa(img, dr)
+
+def h_wjazd(img, lt, u, lp):
+    """Żółta zakładka „PO ▲” podskakuje przy dolnej krawędzi kadru – za nią wjedzie ujęcie PO."""
+    if u > 0: return
+    y = Y0 + PH - 96 - round(30 * abs(math.sin(math.pi * lt * 3)))
+    def dr(d):
+        d.rounded_rectangle((390, y, 690, y + 200), 30, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=5)
+        d.text((500, y + 48), 'PO', font=r.CIEZKI(54), fill=g.BLACK + (255,), anchor='mm')        # czerń na żółtym: 14:1
+        d.polygon([(590, y + 68), (620, y + 26), (650, y + 68)], fill=g.BLACK + (255,))
+    _warstwa(img, dr)
+
+def h_zegar(img, lt, u, lp):
+    """Tarcza zegara w środku kadru z pędzącymi wskazówkami – czas biegnie do wieczora."""
+    if u > 0: return
+    def dr(d):
+        d.ellipse((W / 2 - 110, CY - 110, W / 2 + 110, CY + 110), fill=g.BLACK + (215,), outline=ZOLTY + (255,), width=8)
+        for i in range(12):
+            c, s = math.cos(i * math.pi / 6), math.sin(i * math.pi / 6)
+            d.line((W / 2 + 84 * c, CY + 84 * s, W / 2 + 98 * c, CY + 98 * s), fill=ZOLTY + (255,), width=6)
+        for dl, kat, w, kol in ((52, lt * 120, 12, g.WHITE), (82, lt * 1440, 8, ZOLTY)):
+            rad = math.radians(kat - 90); d.line((W / 2, CY, W / 2 + dl * math.cos(rad), CY + dl * math.sin(rad)), fill=kol + (255,), width=w)
+        d.ellipse((W / 2 - 10, CY - 10, W / 2 + 10, CY + 10), fill=ZOLTY + (255,))
+    _warstwa(img, dr)
+
+def h_szachownica(img, lt, u, lp, nx=6, ny=8):
+    """Żółte obrysy kafli przebiegają falą po przekątnej – zapowiedź obrotu kafli."""
+    if u > 0: return
+    def dr(d):
+        for j in range(ny):
+            for i in range(nx):
+                a = round(255 * max(0, 1 - abs((i + j) / (nx + ny - 2) - (lt * 1.5) % 1.25) * 6))
+                if a > 0: d.rectangle((round(i * W / nx) + 6, Y0 + round(j * PH / ny) + 6, round((i + 1) * W / nx) - 6, Y0 + round((j + 1) * PH / ny) - 6),
+                                      outline=ZOLTY + (a,), width=10)
+    _warstwa(img, dr)
+
+def h_ostrosc(img, lt, u, lp):
+    """Ramka ostrości jak w wizjerze aparatu: zaciska się na PRZED, po złapaniu ostrości na PO mruga i gaśnie."""
+    a = round(255 * (1 - ease((lp - 0.3) / 0.4)))
+    if a <= 0: return
+    s = 330 - 130 * ease(lt / T_PRZED); y = CY - 120; n = 70
+    if lp > 0 and int(lp * 10) % 2: return                                         # mruganie po złapaniu ostrości
+    def dr(d):
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                x0, y0 = W / 2 + sx * s, y + sy * s; pts = [(x0 - sx * n, y0), (x0, y0), (x0, y0 - sy * n)]
+                d.line(pts, fill=g.BLACK + (a,), width=20, joint='curve'); d.line(pts, fill=ZOLTY + (a,), width=10, joint='curve')
+        d.line((W / 2 - 24, y, W / 2 + 24, y), fill=ZOLTY + (a,), width=6); d.line((W / 2, y - 24, W / 2, y + 24), fill=ZOLTY + (a,), width=6)
+    _warstwa(img, dr)
+HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
+assert set(TR) == set(HOOK) and all(p[6] in TR for p in PARY)
+
+# ---------- podpisy: nazwa pomieszczenia, duże PRZED / PO, pod PO „propozycja aranżacji · wizualizacja”, nad panelem hasło ----------
+PANEL = (60, 1250, 960, 1510)
+def podpis(img, nad, tyt, kol, linia, a=1.0, skala=1.0):
+    def dr(tg, ck):
+        if nad: g.text(tg, (510, 1296), nad, r.CIEZKI(34), g.WHITE + (255,), 'mm', ck)
+        g.text(tg, (510, 1390), tyt, g.fit(tyt, lambda s: r.WASKI(round(s * skala)), 130, 820), kol + (255,), 'mm', ck)
+        if linia: g.text(tg, (510, 1472), linia, g.fit(linia, g.SANSB, 38, 820), g.LIGHT + (255,), 'mm', ck)
+    g.faded(img, a, dr)
+
+def haslo(img, s, a):
+    """Hasło korzyści: żółta plakietka z czarnym napisem tuż nad panelem – nie zasłania etykiety PO."""
+    def dr(tg, ck):
+        f = g.fit(s, r.CIEZKI, 44, 820); w = ImageDraw.Draw(tg).textlength(s, font=f) + 64
+        ImageDraw.Draw(tg).rounded_rectangle((510 - w / 2, 1146, 510 + w / 2, 1230), 42, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=3)
+        g.text(tg, (510, 1188), s, f, g.BLACK + (255,), 'mm', ck)
+    g.faded(img, a, dr)
+
+def klatka(reg):
+    img = Image.new('RGBA', (W, H), g.BLACK + (255,)); img.paste(reg, (0, Y0)); return img
+
+def para(k):
+    przed, po, nazwa, ca, cb0, cb1, kind, T, has = PARY[k]
+    def at(lt, dur):
+        z = 1 + 0.05 * lt / dur; lp = lt - T_PRZED - T; u = min(1, max(0, (lt - T_PRZED) / T))
+        A = lambda m=1: pic(przed, ca, z * m)
+        B = lambda m=1: pic(po, cb0 + (cb1 - cb0) * ease(lp / T_PO), z * m)
+        img = klatka(A() if u <= 0 else B() if u >= 1 else TR[kind](A, B, u))
+        HOOK[kind](img, lt, u, lp)
+        g.panel(img, PANEL, 0.86, 24, ZOLTY + (255,))
+        c = min(1, u * 2.2) if kind == 'wjazd' else u          # wjazd zasłania PRZED już w pierwszej połowie przejścia
+        if c < 0.5: podpis(img, nazwa, 'PRZED', g.WHITE, '', 1 - 2 * c)
+        else:
+            puls = 1 + 0.14 * abs(math.sin(2 * math.pi * lp)) if kind == 'kolo' and 0 < lp < 1 else 1   # sypialnia 1: napis PO pulsuje
+            podpis(img, nazwa, 'PO', ZOLTY, WIZ, 2 * c - 1, puls); haslo(img, has, ease(2 * c - 1))
+        return img
+    return at, T_PRZED + T + T_PO
+
+def podzial(xs):
+    """Kuchnia w podzielonym kadrze (lewa część PRZED, prawa PO) z suwakiem i hasłem otwarcia – otwarcie wariantu 1 i obie okładki."""
+    ca = PARY[0][3]; reg = pic(PARY[0][1], ca); reg.paste(pic(PARY[0][0], ca).crop((0, 0, xs, PH)), (0, 0)); suwak(reg, xs)
+    img = klatka(reg); etykiety_suwaka(img, xs)
+    g.panel(img, PANEL, 0.86, 24, ZOLTY + (255,)); podpis(img, NAD, OTW[0], ZOLTY, OTW[1]); return img
+
+def otw_suwak(lt, dur):
+    """Otwarcie 1: suwak kołysze się na podzielonym kadrze i odjeżdża w prawo – zostaje samo PRZED."""
+    e = ease((lt - (dur - 0.35)) / 0.35)
+    return podzial(round((W / 2 + 80 * math.sin(2 * math.pi * lt / 1.25)) * (1 - e) + W * e))
+
+def otw_migawki(lt, dur):
+    """Otwarcie 2: sześć migawek ujęć PO (zapowiedź wieczornej aranżacji), każda z krótkim błyskiem i najazdem."""
+    k = min(5, int(lt / (dur / 6))); p = lt / (dur / 6) - k; reg = pic(PARY[k][1], PARY[k][4], 1.1 - 0.06 * p)
+    img = klatka(Image.blend(reg, _kolor((255, 255, 255)), 0.55 * max(0, 1 - p * 3)))
+    g.panel(img, PANEL, 0.86, 24, ZOLTY + (255,)); podpis(img, NAD, OTW[0], ZOLTY, OTW[1]); return img
+
+SCN, t = [], 0
+# flagi: nowa z każdym nowym zdjęciem. Wariant 1: otwarcie pokazuje dwa (kuchnia przed i po), potem salon i pokój; wariant 2: sześć migawek otwarcia
+FLAGI_T = [0, 0.4] if WAR == 1 else [i * T_OTW / 6 for i in range(6)]
+for k, (fn, dur) in enumerate([(otw_suwak if WAR == 1 else otw_migawki, T_OTW)] + [para(k) for k in range(len(PARY))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
+    SCN.append((t, dur, fn))
+    if WAR == 1 and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
+    t += dur
+TOTAL = r.TOTAL = t
+r.MUZYKA, r.MUZ_START = f'{g.REPO}/muzyka/biblioteka/{V["muz"][0]}', float(os.environ.get('MUZ_START', V['muz'][1]))
+assert len(FLAGI_T) == 6
+
+def frame_at(t, flagi=None):
+    g.BOXES.clear()
+    s, dur, fn = next((x for x in SCN if t < x[0] + x[1]), SCN[-1])
+    return r.styl1(fn(t - s, dur), t, flagi or sum(t >= x for x in FLAGI_T))
+
+if __name__ == '__main__':
+    os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); suf = V['suf']
+    r.styl1(podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-przed-po{suf}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
+        for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
+    else:
+        g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n)
+        print('muzyka: %.1f LUFS, true peak %.1f dBTP' % r.miks(f'{g.OUT}/_niemy.mp4', f'{g.OUT}/rolka-ostroda-przed-po{suf}.mp4')); os.remove(f'{g.OUT}/_niemy.mp4')
+    print(f'wariant {WAR}: {TOTAL:.1f} s, {n} klatek; początki scen: {[round(x[0], 2) for x in SCN]}; flagi: {[round(x, 2) for x in FLAGI_T]}; '
+          f'najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})')

@@ -44,5 +44,7 @@ Oprawa wyłącznie METROHOUSE: plakietka z gwiazdkami i flagi w górnym pasku; b
 
 - `rolka-ostroda.mp4` – rolka 9:16; dolny pasek: portret agenta, „Dariusz Jastrzębowski · METROHOUSE Olsztyn”, 781 768 036, adres biura; plansza końcowa: plakietka Metrohouse, portret, telefon, e-mail, adres biura, kod QR `tel:+48781768036` („Zadzwoń”).
 - `okladka-ostroda.jpg` – okładka z pełnym zestawem flag: 70,2 m² · 3 pokoje + kuchnia.
-- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator.
+- `rolka-ostroda-przed-po.mp4`, `okladka-ostroda-przed-po.jpg` – rolka „przed i po” nr 1 („Państwa styl”): kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia; ujęcia „po” to wizualizacje z podpisem „propozycja aranżacji · wizualizacja”.
+- `rolka-ostroda-przed-po-2.mp4`, `okladka-ostroda-przed-po-2.jpg` – rolka „przed i po” nr 2 („Wieczorem”): te same zdjęcia przed, inne wizualizacje po.
+- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1` lub `2`).
 - Portret agenta: zdjęcie profilowe z metrohouse.pl (300×300 px), plik poza repo.

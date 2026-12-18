@@ -55,3 +55,143 @@ Dolny pasek: portret agenta · DARIUSZ JASTRZĘBOWSKI · METROHOUSE OLSZTYN · 7
 11. Plansza końcowa: plakietka Metrohouse + KONTAKT W SPRAWIE SPRZEDAŻY + portret agenta + kod QR (tel:+48781768036) „Zadzwoń” + Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn + tel. 781 768 036 + djastrzebowski@metrohouse.pl + Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
 
 Muzyka: „Calm Music” (atlasaudio), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „PRZED I PO” nr 1 – „Państwa styl” (dzień, światło) – `rolka-ostroda-przed-po.mp4`
+
+Zdjęcia „po” to wirtualna aranżacja (wizualizacja). W opisach zawsze „propozycja aranżacji”; nie sugerujemy, że mieszkanie jest tak urządzone.
+
+## Facebook
+
+PAŃSTWA POMYSŁ, PAŃSTWA STYL – mieszkanie w Ostródzie przed i po
+
+Szanowni Państwo, to mieszkanie jest gotowe na Państwa aranżację. W rolce pokazujemy sześć pomieszczeń przed i po: kuchnię, salon z kominkiem, pokój, sypialnię, łazienkę i spiżarnię na poddaszu. „Przed” to stan obecny – mieszkanie odnowione i odświeżone. „Po” to wizualizacja: jedna z wielu możliwych propozycji aranżacji.
+
+Co Państwo zyskują:
+• ustawną przestrzeń – 3 pokoje + kuchnia, 70,2 m²,
+• jasne wnętrza i naturalne światło z okien, a w spiżarni na poddaszu światło z okna dachowego,
+• neutralną bazę – kolory ścian, fronty w kuchni i dodatki dobierają Państwo sami,
+• salon z kominkiem, który gra pierwszą rolę w każdej aranżacji.
+
+Zapraszamy Państwa na prezentację – prosimy o kontakt:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+Adres mieszkania: Ostróda, ul. 11 Listopada 13A/1
+
+#Ostróda #mieszkanienasprzedaż #mieszkanieOstróda #przedipo #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #warmińskomazurskie #Mazury #3pokoje #nieruchomości #Metrohouse
+
+## Instagram
+
+Państwa pomysł, Państwa styl ✨ Przed i po – Ostróda, ul. 11 Listopada 13A/1
+
+PRZED → mieszkanie dziś: odnowione, odświeżone, jasne.
+PO → wizualizacja, czyli propozycja aranżacji. Jedna z wielu możliwych.
+
+☀️ naturalne światło z okien, w spiżarni okno dachowe
+🎨 kolory ścian i frontów – do Państwa decyzji
+📐 ustawna przestrzeń: 3 pokoje + kuchnia, 70,2 m²
+🔥 salon z kominkiem
+
+Które „po” podoba się Państwu najbardziej?
+
+Zapraszamy na prezentację:
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#ostróda #ostroda #mieszkanienasprzedaż #mieszkanieostróda #przedipo #beforeafter #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #mazury #3pokoje #metrohouse
+
+## TikTok (krótko)
+
+Przed i po: Państwa pomysł, Państwa styl. Mieszkanie w Ostródzie, ul. 11 Listopada 13A/1 – 70,2 m², 3 pokoje + kuchnia, jasne i ustawne, gotowe na Państwa aranżację. „Po” to wizualizacja – propozycja aranżacji. Zapraszamy na prezentację: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #mazury #metrohouse
+
+## Napisy na rolce nr 1 (kontrola)
+
+Oprawa jak w pierwszej rolce (flagi po jednej z każdym nowym zdjęciem, plakietka Metrohouse, dolny pasek z agentem), etykieta NA SPRZEDAŻ.
+Ujęcia przed: nazwa pomieszczenia + duże PRZED. Ujęcia po: nazwa pomieszczenia + duże PO + „propozycja aranżacji · wizualizacja” + hasło na żółtej plakietce.
+
+1. Otwarcie (podzielony kadr kuchni, suwak): OSTRÓDA · 3 POKOJE + KUCHNIA · PAŃSTWA POMYSŁ, PAŃSTWA STYL · Przed i po · propozycja aranżacji · wizualizacja
+2. KUCHNIA – „Kolor frontów? Państwa wybór” (suwak z żółtą linią; hook: uchwyt suwaka i jadące etykiety PRZED/PO)
+3. SALON – „Kominek w roli głównej” (biały błysk z szybkim najazdem; hook: stempel „PO”)
+4. POKÓJ – „Ustawna przestrzeń, dowolne kolory ścian” (obrót kostki 3D; hook: biegnące strzałki)
+5. SYPIALNIA – „Jasny pokój, naturalne światło” (koło otwierane ze środka; hook: pulsujące pierścienie i pulsujący napis PO)
+6. ŁAZIENKA – „Gotowa na Państwa aranżację” (żaluzje; hook: przelot błysku po kafelkach)
+7. SPIŻARNIA – „Światło z okna dachowego” („zapalenie światła”; hook: żarówka)
+8. NAJWAŻNIEJSZE DANE: powierzchnia 70,2 m² · 3 pokoje + kuchnia, odnowione i odświeżone · do wprowadzenia · Ostróda, ul. 11 Listopada 13A/1, województwo warmińsko-mazurskie · kontakt Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn · tel. 781 768 036
+9. CTA „ZAPRASZAMY NA PREZENTACJĘ” i plansza końcowa – jak w pierwszej rolce (kod QR tel:+48781768036 „Zadzwoń”).
+
+Muzyka: „Peaceful (Peaceful Music)” (andriig), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „PRZED I PO” nr 2 – „Wieczorem” (ciepło, nastrój) – `rolka-ostroda-przed-po-2.mp4`
+
+Zdjęcia „przed” te same co w rolce nr 1, zdjęcia „po” – inne wizualizacje (wieczorne). Zasady jak wyżej. Wizualizacja łazienki pokazuje kabinę prysznicową – w mieszkaniu jest wanna, więc w opisach nie piszemy o wyposażeniu łazienki.
+
+## Facebook
+
+A WIECZOREM? Mieszkanie w Ostródzie przed i po – propozycja aranżacji na wieczór
+
+Szanowni Państwo, to samo mieszkanie może mieć wiele twarzy. Tym razem pokazujemy przed i po w wieczornym nastroju: ciepłe światło w kuchni, wieczór przy kominku w salonie, przytulna sypialnia. Ujęcia „po” to wizualizacje – propozycja aranżacji, a nie obecne wyposażenie. Pokazują, jak dużo daje gra światłem i kolorem w dobrze rozplanowanej przestrzeni.
+
+Dlaczego warto je zobaczyć:
+1. Jedna przestrzeń, różne nastroje – jasna w dzień, ciepła i nastrojowa wieczorem.
+2. Odważniejsze kolory albo spokojne beże – decyzja należy do Państwa.
+3. Mieszkanie jest odnowione i odświeżone, czyli gotowe na Państwa aranżację.
+4. Kominek w salonie, a na poddaszu pomieszczenie z oknem dachowym – miejsce na Państwa pomysł.
+
+Mieszkanie na sprzedaż: Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia.
+
+Zapraszamy Państwa na oględziny – prosimy o kontakt:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#Ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #wieczornyklimat #graświatłem #mieszkaniezkominkiem #Mazury #warmińskomazurskie #Metrohouse
+
+## Instagram
+
+A wieczorem? 🌙 Przed i po – propozycja aranżacji na wieczór
+
+Jedna przestrzeń, różne nastroje.
+W dzień – jasno. Wieczorem – ciepłe światło, kominek i spokój.
+
+Ujęcia „po” to wizualizacje (propozycja aranżacji) – pokazują, co można wydobyć z tych wnętrz światłem i kolorem. Resztę dopisują Państwo sami.
+
+🕯️ ciepłe światło na wieczór
+🔥 wieczór przy kominku
+🎨 odważniejsze kolory? Państwa decyzja
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+
+Zapraszamy Państwa na oględziny:
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #propozycjaaranżacji #wizualizacja #wieczornyklimat #graświatłem #mieszkaniezkominkiem #mazury #metrohouse
+
+## TikTok (krótko)
+
+A wieczorem? Jedna przestrzeń, różne nastroje – mieszkanie w Ostródzie przed i po. Ciepłe światło, wieczór przy kominku, kolory do Państwa decyzji. „Po” to wizualizacja, propozycja aranżacji. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia. Oględziny: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #przedipo #wieczornyklimat #propozycjaaranżacji #wizualizacja #metrohouse
+
+## Napisy na rolce nr 2 (kontrola)
+
+Oprawa i etykiety jak w rolce nr 1; flagi wchodzą po jednej z każdą z sześciu migawek otwarcia.
+
+1. Otwarcie (sześć migawek ujęć po): OSTRÓDA · 3 POKOJE + KUCHNIA · A WIECZOREM? PRZED I PO · Propozycja aranżacji na wieczór · wizualizacja
+2. KUCHNIA – „Ciepłe światło na wieczór” (zmierzch – miękka zasłona z góry; hook: słońce zamienia się w księżyc)
+3. SALON – „Wieczór przy kominku” (drzwi rozsuwane od środka; hook: przerywana linia i strzałki « »)
+4. POKÓJ – „Jedna przestrzeń, różne nastroje” (wjazd od dołu z odbiciem; hook: podskakująca zakładka „PO ▲”)
+5. SYPIALNIA – „Przytulnie o każdej porze” (zegar – odsłanianie wskazówką; hook: tarcza zegara z pędzącymi wskazówkami)
+6. ŁAZIENKA – „Odważniejsze kolory? Państwa decyzja” (szachownica obracanych kafli; hook: fala żółtych obrysów kafli)
+7. SPIŻARNIA – „Miejsce na Państwa pomysł” (przeostrzenie; hook: ramka ostrości jak w wizjerze)
+8. NAJWAŻNIEJSZE DANE – jak w rolce nr 1.
+9. CTA „ZAPRASZAMY NA OGLĘDZINY” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+Muzyka: „Peaceful Music” (velariomusic), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.

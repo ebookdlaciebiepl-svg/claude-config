@@ -8,8 +8,8 @@ Biblioteka muzyki marki Nieruchomości bez stresu (wymóg `CLAUDE.md`, sekcja �
 
 | Plik | Tytuł | Wykonawca | Typ | Nastrój | Długość | LUFS | Źródło | W których rolkach użyty |
 |---|---|---|---|---|---|---|---|---|
-| `velariomusic-peaceful-music-605271.mp3` | Peaceful Music | velariomusic | instrumentalny | spokojny, ciepły | 2:31 | −14,7 | Pixabay wg nazwy pliku, ID 605271, dostarczone przez zleceniodawcę | `oferty/bielany-sloneczna-wynajem/rolka-wynajem.mp4` (fragment 22,0–48,9 s) |
-| `andriig-peaceful-peaceful-music-633095.mp3` | Peaceful (Peaceful Music) | andriig | instrumentalny | spokojny, rytmiczny | 2:11 | −14,4 | Pixabay wg nazwy pliku, ID 633095, dostarczone przez zleceniodawcę | nieużyty |
+| `velariomusic-peaceful-music-605271.mp3` | Peaceful Music | velariomusic | instrumentalny | spokojny, ciepły | 2:31 | −14,7 | Pixabay wg nazwy pliku, ID 605271, dostarczone przez zleceniodawcę | `oferty/bielany-sloneczna-wynajem/rolka-wynajem.mp4` (fragment 22,0–48,9 s), `oferty/ostroda-mieszkanie/rolka-ostroda-przed-po-2.mp4` (fragment 60,0–99,1 s) |
+| `andriig-peaceful-peaceful-music-633095.mp3` | Peaceful (Peaceful Music) | andriig | instrumentalny | spokojny, rytmiczny | 2:11 | −14,4 | Pixabay wg nazwy pliku, ID 633095, dostarczone przez zleceniodawcę | `oferty/ostroda-mieszkanie/rolka-ostroda-przed-po.mp4` (fragment 0–38,6 s) |
 | `atlasaudio-calm-music-594874.mp3` | Calm Music | atlasaudio | instrumentalny | spokojny, stonowany | 3:04 | −15,5 | Pixabay wg nazwy pliku, ID 594874, dostarczone przez zleceniodawcę | `oferty/ostroda-mieszkanie/rolka-ostroda.mp4` (fragment 15,0–42,7 s) |
 | `atlasaudio-calm-meditation-630762.mp3` | Calm Meditation | atlasaudio | instrumentalny | medytacyjny | 1:59 | −11,4 | Pixabay wg nazwy pliku, ID 630762, dostarczone przez zleceniodawcę | nieużyty |
 | `atlasaudio-calm-meditation-635573.mp3` | Calm Meditation | atlasaudio | instrumentalny | medytacyjny, cichy | 2:04 | −15,2 | Pixabay wg nazwy pliku, ID 635573, dostarczone przez zleceniodawcę | nieużyty |
@@ -31,3 +31,5 @@ Biblioteka muzyki marki Nieruchomości bez stresu (wymóg `CLAUDE.md`, sekcja �
 - Rolki karuzel 01–05: fragment 0–22 s, fade-in 0,5 s, fade-out 1,5 s, ok. −18 LUFS.
 - Rolka wynajmu Bielany: fragment 22,0–48,9 s, fade-in 0,5 s, fade-out 1,5 s, −16,1 LUFS, true peak −5,3 dBTP; wersja bez muzyki: `oferty/bielany-sloneczna-wynajem/rolka-wynajem-bez-muzyki.mp4`.
 - Rolka sprzedaży Ostróda: „Calm Music” (atlasaudio), fragment 15,0–42,7 s, fade-in 0,5 s, fade-out 1,5 s, −16,0 LUFS, true peak −2,9 dBTP, AAC 48 kHz 192 kb/s; miks w `oferty/ostroda-mieszkanie/skrypty/generuj_rolke.py`.
+- Rolka „przed i po” nr 1, Ostróda: „Peaceful (Peaceful Music)” (andriig), fragment 0–38,6 s, fade-in 0,5 s, fade-out 1,5 s, −16,0 LUFS, true peak −1,5 dBTP, AAC 48 kHz 192 kb/s; miks w `oferty/ostroda-mieszkanie/skrypty/generuj_rolke_przed_po.py` (`WARIANT=1`).
+- Rolka „przed i po” nr 2 („Wieczorem”), Ostróda: „Peaceful Music” (velariomusic), fragment 60,0–99,1 s, fade-in 0,5 s, fade-out 1,5 s, −16,0 LUFS, true peak −4,7 dBTP, AAC 48 kHz 192 kb/s; ten sam skrypt (`WARIANT=2`).
