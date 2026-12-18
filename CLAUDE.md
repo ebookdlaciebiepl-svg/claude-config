@@ -134,3 +134,6 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - [ ] Potwierdzić czcionkę tekstu i napisów (bezszeryfowa geometryczna, prawdopodobnie Montserrat).
 - [x] Pliki logo w `assets/logo/` i baner kontaktowy w `assets/baner/`.
 - [ ] Katalogi z sekcji „Struktura katalogów” (`assets/fonty/`, `assets/szablony-canva/`, `muzyka/`, `scenariusze/`, `zdjecia/`).
+
+## Rolki i karuzele ofert
+Gotowy wzór (skrypty + zasady) jest w `szablony/` – zobacz `szablony/README.md`. Przy prośbie „zrób rolkę/karuzelę” zawsze z niego korzystaj, żeby styl był identyczny.
