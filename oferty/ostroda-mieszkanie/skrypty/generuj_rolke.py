@@ -1,4 +1,4 @@
-# Rolka „NA SPRZEDAŻ” – mieszkanie 70,2 m², 3 pokoje + kuchnia, Ostróda, ul. 11 Listopada (woj. warmińsko-mazurskie).
+# Rolka „NA SPRZEDAŻ” – mieszkanie 70,2 m², 3 pokoje + kuchnia, Ostróda, ul. 11 Listopada 13A/1 (woj. warmińsko-mazurskie).
 # Oprawa wyłącznie METROHOUSE (plakietka + flagi), bez spadających punktów; kontakt: agent METROHOUSE Olsztyn – portret w dolnym pasku i na planszy końcowej.
 # Kopia oferty/bielany-sloneczna-wynajem/skrypty/generuj_rolke.py dostosowana do tej oferty: brak ceny/piętra (nie podano).
 # Użycie: python3 -I generuj_rolke.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
@@ -22,7 +22,7 @@ W, H, FPS = g.W, g.H, g.FPS
 PASEK_G, PASEK_D = 211, 1768   # górny pasek 0..210, dolny od 1768 – wymiary z assets/wzory/rolka-okladka-wzor-styl-1.jpg
 DY_PASEK = PASEK_G - 96        # o tyle niżej niż w silniku Murarskiej (pasek 96 px): kadry, pigułka, plansza końcowa
 ETYKIETA = 'NA SPRZEDAŻ'
-ADRES, WOJ = 'Ostróda, ul. 11 Listopada', 'woj. warmińsko-mazurskie'   # bez numeru domu i lokalu (pełny adres tylko w dane-oferty.md)
+ADRES, WOJ = 'Ostróda, ul. 11 Listopada 13A/1', 'woj. warmińsko-mazurskie'   # pełny adres mieszkania – decyzja zleceniodawcy dla tej oferty
 
 # ---------- dane oferty 1:1 (dane-oferty.md) – jedyne liczby: metraż, liczba pokoi, nazwa ulicy, numer KW i telefon ----------
 M2, POKOJE, STAN = '70,2 m²', '3 pokoje + kuchnia', 'do wprowadzenia'
@@ -46,10 +46,10 @@ CTA = [('ZAPRASZAMY NA PREZENTACJĘ', g.SERIF, 104, g.GOLD_L, 400), ('PROSIMY O 
        (ADRES, g.SANS, 42, g.WHITE, 630), (f'{M2} · {POKOJE}', g.SANSB, 42, g.WHITE, 700),
        (OSOBA.upper(), g.SERIF, 92, g.WHITE, 1130), (ROLA, g.SANS, 36, g.LIGHT, 1250)]
 
-# Kontrola: w danych oferty żadnych liczb poza metrażem, liczbą pokoi, nazwą ulicy, numerem KW i telefonem (adres biura osobno – BIURO); bez numeru domu; KW z literą O po „EL1”
+# Kontrola: w danych oferty żadnych liczb poza metrażem, liczbą pokoi, adresem mieszkania, numerem KW i telefonem (adres biura osobno – BIURO); pełny adres 13A/1; KW z literą O po „EL1”
 TXT = ' | '.join([c[0] + ' | ' + ' | '.join(l[0] for l in c[1]) for c in CAPS] + [' | '.join(r) for r in DANE] + [r[0] for r in CTA])
-assert set(re.findall(r'\d+', TXT)) == {'70', '2', '3', '11', '1', '00029797', '5', '781', '768', '036'}, TXT
-assert not re.search(r'Listopada \d', TXT) and '70,2 m²' in TXT and '3 pokoje + kuchnia' in TXT and all(b.startswith(('Biuro', 'BIURO')) for b in BIURO) and 'właściciel ' not in TXT.lower()
+assert set(re.findall(r'\d+', TXT)) == {'70', '2', '3', '11', '13', '1', '00029797', '5', '781', '768', '036'}, TXT
+assert set(re.findall(r'Listopada\S* ?\S*', TXT)) == {'Listopada 13A/1'} and ADRES.startswith('Ostróda') and '70,2 m²' in TXT and '3 pokoje + kuchnia' in TXT and all(b.startswith(('Biuro', 'BIURO')) for b in BIURO) and 'właściciel ' not in TXT.lower()
 assert re.fullmatch(r'EL1O/\d{8}/\d', KW) and KW[3] == 'O' and TEL_URI == 'tel:+48' + TEL.replace(' ', '')
 
 # ---------- ujęcia (z generuj_rolke_v2.py) ----------

@@ -1,4 +1,4 @@
-# Dane oferty – mieszkanie na sprzedaż, Ostróda, ul. 11 Listopada
+# Dane oferty – mieszkanie na sprzedaż, Ostróda, ul. 11 Listopada 13A/1
 
 - **Źródło:** dane i zdjęcia przekazane przez zleceniodawcę (bez ogłoszenia źródłowego).
 - **Data:** 2026-12-18
@@ -10,8 +10,8 @@ Poniżej wyłącznie dane podane przez zleceniodawcę. „Nie podano” = nic ni
 | Pole | Wartość |
 |---|---|
 | Rodzaj | Sprzedaż · mieszkanie |
-| Adres (pełny – tylko tutaj) | Ostróda, ul. 11 Listopada 13A/1, województwo warmińsko-mazurskie |
-| Adres w kreacjach | „Ostróda, ul. 11 Listopada” – bez numeru domu i lokalu |
+| Adres (pełny) | Ostróda, ul. 11 Listopada 13A/1, województwo warmińsko-mazurskie |
+| Adres w kreacjach | „Ostróda, ul. 11 Listopada 13A/1” – pełny adres, decyzja zleceniodawcy dla tej oferty |
 | Powierzchnia | 70,2 m² |
 | Księga wieczysta | EL1O/00029797/5 (po „EL1” litera O, nie zero) |
 | Stan | odnowione, odświeżone, do wprowadzenia – wystarczy wstawić meble; wg zleceniodawcy |
