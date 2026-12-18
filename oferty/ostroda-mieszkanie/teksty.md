@@ -195,3 +195,73 @@ Oprawa i etykiety jak w rolce nr 1; flagi wchodzą po jednej z każdą z sześci
 9. CTA „ZAPRASZAMY NA OGLĘDZINY” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
 
 Muzyka: „Peaceful Music” (velariomusic), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „PRZED / DZIEŃ / WIECZÓR” (nr 3) – `rolka-ostroda-dzien-noc.mp4`
+
+Każde pomieszczenie w trzech ujęciach: przed, po w dzień, po wieczorem. Oba ujęcia „po” to wizualizacje (propozycja aranżacji). Wieczorne ujęcia salonu i spiżarni są na razie przyciemnioną wersją ujęć dziennych – do podmiany, gdy przyjdą osobne zdjęcia.
+
+## Facebook
+
+DZIEŃ CZY WIECZÓR? Jedno mieszkanie w Ostródzie – przed, w dzień i wieczorem
+
+Szanowni Państwo, w tej rolce każde pomieszczenie pokazujemy trzy razy: tak, jak wygląda przed, a potem w dwóch propozycjach aranżacji – jasnej, dziennej i ciepłej, wieczornej. Ujęcia „po” to wizualizacje. Nie pokazują obecnego wyposażenia, tylko to, jak wiele można tu zrobić światłem i kolorem.
+
+Kolejno: salon z kominkiem, łazienka, sypialnia, kuchnia, spiżarnia na poddaszu i pokój.
+
+Trzy powody, by obejrzeć do końca:
+– ta sama, ustawna przestrzeń sprawdza się w obu odsłonach,
+– kolory, oświetlenie i styl wybierają Państwo – mieszkanie jest odnowione, odświeżone i gotowe na Państwa aranżację,
+– od światła dziennego z okien po wieczór przy kominku: nastrój zależy od Państwa.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Którą wersję wybraliby Państwo – dzienną czy wieczorną? Zapraszamy do kontaktu:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#Ostróda #mieszkanienasprzedaż #przedipo #dzieńinoc #propozycjaaranżacji #wizualizacja #graświatłem #aranżacjawnętrz #mieszkaniezkominkiem #Mazury #Metrohouse
+
+## Instagram
+
+Dzień czy wieczór? ☀️🌙 Przed i po – razy dwa
+
+Jedno mieszkanie, sześć pomieszczeń, trzy ujęcia każdego:
+1️⃣ PRZED
+2️⃣ PO · DZIEŃ – jasna propozycja aranżacji
+3️⃣ PO · WIECZÓR – ta sama przestrzeń w ciepłym świetle
+
+Oba „po” to wizualizacje – pomysły, nie obecne wyposażenie. Mieszkanie jest odnowione i gotowe na Państwa aranżację: kolory, światło i styl należą do Państwa.
+
+☀️ czy 🌙 – którą wersję Państwo wybierają?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #dzieńinoc #propozycjaaranżacji #wizualizacja #graświatłem #aranżacjawnętrz #mazury #metrohouse
+
+## TikTok (krótko)
+
+Dzień czy wieczór? Mieszkanie w Ostródzie: przed, po w dzień i po wieczorem. Oba „po” to wizualizacje – propozycja aranżacji; kolory i światło wybierają Państwo. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #przedipo #dzieńinoc #propozycjaaranżacji #wizualizacja #metrohouse
+
+## Napisy na rolce nr 3 (kontrola)
+
+Oprawa jak w poprzednich rolkach. Środkowy panel jaśniejszy (tabletka B – krycie 45 %), napisy z cieniem i obrysem. Etykiety: PRZED → PO · DZIEŃ → PO · WIECZÓR; pod „PO” zawsze „propozycja aranżacji · wizualizacja”; jedno hasło na serię.
+
+1. Otwarcie (kuchnia w trzech pasach PRZED | DZIEŃ | WIECZÓR): OSTRÓDA · 3 POKOJE + KUCHNIA · DZIEŃ CZY WIECZÓR? PRZED I PO · Propozycja aranżacji · wizualizacja
+2. SALON – „Z kominkiem o każdej porze” (błysk ze stemplem „PO” → księżyc płynący przez kadr)
+3. ŁAZIENKA – „Jasna czy ciemna? Państwa wybór” (szachownica kafli → zapalenie światła z żarówką)
+4. SYPIALNIA – „Gra światłem, dwa nastroje” (koło ze środka → zegar)
+5. KUCHNIA – „Kolory dobierają Państwo sami” (suwak → zmierzch, słońce zamienia się w księżyc)
+6. SPIŻARNIA – „Poddasze gotowe na Państwa pomysł” (przeostrzenie z ramką wizjera → gwiazdy na granatowym niebie)
+7. POKÓJ – „Ustawna przestrzeń, Państwa styl” (kostka 3D → roleta ze sznurkiem)
+8. NAJWAŻNIEJSZE DANE – jak w rolce nr 1.
+9. CTA „ZAPRASZAMY DO OSTRÓDY” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+Muzyka: „Calm Meditation” (atlasaudio, ID 630762), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.

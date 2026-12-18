@@ -46,5 +46,6 @@ Oprawa wyłącznie METROHOUSE: plakietka z gwiazdkami i flagi w górnym pasku; b
 - `okladka-ostroda.jpg` – okładka z pełnym zestawem flag: 70,2 m² · 3 pokoje + kuchnia.
 - `rolka-ostroda-przed-po.mp4`, `okladka-ostroda-przed-po.jpg` – rolka „przed i po” nr 1 („Państwa styl”): kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia; ujęcia „po” to wizualizacje z podpisem „propozycja aranżacji · wizualizacja”.
 - `rolka-ostroda-przed-po-2.mp4`, `okladka-ostroda-przed-po-2.jpg` – rolka „przed i po” nr 2 („Wieczorem”): te same zdjęcia przed, inne wizualizacje po.
-- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1` lub `2`).
+- `rolka-ostroda-dzien-noc.mp4`, `okladka-ostroda-dzien-noc.jpg` – rolka nr 3 „przed / dzień / wieczór”: każde pomieszczenie w trzech ujęciach; wieczorne ujęcia salonu i spiżarni zrobione programowo z dziennych (do podmiany).
+- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1`, `2` lub `3`; `TABLETKA=A|B|C` – krycie środkowego panelu).
 - Portret agenta: zdjęcie profilowe z metrohouse.pl (300×300 px), plik poza repo.
