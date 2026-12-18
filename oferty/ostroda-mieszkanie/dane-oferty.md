@@ -15,8 +15,11 @@ Poniżej wyłącznie dane podane przez zleceniodawcę. „Nie podano” = nic ni
 | Powierzchnia | 70,2 m² |
 | Księga wieczysta | EL1O/00029797/5 (po „EL1” litera O, nie zero) |
 | Stan | odnowione, odświeżone, do wprowadzenia – wystarczy wstawić meble; wg zleceniodawcy |
-| Kontakt | Jarosław Iwaszkiewicz – przedstawiciel właścicieli (współwłasność rodzinna, zgoda wszystkich właścicieli na sprzedaż wg informacji od zleceniodawcy), tel. 570 691 877 |
-| Cena, liczba pokoi, piętro, czynsz, ogrzewanie, rok budowy | nie podano |
+| Pokoje | 3 pokoje + kuchnia |
+| Przedstawiciel właścicieli (dane wewnętrzne – nie w kreacjach) | Jarosław Iwaszkiewicz (współwłasność rodzinna, zgoda wszystkich właścicieli na sprzedaż wg informacji od zleceniodawcy) |
+| Kontakt w kreacjach | Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn, tel. +48 781 768 036 (na ekranie „781 768 036”), djastrzebowski@metrohouse.pl |
+| Biuro w kreacjach | METROHOUSE Olsztyn, ul. 11 Listopada 13, Olsztyn (Śródmieście) – adres od zleceniodawcy; zawsze podpisany jako biuro (ta sama nazwa ulicy co mieszkanie w Ostródzie) |
+| Cena, piętro, czynsz, ogrzewanie, rok budowy | nie podano |
 
 Treść księgi wieczystej nie była sprawdzana (brak dostępu) – numer przepisany od zleceniodawcy.
 
@@ -37,6 +40,9 @@ Treść księgi wieczystej nie była sprawdzana (brak dostępu) – numer przepi
 
 ## Kreacje
 
-- `rolka-ostroda.mp4` – rolka 9:16, standard „styl 1”; dolny pasek i plansza końcowa z kontaktem przedstawiciela właścicieli (bez portretu i kodu QR do WhatsApp agenta); kod QR na planszy końcowej: `tel:+48570691877`.
-- `okladka-ostroda.jpg` – okładka z pełnym zestawem flag.
+Oprawa wyłącznie METROHOUSE: plakietka z gwiazdkami i flagi w górnym pasku; bez innego logo, bez adresu www, bez efektu spadających punktów.
+
+- `rolka-ostroda.mp4` – rolka 9:16; dolny pasek: portret agenta, „Dariusz Jastrzębowski · METROHOUSE Olsztyn”, 781 768 036, adres biura; plansza końcowa: plakietka Metrohouse, portret, telefon, e-mail, adres biura, kod QR `tel:+48781768036` („Zadzwoń”).
+- `okladka-ostroda.jpg` – okładka z pełnym zestawem flag: 70,2 m² · 3 pokoje + kuchnia.
 - `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator.
+- Portret agenta: zdjęcie profilowe z metrohouse.pl (300×300 px), plik poza repo.

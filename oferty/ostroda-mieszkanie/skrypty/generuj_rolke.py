@@ -1,9 +1,9 @@
-# Rolka „NA SPRZEDAŻ” – mieszkanie 70,2 m² w Ostródzie, ul. 11 Listopada (woj. warmińsko-mazurskie); kontakt: przedstawiciel właścicieli.
-# Kopia oferty/bielany-sloneczna-wynajem/skrypty/generuj_rolke.py dostosowana do tej oferty: brak ceny/pokoi/piętra (nie podano),
-# plansza „70,2 m² • Ostróda, ul. 11 Listopada • KW”, dolny pasek i plansza końcowa z kontaktem przedstawiciela (bez portretu i QR WhatsApp).
+# Rolka „NA SPRZEDAŻ” – mieszkanie 70,2 m², 3 pokoje + kuchnia, Ostróda, ul. 11 Listopada (woj. warmińsko-mazurskie).
+# Oprawa wyłącznie METROHOUSE (plakietka + flagi), bez spadających punktów; kontakt: agent METROHOUSE Olsztyn – portret w dolnym pasku i na planszy końcowej.
+# Kopia oferty/bielany-sloneczna-wynajem/skrypty/generuj_rolke.py dostosowana do tej oferty: brak ceny/piętra (nie podano).
 # Użycie: python3 -I generuj_rolke.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
-#   FOTO_DIR: zdjęcia od zleceniodawcy 01.jpg..18.jpg – poza repo. Muzyka: muzyka/biblioteka/ (miks na końcu skryptu).
-# Helpery (tekst z asercją kontrastu, panele, śnieg, kodowanie): murarska/kampania/skrypty/generuj_kampanie.py.
+#   FOTO_DIR: zdjęcia od zleceniodawcy 01.jpg..18.jpg oraz agent.jpg (portret agenta, kwadrat) – poza repo. Muzyka: muzyka/biblioteka/.
+# Helpery (tekst z asercją kontrastu, panele, kodowanie): murarska/kampania/skrypty/generuj_kampanie.py.
 import os, re, subprocess, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../murarska/kampania/skrypty'))
 import generuj_kampanie as g
@@ -24,28 +24,32 @@ DY_PASEK = PASEK_G - 96        # o tyle niżej niż w silniku Murarskiej (pasek 
 ETYKIETA = 'NA SPRZEDAŻ'
 ADRES, WOJ = 'Ostróda, ul. 11 Listopada', 'woj. warmińsko-mazurskie'   # bez numeru domu i lokalu (pełny adres tylko w dane-oferty.md)
 
-# ---------- dane oferty 1:1 (dane-oferty.md) – jedyne liczby: metraż, nazwa ulicy, numer KW i telefon ----------
-M2, STAN = '70,2 m²', 'do wprowadzenia'
+# ---------- dane oferty 1:1 (dane-oferty.md) – jedyne liczby: metraż, liczba pokoi, nazwa ulicy, numer KW i telefon ----------
+M2, POKOJE, STAN = '70,2 m²', '3 pokoje + kuchnia', 'do wprowadzenia'
 KW = 'EL1O/00029797/5'
-OSOBA, ROLA, TEL, TEL_URI = 'Jarosław Iwaszkiewicz', 'przedstawiciel właścicieli', '570 691 877', 'tel:+48570691877'
-HOOK = ('MIESZKANIE Z KOMINKIEM', [(f'{M2} · {STAN}', CIEZKI, 50, g.WHITE), (ADRES, g.SANSB, 42, g.LIGHT)], 620)   # podpis u góry – kominek zostaje widoczny
+OSOBA, ROLA, TEL, TEL_URI, EMAIL = 'Dariusz Jastrzębowski', 'Agent · METROHOUSE Olsztyn', '781 768 036', 'tel:+48781768036', 'djastrzebowski@metrohouse.pl'
+# Adres biura METROHOUSE Olsztyn (od zleceniodawcy): (plansza końcowa, dolny pasek). Zawsze podpisany jako BIURO –
+# ulica nazywa się tak samo jak ulica mieszkania w Ostródzie, widz nie może ich pomylić.
+BIURO = ('Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn', 'BIURO OLSZTYN: UL. 11 LISTOPADA 13')
+HOOK = ('MIESZKANIE Z KOMINKIEM', [(f'{M2} · {POKOJE}', CIEZKI, 50, g.WHITE), (ADRES, g.SANSB, 42, g.LIGHT)], 620)   # podpis u góry – kominek zostaje widoczny
 CAP = lambda t, s: (t, [(s, g.SANS, 42, g.LIGHT)])
 # podpisy: stan wg zleceniodawcy + cechy widoczne na zdjęciach
 CAPS = [HOOK, CAP('ODNOWIONE I ODŚWIEŻONE', 'Do wprowadzenia – wystarczy wstawić meble'), CAP('JASNE POKOJE', 'Widok na salon z kominkiem'),
         CAP('JASNY POKÓJ', 'Jasne panele na podłodze'), CAP('POKÓJ NA PODDASZU', 'Z oknem dachowym'),
         CAP('KUCHNIA', 'Z oknem'), CAP('ŁAZIENKA', 'Z wanną') + (560,), CAP('PRZEDPOKÓJ', 'Wejście do mieszkania')]
-DANE = [('POWIERZCHNIA', M2, 'odnowione i odświeżone · ' + STAN),
+DANE = [('POWIERZCHNIA', M2, 'mieszkanie na sprzedaż'),
+        ('POKOJE', POKOJE, 'odnowione i odświeżone · ' + STAN),
         ('LOKALIZACJA', ADRES, 'województwo warmińsko-mazurskie'),
-        ('KSIĘGA WIECZYSTA', KW, 'mieszkanie na sprzedaż'),
+        ('KSIĘGA WIECZYSTA', KW, ''),
         ('KONTAKT', OSOBA, f'{ROLA} · tel. {TEL}')]
 CTA = [('ZAPRASZAMY NA PREZENTACJĘ', g.SERIF, 104, g.GOLD_L, 400), ('PROSIMY O KONTAKT TELEFONICZNY', CIEZKI, 40, g.GOLD, 560),
-       (ADRES, g.SANS, 42, g.WHITE, 630), (f'{M2} · {STAN}', g.SANSB, 42, g.WHITE, 700),
+       (ADRES, g.SANS, 42, g.WHITE, 630), (f'{M2} · {POKOJE}', g.SANSB, 42, g.WHITE, 700),
        (OSOBA.upper(), g.SERIF, 92, g.WHITE, 1130), (ROLA, g.SANS, 36, g.LIGHT, 1250)]
 
-# Kontrola: na rolce żadnych liczb poza metrażem, nazwą ulicy, numerem KW i telefonem; bez numeru domu; KW z literą O po „EL1”
+# Kontrola: w danych oferty żadnych liczb poza metrażem, liczbą pokoi, nazwą ulicy, numerem KW i telefonem (adres biura osobno – BIURO); bez numeru domu; KW z literą O po „EL1”
 TXT = ' | '.join([c[0] + ' | ' + ' | '.join(l[0] for l in c[1]) for c in CAPS] + [' | '.join(r) for r in DANE] + [r[0] for r in CTA])
-assert set(re.findall(r'\d+', TXT)) == {'70', '2', '11', '1', '00029797', '5', '570', '691', '877'}, TXT
-assert not re.search(r'Listopada \d', TXT) and '70,2 m²' in TXT and 'właściciel ' not in TXT.lower()
+assert set(re.findall(r'\d+', TXT)) == {'70', '2', '3', '11', '1', '00029797', '5', '781', '768', '036'}, TXT
+assert not re.search(r'Listopada \d', TXT) and '70,2 m²' in TXT and '3 pokoje + kuchnia' in TXT and all(b.startswith(('Biuro', 'BIURO')) for b in BIURO) and 'właściciel ' not in TXT.lower()
 assert re.fullmatch(r'EL1O/\d{8}/\d', KW) and KW[3] == 'O' and TEL_URI == 'tel:+48' + TEL.replace(' ', '')
 
 # ---------- ujęcia (z generuj_rolke_v2.py) ----------
@@ -124,7 +128,7 @@ def sc_dane(t, dur, dy=150):
         def dr(tg, ck, y=y, k=k, v=v, s=s, cena=i == 0):
             for xy, st, f, c in [((110, y), k, g.SANSB(26), g.GOLD), ((110, y + 34), v, g.fit(v, CIEZKI, 58 if cena else 48, 800), g.GOLD_L if cena else g.WHITE),
                                  ((110, y + (106 if cena else 96)), s, g.fit(s, g.SANS, 30, 800), g.LIGHT)]:
-                g.text(tg, xy, st, f, c + (255,), 'la', ck)
+                if st: g.text(tg, xy, st, f, c + (255,), 'la', ck)
         g.faded(img, a, dr); y += 166
     return img
 
@@ -140,16 +144,21 @@ def sc_cta(t, dur):
     g.faded(img, g.ease(t / 0.3), dr)
     return img
 
-# ---------- oryginalne elementy marki (pliki zleceniodawcy w assets/, bez zmiany kolorów i proporcji) ----------
-def _wez(p, h=None, box=None):
-    im = Image.open(f'{g.REPO}/assets/{p}').convert('RGB')
-    if box: im = im.crop(box)
-    return im.resize((round(im.width * h / im.height), h), Image.LANCZOS) if h else im
-IKONA = _wez('logo/logo-domek-ikona.png', 114, (72, 72, 952, 952))   # ikona z ramką, rozmiar jak we wzorze
-PLAK = _wez('baner/metrohouse-gwiazdki.png')                         # plakietka Metrohouse z 5 gwiazdkami (wycinek 1:1 ze wzoru okładki)
+# ---------- elementy oprawy: tylko METROHOUSE (pliki w assets/, bez zmiany kolorów i proporcji) + portret agenta ----------
+def _wez(p): return Image.open(f'{g.REPO}/assets/{p}').convert('RGB')
+PLAK = _wez('baner/metrohouse-gwiazdki.png')                         # plakietka Metrohouse z 5 gwiazdkami
 FLAGI = [_wez(f'flagi/{n}.png') for n in ('pl', 'uk', 'ua', 'kr', 'it', 'cn')]
-FLAGI_X = (191, 281, 373, 464, 555, 646)                             # pozycje flag jak we wzorze (y = 64)
-TLO = IKONA.getpixel((0, 0))                                        # czerń tła plików marki – plansza końcowa bez widocznych szwów
+FLAGI_X = tuple(42 + 91 * i for i in range(6))                       # flagi od lewej krawędzi (po usunięciu ikony), plakietka po prawej
+TLO = PLAK.getpixel((0, 0))                                          # czerń tła plików Metrohouse – paski i plansza końcowa bez szwów
+
+def portret(d, ramka):
+    """Portret agenta w kole o średnicy d z żółtą ramką; kadr kwadratowy, skala jednolita (bez zniekształceń)."""
+    im = g.src('agent'); assert im.width == im.height, 'portret musi być kwadratem'
+    k = d + 2 * ramka; out = Image.new('RGBA', (k, k), (0, 0, 0, 0))
+    out.paste(Image.new('RGB', (k, k), ZOLTY), (0, 0), g.rmask(k, k, k / 2))
+    out.paste(im.resize((d, d), Image.LANCZOS), (ramka, ramka), g.rmask(d, d, d / 2))
+    return out
+FOTO_M, FOTO_D = portret(104, 4), portret(300, 8)
 
 def qr_tel():
     """Kod QR „zadzwoń” (tel:+48…) – generowany tutaj, moduł 10 px, bez skalowania."""
@@ -157,26 +166,22 @@ def qr_tel():
     return q.make_image().convert('RGB')
 
 def endboard():
-    """Plansza końcowa: logo poziome; „Kontakt w sprawie sprzedaży”, osoba i rola, telefon; kod QR do połączenia; adres strony.
-    Bez portretu i bez QR do WhatsApp agenta – żeby było jasne, do kogo dzwonić."""
-    img = Image.new('RGBA', (W, H), TLO + (255,)); boxes = []
-    def wklej(im, x, y): img.paste(im, (x, y)); boxes.append((x, y, x + im.width, y + im.height))
-    lg = _wez('logo/logo-domek-poziome.png', 300); wklej(lg, (W - lg.width) // 2, 296)
-    n = len(g.BOXES)
-    g.text(img, (W / 2, 630), 'KONTAKT W SPRAWIE SPRZEDAŻY', g.fit('KONTAKT W SPRAWIE SPRZEDAŻY', WASKI, 96, 900), g.GOLD, 'ma')
-    g.text(img, (W / 2, 750), OSOBA, g.SANSB(52), g.WHITE, 'ma')
-    g.text(img, (W / 2, 822), ROLA, g.SANS(36), g.LIGHT, 'ma')
-    g.text(img, (W / 2, 884), 'tel. ' + TEL, CIEZKI(84), g.WHITE, 'ma')
-    qr = qr_tel(); k = qr.width + 24; x, y = (W - k) // 2, 1020
+    """Plansza końcowa: plakietka Metrohouse, nagłówek, portret agenta + kod QR do połączenia, imię i nazwisko, rola, telefon, e-mail, adres biura."""
+    img = Image.new('RGBA', (W, H), TLO + (255,)); g.BOXES.clear()
+    img.paste(PLAK, ((W - PLAK.width) // 2, 306))
+    g.text(img, (W / 2, 480), 'KONTAKT W SPRAWIE SPRZEDAŻY', g.fit('KONTAKT W SPRAWIE SPRZEDAŻY', WASKI, 96, 900), g.GOLD, 'ma')
+    img.alpha_composite(FOTO_D, (290 - FOTO_D.width // 2, 622))
+    qr = qr_tel(); k = qr.width + 24; x, y = 790 - k // 2, 622 + (FOTO_D.height - k) // 2
     ImageDraw.Draw(img).rounded_rectangle((x, y, x + k, y + k), 22, fill=g.WHITE, outline=g.GOLD, width=4)
-    img.paste(qr, (x + 12, y + 12)); boxes.append((x, y, x + k, y + k))
-    g.text(img, (W / 2, y + k + 14), 'Zadzwoń', g.SANSB(34), g.GOLD, 'ma')
-    g.text(img, (W / 2, 1446), g.URL, g.SANSB(38), g.GOLD, 'ma')
-    assert y + k + 60 < 1446 and all(bx[0] >= 40 and bx[2] <= 1040 and bx[3] <= g.SAFE[1] for bx in boxes)
-    return img, boxes + list(g.BOXES[n:])
-END, END_BOXES = endboard()
+    img.paste(qr, (x + 12, y + 12))
+    g.text(img, (790, y + k + 14), 'Zadzwoń', g.SANSB(34), g.GOLD, 'ma')
+    for s, mk, sz, c, yy in [(OSOBA, g.SANSB, 60, g.WHITE, 1030), (ROLA, g.SANS, 36, g.LIGHT, 1112), ('tel. ' + TEL, CIEZKI, 84, g.GOLD, 1172),
+                             (EMAIL, g.SANSB, 38, g.WHITE, 1292), (BIURO[0], g.SANS, 34, g.LIGHT, 1364)]:
+        g.text(img, (W / 2, yy), s, g.fit(s, mk, sz, 960), c, 'ma')
+    assert max(b[3] for b in g.BOXES) <= g.SAFE[1] and x >= 40 and x + k <= 1040
+    return img
+END = endboard()
 def sc_end(lt, total):
-    g.BOXES.extend(END_BOXES)   # śnieg omija logo, napisy i kod QR
     a = g.ease(lt / 0.4)
     return Image.blend(Image.new('RGBA', (W, H), TLO + (255,)), END, a) if a < 1 else END.copy()
 
@@ -214,18 +219,17 @@ def blend(i, t, u):
     nxt = img.copy(); caption(nxt, *c); return Image.blend(img, nxt, abs(1 - 2 * u))
 
 def styl1(img, t, flagi):
-    """Oprawa „styl 1” wg wzoru okładki: śnieg (omija napisy), górny pasek (ikona logo, flagi, plakietka Metrohouse z gwiazdkami),
-    dolny pasek bez logo (żółta linia, osoba do kontaktu, telefon), pigułka kategorii tuż pod górnym paskiem."""
-    img = img.convert('RGBA'); m = Image.new('L', (W, H), 0); d = ImageDraw.Draw(m)
-    for x, ph, v, k in g.SNIEG:   # śnieg jak w g.styl1
-        m.paste(g.KROPKI[round(4 + 10 * v * v)], (round(x * W + 14 * np.sin(0.9 * t + 6.28 * k)), round((ph * H + (60 + 80 * v) * t) % H)))
-    for b in g.BOXES: d.rectangle((b[0] - 8, b[1] - 8, b[2] + 8, b[3] + 8), fill=0)
-    img.paste(g.WHITE, (0, 0), m); out = img.convert('RGB'); d = ImageDraw.Draw(out)
-    d.rectangle((0, 0, W, PASEK_G - 1), fill=TLO); out.paste(IKONA, (42, 45)); out.paste(PLAK, (732, 38))
+    """Oprawa: górny pasek (flagi + plakietka Metrohouse z gwiazdkami, bez innego logo), dolny pasek (żółta linia, portret agenta,
+    imię i nazwisko · biuro, telefon, adres biura), pigułka kategorii tuż pod górnym paskiem. Bez spadających punktów."""
+    out = img.convert('RGB'); d = ImageDraw.Draw(out)
+    d.rectangle((0, 0, W, PASEK_G - 1), fill=TLO); out.paste(PLAK, (732, 38))
     for fl, x in list(zip(FLAGI, FLAGI_X))[:flagi]: out.paste(fl, (x, 64))   # miejsca flag, które jeszcze nie weszły, zostają czarne
     d.rectangle((0, PASEK_D, W, H), fill=TLO); d.rectangle((0, PASEK_D, W, PASEK_D + 4), fill=g.GOLD)
-    d.text((50, 1834), f'KONTAKT: {OSOBA.upper()}', font=WASKI(42), fill=g.WHITE, anchor='ls')   # jak we wzorze: wąski pochylony krój
-    d.text((50, 1896), TEL, font=WASKI(54), fill=g.GOLD, anchor='ls')
+    out.paste(FOTO_M, (40, PASEK_D + 22), FOTO_M)
+    s = f'{OSOBA} · METROHOUSE Olsztyn'.upper()
+    d.text((172, 1834), s, font=g.fit(s, WASKI, 42, 870), fill=g.WHITE, anchor='ls')   # biały, żółty i jasny na czerni – kontrast > 13:1
+    d.text((172, 1896), TEL, font=WASKI(54), fill=g.GOLD, anchor='ls')
+    d.text((1040, 1896), BIURO[1], font=g.fit(BIURO[1], WASKI, 38, 560), fill=g.LIGHT, anchor='rs')
     f = CIEZKI(30); pw = round(d.textlength(ETYKIETA, font=f)) + 60; y = PASEK_G + 20
     d.rounded_rectangle((40, y, 40 + pw, y + 58), 29, fill=g.GOLD)
     g.text(out, (40 + pw / 2, y + 29), ETYKIETA, f, g.BLACK, 'mm')

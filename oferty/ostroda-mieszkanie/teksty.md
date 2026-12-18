@@ -1,44 +1,48 @@
 # Teksty pod rolkę – mieszkanie na sprzedaż, Ostróda, ul. 11 Listopada
 
-Dane 1:1 z `dane-oferty.md`. Bez numeru domu i lokalu. Link wyłącznie z www.
+Dane 1:1 z `dane-oferty.md`. Bez numeru domu i lokalu mieszkania. Adres biura zawsze podpisany jako biuro.
 
 ## Facebook
 
 MIESZKANIE Z KOMINKIEM NA SPRZEDAŻ – Ostróda, ul. 11 Listopada
 
-Szanowni Państwo, zapraszamy do obejrzenia mieszkania o powierzchni 70,2 m² w Ostródzie. Mieszkanie jest odnowione i odświeżone – praktycznie do wprowadzenia, wystarczy wstawić meble. W salonie znajduje się kominek, w łazience wanna, a jeden z pokoi mieści się na poddaszu i ma okno dachowe. Pokoje są jasne, z panelami na podłodze, kuchnia ma okno.
+Szanowni Państwo, zapraszamy do obejrzenia mieszkania o powierzchni 70,2 m² w Ostródzie: 3 pokoje + kuchnia. Mieszkanie jest odnowione i odświeżone – praktycznie do wprowadzenia, wystarczy wstawić meble. W salonie znajduje się kominek, w łazience wanna, a jeden z pokoi mieści się na poddaszu i ma okno dachowe. Pokoje są jasne, z panelami na podłodze, kuchnia ma okno.
 
-Zapraszamy Państwa na prezentację – prosimy o kontakt telefoniczny:
-Jarosław Iwaszkiewicz – przedstawiciel właścicieli, tel. 570 691 877
+Zapraszamy Państwa na prezentację – prosimy o kontakt:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
 
 Księga wieczysta: EL1O/00029797/5
-https://www.nieruchomosci-bez-stresu.org
 
-#Ostróda #mieszkanienasprzedaż #mieszkanieOstróda #warmińskomazurskie #Mazury #mieszkaniezkominkiem #nieruchomości #NieruchomościBezStresu
+#Ostróda #mieszkanienasprzedaż #mieszkanieOstróda #warmińskomazurskie #Mazury #mieszkaniezkominkiem #3pokoje #nieruchomości #Metrohouse
 
 ## Instagram
 
 Mieszkanie z kominkiem na sprzedaż – Ostróda, ul. 11 Listopada
 
-70,2 m² · odnowione i odświeżone · do wprowadzenia – wystarczy wstawić meble.
+70,2 m² · 3 pokoje + kuchnia · odnowione i odświeżone · do wprowadzenia – wystarczy wstawić meble.
 Salon z kominkiem, łazienka z wanną, pokój na poddaszu z oknem dachowym, jasne pokoje z panelami, kuchnia z oknem.
 
-Zapraszamy Państwa na prezentację – prosimy o kontakt telefoniczny:
-📞 570 691 877 – Jarosław Iwaszkiewicz, przedstawiciel właścicieli
-🔗 https://www.nieruchomosci-bez-stresu.org
+Zapraszamy Państwa na prezentację – prosimy o kontakt:
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
 
-#ostróda #ostroda #mieszkanienasprzedaż #mieszkanieostróda #warmińskomazurskie #mazury #mieszkaniezkominkiem #dowprowadzenia #nieruchomości #nieruchomościbezstresu
+#ostróda #ostroda #mieszkanienasprzedaż #mieszkanieostróda #warmińskomazurskie #mazury #mieszkaniezkominkiem #3pokoje #dowprowadzenia #nieruchomości #metrohouse
 
 ## TikTok (krótko)
 
-Mieszkanie z kominkiem na sprzedaż – Ostróda, ul. 11 Listopada. 70,2 m², odnowione i odświeżone, do wprowadzenia – wystarczy wstawić meble. Zapraszamy Państwa na prezentację: 570 691 877 (Jarosław Iwaszkiewicz, przedstawiciel właścicieli).
-#ostróda #mieszkanienasprzedaż #mazury #mieszkaniezkominkiem #nieruchomości
+Mieszkanie z kominkiem na sprzedaż – Ostróda, ul. 11 Listopada. 70,2 m², 3 pokoje + kuchnia, odnowione i odświeżone, do wprowadzenia – wystarczy wstawić meble. Zapraszamy Państwa na prezentację: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #mazury #mieszkaniezkominkiem #nieruchomości #metrohouse
 
 ## Napisy na rolce (kontrola)
 
-Etykieta kategorii: NA SPRZEDAŻ. Dolny pasek: KONTAKT: JAROSŁAW IWASZKIEWICZ · 570 691 877.
+Górny pasek: flagi (po jednej z każdym ujęciem) + plakietka Metrohouse z gwiazdkami. Etykieta kategorii: NA SPRZEDAŻ.
+Dolny pasek: portret agenta · DARIUSZ JASTRZĘBOWSKI · METROHOUSE OLSZTYN · 781 768 036 · BIURO OLSZTYN: UL. 11 LISTOPADA 13.
 
-1. MIESZKANIE Z KOMINKIEM · 70,2 m² · do wprowadzenia · Ostróda, ul. 11 Listopada
+1. MIESZKANIE Z KOMINKIEM · 70,2 m² · 3 pokoje + kuchnia · Ostróda, ul. 11 Listopada
 2. ODNOWIONE I ODŚWIEŻONE – Do wprowadzenia – wystarczy wstawić meble
 3. JASNE POKOJE – Widok na salon z kominkiem
 4. JASNY POKÓJ – Jasne panele na podłodze
@@ -46,8 +50,8 @@ Etykieta kategorii: NA SPRZEDAŻ. Dolny pasek: KONTAKT: JAROSŁAW IWASZKIEWICZ �
 6. KUCHNIA – Z oknem
 7. ŁAZIENKA – Z wanną
 8. PRZEDPOKÓJ – Wejście do mieszkania
-9. NAJWAŻNIEJSZE DANE (Mieszkanie z kominkiem · na sprzedaż): powierzchnia 70,2 m², odnowione i odświeżone · do wprowadzenia · lokalizacja Ostróda, ul. 11 Listopada, województwo warmińsko-mazurskie · księga wieczysta EL1O/00029797/5 · kontakt Jarosław Iwaszkiewicz, przedstawiciel właścicieli · tel. 570 691 877
-10. CTA: ZAPRASZAMY NA PREZENTACJĘ · PROSIMY O KONTAKT TELEFONICZNY · Ostróda, ul. 11 Listopada · 70,2 m² · do wprowadzenia · tel. 570 691 877 · Jarosław Iwaszkiewicz · przedstawiciel właścicieli
-11. Plansza końcowa: logo poziome z domkiem + KONTAKT W SPRAWIE SPRZEDAŻY + Jarosław Iwaszkiewicz, przedstawiciel właścicieli + tel. 570 691 877 + kod QR (tel:+48570691877) „Zadzwoń” + www.nieruchomosci-bez-stresu.org
+9. NAJWAŻNIEJSZE DANE (Mieszkanie z kominkiem · na sprzedaż): powierzchnia 70,2 m² · pokoje: 3 pokoje + kuchnia, odnowione i odświeżone · do wprowadzenia · lokalizacja Ostróda, ul. 11 Listopada, województwo warmińsko-mazurskie · księga wieczysta EL1O/00029797/5 · kontakt Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn · tel. 781 768 036
+10. CTA: ZAPRASZAMY NA PREZENTACJĘ · PROSIMY O KONTAKT TELEFONICZNY · Ostróda, ul. 11 Listopada · 70,2 m² · 3 pokoje + kuchnia · tel. 781 768 036 · Dariusz Jastrzębowski · Agent · METROHOUSE Olsztyn
+11. Plansza końcowa: plakietka Metrohouse + KONTAKT W SPRAWIE SPRZEDAŻY + portret agenta + kod QR (tel:+48781768036) „Zadzwoń” + Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn + tel. 781 768 036 + djastrzebowski@metrohouse.pl + Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
 
 Muzyka: „Calm Music” (atlasaudio), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
