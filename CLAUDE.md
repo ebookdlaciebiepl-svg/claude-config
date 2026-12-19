@@ -25,6 +25,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
 - `assets/logo/` – pliki logo (jest): `logo-jasne-tlo.webp`, `logo-ciemne-tlo.webp`.
 - `assets/logo/remont-bez-stresu/` – logo marki Remont bez stresu Wrocław (jest): `rbs-logo-poziome` (znak + napis), `rbs-logo-okragle`, `rbs-logo-kwadrat` (sam znak; PNG i SVG). Złoto: gradient #FFE9A0 → #F2C94C → #E9B93A → #C9971F, tło grafitowe #16181C. Do Canvy używaj PNG.
 - `assets/baner/` – baner kontaktowy (jest): `baner-kontakt.webp`, `baner-kontakt-maly.png`.
+- `assets/baner/remont-bez-stresu/` – okładka Facebooka marki Remont bez stresu Wrocław (jest): `rbs-okladka-facebook.png` (1640×624, font Outfit, złoty gradient z logo).
 - `assets/fonty/` – czcionki marki.
 - `assets/szablony-canva/` – linki do szablonów w Canva.
 - `muzyka/` – lista wybranych utworów z Epidemic Sound.
