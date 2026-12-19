@@ -76,7 +76,7 @@ WARIANTY[5] = dict(plik='przed-po-5', otw=('TE SAME ŚCIANY, NOWE MOŻLIWOŚCI',
     muz=('andriig-peaceful-peaceful-music-633095.mp3', 70.0), pary=[], dzwonki=True, otwf=('43', '84', '84', 0.42),
     serie4=[('KUCHNIA', 'Jasna kuchnia w Państwa stylu', [('43', 0.42, ''), ('84', 0.42, 'PO')], [('paleta', 0.8)]),
             ('ŁAZIENKA', 'Ciepłe światło, spokojne kolory', [('82', 0.50, ''), ('81', 0.50, 'PO')], [('lampa', 0.8)]),
-            ('SALON', 'Kominek w centrum salonu', [('45', 0.44, ''), ('80', 0.53, 'PO')], [('zachod', 0.9)]),
+            ('SALON', 'Kominek w centrum salonu', [('45', 0.44, ''), ('79F', 0.50, 'PO')], [('odslona', 1.0)]),   # „F” = całe zdjęcie 4:3 wpasowane w kadr (sofa i oba fotele)
             ('SYPIALNIA', 'Odnowiona, gotowa na Państwa kolory', [('49', 0.42, ''), ('75', 0.56, 'PO')], [('zaluzje', 0.6)]),
             ('POKÓJ', 'Dobra przestrzeń, wiele ustawień', [('48', 0.45, ''), ('74', 0.58, 'PO')], [('wjazd', 0.7)])])
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
@@ -95,7 +95,7 @@ r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
 assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036'} and 'KSIĘG' not in TXT.upper(), TXT
 
-ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('N') for sr in S4 for u in sr[2]} | (set(OTWF[:3]) if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
+ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('NF') for sr in S4 for u in sr[2]} | (set(OTWF[:3]) if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
 FOTO = {n: g.warm(g.src(n), True) for n in ZDJ}                          # ten sam preset dla przed i po
 r.BG['15'] = r.BG['16'] = g.dark_bg(W, H, '43')                          # tło plansz danych i CTA: rozmyta kuchnia
@@ -107,8 +107,20 @@ def wieczor(im):
     ciemne = a * np.array([0.60, 0.47, 0.36]) * win[..., None]
     m = np.asarray(Image.fromarray((np.clip((lum - 0.72) / 0.2, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), float)[..., None] / 255
     return Image.fromarray((np.clip(ciemne + m * a * np.array([1.0, 0.86, 0.62]) * 0.75, 0, 1) * 255).astype(np.uint8))
+FIT_Y = (90, 936)      # pole zdjęcia (px od góry pola): pod etykietą kategorii, nad hasłem (1146 − Y0 = 936)
+def wpasuj(im, k=2):
+    """Kadr „fit”: całe zdjęcie na 94 % szerokości pola (zapas na 5 % najazdu), między etykietą kategorii a hasłem,
+    na rozmytym i przyciemnionym tle z tego samego zdjęcia, w cienkiej żółtej ramce."""
+    w, h = W * k, PH * k; sk = max(w / im.width, h / im.height)
+    tlo = im.resize((round(im.width * sk) + 1, round(im.height * sk) + 1)); tlo = tlo.crop(((tlo.width - w) // 2, (tlo.height - h) // 2, (tlo.width + w) // 2, (tlo.height + h) // 2))
+    out = Image.blend(tlo.filter(ImageFilter.GaussianBlur(30 * k)), Image.new('RGB', (w, h), g.BLACK), 0.55)
+    fw = round(0.94 * w); fh = round(fw * im.height / im.width); x = (w - fw) // 2; y = (FIT_Y[0] + FIT_Y[1]) * k // 2 - fh // 2
+    assert PH / 2 - (PH / 2 - y / k) * 1.05 >= FIT_Y[0] - 40 and PH / 2 + ((y + fh) / k - PH / 2) * 1.05 <= FIT_Y[1]     # także przy pełnym najeździe nic nie wchodzi pod hasło
+    out.paste(im.resize((fw, fh), Image.LANCZOS), (x, y)); ImageDraw.Draw(out).rectangle((x - 3 * k, y - 3 * k, x + fw + 3 * k - 1, y + fh + 3 * k - 1), outline=ZOLTY, width=3 * k)
+    return out
 for n in [n for sr in SERIE for n in sr[1:4]] + [u[0] for sr in S4 for u in sr[2]]:
     if n.endswith('N'): FOTO[n] = wieczor(FOTO[n[:-1]])
+    if n.endswith('F'): FOTO[n] = wpasuj(FOTO[n[:-1]])
 SCRIM = r.SCRIM.crop((0, 0, W, PH))
 
 def pic(n, cx, z=1.0):
@@ -282,7 +294,7 @@ def t_fala(A, B, u):
     dd = np.arange(PH)[:, None] - yl[None, :]            # > 0 = pod lustrem wody
     out = Image.composite(B(), A(), Image.fromarray((np.clip(dd / 6, 0, 1) * 255).astype(np.uint8)))
     out.paste(_kolor(WODA), (0, 0), Image.fromarray((np.clip(1 - np.abs(dd - 30) / 34, 0, 1) * 200).astype(np.uint8))); return out
-# --- wariant 5: próbnik kolorów, lampa, zachód słońca ---
+# --- wariant 5: próbnik kolorów, lampa, odsłonięcie ---
 PAL = [(238, 228, 208), (214, 196, 168), (160, 140, 120), (110, 104, 100), (58, 58, 62)]      # od kremu do grafitu
 def t_paleta(A, B, u):
     """Próbnik kolorów: pięć pionowych pasów zjeżdża kaskadą, każdy prowadzony próbką koloru – od kremu do grafitu."""
@@ -301,10 +313,13 @@ def t_lampa(A, B, u):
     out = Image.composite(B(), A(), m)
     return Image.blend(out, Image.composite(_kolor((255, 196, 110)), out, m), 0.35 * (1 - e))
 
-LUNA = Image.fromarray((np.linspace(0, 1, PH)[:, None, None] * (np.array([255, 140, 40]) - [70, 40, 120]) + [70, 40, 120]).repeat(W, 1).astype(np.uint8)).convert('RGBA')
-def t_zachod(A, B, u):
-    """Zachód słońca: kadr zalewa fioletowo-pomarańczowa łuna, pod nią dzień przenika w wieczór."""
-    return Image.blend(Image.blend(A(), B(), ease(u)), LUNA, 0.6 * math.sin(math.pi * u))
+def t_odslona(A, B, u, fx=0.38, fy=0.39, k0=2.4):
+    """Odsłonięcie: poprzednie ujęcie przenika w zbliżenie kominka w następnym, po czym kamera odjeżdża do pełnego widoku pokoju.
+    shortcut: punkt startu (fx, fy) to kominek w kadrze „fit” salonu; dla innego ujęcia podać własny."""
+    b = B(); k = k0 + (1 - k0) * ease((u - 0.15) / 0.85); cw, ch = W / k, PH / k; t = (k - 1) / (k0 - 1)
+    cx, cy = W / 2 + (fx * W - W / 2) * t, PH / 2 + (fy * PH - PH / 2) * t
+    x0, y0 = min(max(cx - cw / 2, 0), W - cw), min(max(cy - ch / 2, 0), PH - ch)
+    return Image.blend(A(), b.transform((W, PH), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BICUBIC), ease(u / 0.3))
 TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
 
 # ---------- hooki wzrokowe (na klatce, współrzędne kadru 1080×1920; lt = czas w parze, u = postęp przejścia, lp = czas od początku PO) ----------
@@ -541,16 +556,16 @@ def h_lampa(img, lt, u, lp):
         d.pieslice((x - 30, y + 54, x + 30, y + 110), 0, 180, fill=kol)
     _warstwa(img, dr)
 
-def h_zachod(img, lt, u, lp):
-    """Plakietka z horyzontem: pomarańczowe słońce chowa się za linię horyzontu, po przejściu plakietka gaśnie."""
-    a = round(255 * (1 - ease(lp / 0.5)))
-    if a <= 0: return
-    x, y = 240, Y0 + 330; s = y - 34 + round(76 * min(1, max(0, (lt - 0.2) / (T_PRZED - 0.2) * 0.4 + u * 0.6)))
+def h_odslona(img, lt, u, lp):
+    """Cztery żółte strzałki rozchodzą się ukośnie od środka kadru – zaraz kadr się „otworzy” na cały pokój."""
+    if u > 0: return
+    r0 = 70 + 50 * abs(math.sin(math.pi * lt * 2.5))
     def dr(d):
-        d.ellipse((x - 100, y - 100, x + 100, y + 100), fill=g.BLACK + (round(a * 0.85),), outline=ZOLTY + (a,), width=6)
-        d.ellipse((x - 40, s - 40, x + 40, s + 40), fill=(255, 150, 40, a))
-        d.pieslice((x - 94, y - 94, x + 94, y + 94), 0, 180, fill=g.BLACK + (a,))        # część plakietki pod horyzontem zasłania słońce
-        d.line((x - 94, y, x + 94, y), fill=ZOLTY + (a,), width=6)
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                a, b = (W / 2 + sx * r0, CY - 120 + sy * r0), (W / 2 + sx * (r0 + 90), CY - 120 + sy * (r0 + 90))
+                pts = [a, b, (b[0] - sx * 56, b[1]), b, (b[0], b[1] - sy * 56)]
+                d.line(pts, fill=g.BLACK + (255,), width=24, joint='curve'); d.line(pts, fill=ZOLTY + (255,), width=12, joint='curve')
     _warstwa(img, dr)
 HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
 assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9])) and all(x[0] in TR for sr in S4 for x in sr[3])

@@ -406,7 +406,7 @@ Oprawa i panel jak w rolkach nr 3–4 (tabletka B). PRZED 1 s z kapsułą „NAZ
 1. Otwarcie i okładka (kuchnia w podzielonym kadrze z suwakiem, PRZED · stan bieżący | PO): OSTRÓDA · 3 POKOJE + KUCHNIA · TE SAME ŚCIANY, NOWE MOŻLIWOŚCI · Przed i po · propozycja aranżacji · wizualizacja
 2. KUCHNIA (43 → 84) – „Jasna kuchnia w Państwa stylu” (próbnik kolorów)
 3. ŁAZIENKA (82 → 81) – „Ciepłe światło, spokojne kolory” (lampa wisząca, plama ciepłego światła)
-4. SALON (45 → 80) – „Kominek w centrum salonu” (zachód słońca, słońce chowa się za horyzont)
+4. SALON (45 → 79) – „Kominek w centrum salonu” (odsłonięcie: zbliżenie kominka i odjazd do pełnego widoku; PO to całe zdjęcie 4:3 wpasowane w kadr na rozmytym tle – widać sofę i oba fotele)
 5. SYPIALNIA (49 → 75) – „Odnowiona, gotowa na Państwa kolory” (żaluzje ze smugą światła)
 6. POKÓJ (48 → 74) – „Dobra przestrzeń, wiele ustawień” (wjazd od dołu z zakładką „PO”)
 7. NAJWAŻNIEJSZE DANE – jak w rolce nr 1.
