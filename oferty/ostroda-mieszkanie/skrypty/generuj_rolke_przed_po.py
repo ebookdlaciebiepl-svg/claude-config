@@ -562,7 +562,7 @@ def dzwonek(f0, dl=1.6):
         n = int(op * SR); y[n:] += w * x[:-n, ::-1]
     y *= np.minimum(1, (dl - t) / 0.2)[:, None]; return y / np.abs(y).max()
 
-def miks_dzwonki(wideo, mp4, pod=8.0):
+def miks_dzwonki(wideo, mp4, pod=14.0):
     """Muzyka jak w r.miks (ten sam fragment, fade-in 0,5 s, fade-out 1,5 s, −16 LUFS) + dzwonki `pod` dB pod szczytem muzyki
     w sekundzie po starcie dzwonka, bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
     fady = f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.5:.3f}:d=1.5'; surowe = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
