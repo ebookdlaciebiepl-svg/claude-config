@@ -9,7 +9,7 @@ Gdy Maciej pisze „zrób rolkę / karuzelę jak zwykle”, użyj tych plików.
 | `common.py` | Wspólny wygląd rolki 9:16 (1080×1920): rozmyte tło ze zdjęcia, domek-logo w lewym górnym rogu, napis NIERUCHOMOŚCI / BEZ STRESU, blok Metrohouse w prawym górnym rogu, złota linia i stopka „Maciej Styczek \| METROHOUSE Wrocław \| 572 518 617”. Funkcje: `photo_slide`, `list_slide`, `badge`, `end_card`. |
 | `build.py` | Skleja slajdy w MP4 z przenikaniem 0,6 s: `python3 build.py <folder_slajdów> <wyjście.mp4> 3.5,3,3,...` (czas każdego slajdu w sekundach). |
 | `przyklad_rolka_struga.py` | Przykład rolki: hook z ceną → zdjęcia pomieszczeń → „Najważniejsze dane” → „Co zyskują Państwo” → plansza końcowa. |
-| `przyklad_rolka_kosciuszki.py` | Przykład rolki z plakietkami STAN OBECNY / WIZUALIZACJA (wirtualne umeblowanie) i rzutami. |
+| `przyklad_rolka_kosciuszki.py` | Przykład rolki z plakietkami ZDJĘCIE OBECNE / WIZUALIZACJA (wirtualne umeblowanie), podpisem „Propozycja aranżacji · wizualizacja” na PO i rzutami. |
 | `przyklad_karuzela_kosciuszki.py` | Przykład karuzeli 4:5 (1080×1350) na Instagram/Facebook. |
 
 ## Użycie
