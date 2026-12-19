@@ -1,5 +1,5 @@
 # Rolki „PRZED → PO” – mieszkanie w Ostródzie, ul. 11 Listopada 13A/1: kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia.
-# Trzy warianty (zmienna środowiskowa WARIANT=1|2|3): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”),
+# Cztery warianty (zmienna środowiskowa WARIANT=1|2|3|4; opis wariantu 4 przy konfiguracji): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”),
 # 3 „Dzień czy wieczór?” – serie po trzy zdjęcia: PRZED 1 s -> DZIEŃ 1,5 s -> WIECZÓR 1,5 s (12 różnych przejść w jednej rolce).
 # Wariant 3 ma też delikatny syntetyczny dzwoneczek na początku każdej serii (własny, bez zewnętrznych plików); REMIKS=1 = tylko nowy
 # miks audio do gotowego mp4 w OUT_DIR (obraz kopiowany bez renderowania).
@@ -54,21 +54,40 @@ WARIANTY = {
                    ('KUCHNIA', '43', '44', '57', 0.42, 0.42, 0.42, 'suwak', 0.6, 'zmierzch', 0.8, 'Kolory dobierają Państwo sami'),
                    ('SPIŻARNIA', '54', '53', '53N', 0.45, 0.45, 0.42, 'ostrosc', 0.7, 'gwiazdy', 0.9, 'Poddasze gotowe na Państwa pomysł'),
                    ('POKÓJ', '48', '47', '60', 0.45, 0.36, 0.38, 'kostka', 0.6, 'roleta', 0.9, 'Ustawna przestrzeń, Państwa styl')])}
-WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE = V['pary'], V['otw'], V.get('serie', [])
-TAB = os.environ.get('TABLETKA', 'B' if WAR == 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
+# Wariant 4: serie dowolnej długości – (nazwa, hasło, ujęcia [(zdjęcie, środek kadru, etykieta)] od PRZED, przejścia [(rodzaj, czas)]).
+# Każde przejście zmienia jedną rzecz (styl, wanna -> prysznic, jasna -> ciemna, dzień -> wieczór) i ma hook pasujący do tej zmiany.
+# Kuchnia i spiżarnia nie mają nowych wizualizacji (ujęcia z wariantu 3) – żeby je pominąć, wpisać ich nazwy w POMIN.
+POMIN = ()        # np. ('KUCHNIA', 'SPIŻARNIA')
+DZ, WI = 'PO · DZIEŃ', 'PO · WIECZÓR'
+WARIANTY[4] = dict(plik='przed-po-4', otw=('JEDNO MIESZKANIE, WIELE POMYSŁÓW', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY DO KONTAKTU',
+    muz=('atlasaudio-calm-meditation-635573.mp3', 6.0), pary=[], dzwonki=True, otwf=('45', '71', '63', 0.50),
+    serie4=[x for x in [
+        ('SALON', 'Jeden salon, różne style', [('45', 0.44, ''), ('71', 0.53, DZ), ('72', 0.53, 'PO · INNY STYL'), ('63', 0.53, WI)],
+         [('blysk', 0.5), ('walek', 0.8), ('ksiezyc', 0.8)]),
+        ('ŁAZIENKA', 'Wanna czy prysznic? Państwa decyzja', [('52', 0.50, ''), ('68', 0.50, 'PO · Z WANNĄ'), ('70', 0.50, 'PO · Z PRYSZNICEM'), ('69', 0.50, 'PO · CIEMNA WERSJA')],
+         [('szachownica', 0.8), ('fala', 0.8), ('swiatlo', 0.9)]),
+        ('SYPIALNIA', 'Spokojna sypialnia, dzień i wieczór', [('49', 0.42, ''), ('66', 0.56, DZ), ('67', 0.56, WI)], [('kolo', 0.6), ('zegar', 0.7)]),
+        ('KUCHNIA', 'Kuchnia w Państwa kolorach', [('43', 0.42, ''), ('44', 0.42, DZ), ('57', 0.42, WI)], [('suwak', 0.6), ('zmierzch', 0.8)]),
+        ('SPIŻARNIA', 'Spiżarnia według Państwa pomysłu', [('54', 0.45, ''), ('53', 0.45, DZ), ('53N', 0.42, WI)], [('ostrosc', 0.7), ('gwiazdy', 0.9)]),
+        ('POKÓJ', 'Ten sam pokój, inny nastrój', [('48', 0.45, ''), ('64', 0.58, DZ), ('65', 0.58, WI)], [('kostka', 0.6), ('roleta', 0.9)])]
+        if x[0] not in POMIN])
+WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
+NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
+assert len({x[0] for sr in WARIANTY[4]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[4]['serie4'])   # wariant 4: każde przejście inne
+TAB = os.environ.get('TABLETKA', 'B' if WAR >= 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
 STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
 NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
-HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']]
-assert len(set(HASLA)) == 18 and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
+HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for sr in WARIANTY[4]['serie4']]
+assert len(set(HASLA)) == len(HASLA) and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
 r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
 r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
-TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
+TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
 assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036'} and 'KSIĘG' not in TXT.upper(), TXT
 
-ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
+ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('N') for sr in S4 for u in sr[2]} | (set(OTWF[:3]) if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
 FOTO = {n: g.warm(g.src(n), True) for n in ZDJ}                          # ten sam preset dla przed i po
 r.BG['15'] = r.BG['16'] = g.dark_bg(W, H, '43')                          # tło plansz danych i CTA: rozmyta kuchnia
@@ -80,9 +99,8 @@ def wieczor(im):
     ciemne = a * np.array([0.60, 0.47, 0.36]) * win[..., None]
     m = np.asarray(Image.fromarray((np.clip((lum - 0.72) / 0.2, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(14)), float)[..., None] / 255
     return Image.fromarray((np.clip(ciemne + m * a * np.array([1.0, 0.86, 0.62]) * 0.75, 0, 1) * 255).astype(np.uint8))
-for sr in SERIE:
-    for n in sr[1:4]:
-        if n.endswith('N'): FOTO[n] = wieczor(FOTO[n[:-1]])
+for n in [n for sr in SERIE for n in sr[1:4]] + [u[0] for sr in S4 for u in sr[2]]:
+    if n.endswith('N'): FOTO[n] = wieczor(FOTO[n[:-1]])
 SCRIM = r.SCRIM.crop((0, 0, W, PH))
 
 def pic(n, cx, z=1.0):
@@ -236,6 +254,26 @@ def t_roleta(A, B, u):
     d.rectangle((0, 0, W, h), fill=(28, 24, 22))
     for y in range(h - 60, 0, -60): d.line((0, y, W, y), fill=(52, 46, 42), width=3)
     d.rectangle((0, h - 16, W, h), fill=ZOLTY); d.ellipse((W / 2 - 18, h - 4, W / 2 + 18, h + 32), fill=ZOLTY, outline=g.BLACK, width=4); return out
+# --- wariant 4: zmiana stylu i wanna -> prysznic ---
+def _walek(d, y):
+    """Wałek malarski: żółty walec na szerokość kadru, pod nim pałąk i rączka."""
+    pts = [(W - 44, y), (W - 16, y), (W - 16, y + 104), (W / 2, y + 104), (W / 2, y + 170)]
+    d.line(pts, fill=g.BLACK + (255,), width=22, joint='curve'); d.line(pts, fill=(200, 200, 200, 255), width=10, joint='curve')
+    d.rounded_rectangle((W / 2 - 24, y + 160, W / 2 + 24, y + 330), 22, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=5)
+    d.rounded_rectangle((40, y - 46, W - 40, y + 46), 46, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=6)
+
+def t_walek(A, B, u):
+    """Wałek malarski zjeżdża z góry na dół i „maluje” nowy styl – nad wałkiem jest już następne ujęcie."""
+    y = round(50 + (PH + 10) * ease(u)); out = A(); out.paste(B().crop((0, 0, W, max(1, min(PH, y)))), (0, 0))
+    _walek(ImageDraw.Draw(out), y); return out
+
+WODA = (120, 205, 240)
+def t_fala(A, B, u):
+    """Fala: woda podnosi się od dołu falującą krawędzią i zostawia za sobą następne ujęcie."""
+    yl = (PH + 200) * (1 - ease(u)) - 120 + 26 * np.sin(np.arange(W) / 57 + 12 * u)
+    dd = np.arange(PH)[:, None] - yl[None, :]            # > 0 = pod lustrem wody
+    out = Image.composite(B(), A(), Image.fromarray((np.clip(dd / 6, 0, 1) * 255).astype(np.uint8)))
+    out.paste(_kolor(WODA), (0, 0), Image.fromarray((np.clip(1 - np.abs(dd - 30) / 34, 0, 1) * 200).astype(np.uint8))); return out
 TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
 
 # ---------- hooki wzrokowe (na klatce, współrzędne kadru 1080×1920; lt = czas w parze, u = postęp przejścia, lp = czas od początku PO) ----------
@@ -429,8 +467,22 @@ def h_roleta(img, lt, u, lp):
         d.line((W / 2, Y0, x, Y0 + dl), fill=g.BLACK + (255,), width=12); d.line((W / 2, Y0, x, Y0 + dl), fill=ZOLTY + (255,), width=6)
         d.ellipse((x - 26, Y0 + dl - 6, x + 26, Y0 + dl + 46), fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=5)
     _warstwa(img, dr)
+# --- wariant 4 ---
+def h_walek(img, lt, u, lp):
+    """Wałek malarski czeka u góry kadru i podskakuje – zaraz przemaluje wnętrze."""
+    if u <= 0: _warstwa(img, lambda d: _walek(d, Y0 + 50 - round(22 * abs(math.sin(math.pi * lt * 3)))))
+
+def h_fala(img, lt, u, lp):
+    """Krople wody spadają przez kadr – zaraz podniesie się fala."""
+    if u > 0: return
+    def dr(d):
+        for i, x in enumerate((W / 2 - 230, W / 2, W / 2 + 230)):
+            p = (lt * 1.6 + i * 0.37) % 1; y = Y0 + 90 + PH * 0.6 * p * p; a = round(255 * min(1, 4 * (1 - p)))
+            for k, kol in ((1.18, g.BLACK + (a // 2,)), (1, WODA + (a,))):
+                d.polygon([(x, y - 62 * k), (x + 30 * k, y), (x - 30 * k, y)], fill=kol); d.ellipse((x - 32 * k, y - 22 * k, x + 32 * k, y + 42 * k), fill=kol)
+    _warstwa(img, dr)
 HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
-assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9]))
+assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9])) and all(x[0] in TR for sr in S4 for x in sr[3])
 
 # ---------- podpisy: nazwa pomieszczenia, duże PRZED / PO, pod PO „propozycja aranżacji · wizualizacja”, nad panelem hasło ----------
 PANEL = (60, 1250, 960, 1510)
@@ -528,10 +580,29 @@ def seria(k):
         haslo(img, has, ease(2 * u1 - 1)); return img
     return at, dur
 
+def seria_n(k):
+    """Wariant 4: PRZED 1 s -> PO -> PO … (każde PO 1,5 s i własna etykieta); hasło wchodzi z pierwszym PO i zostaje do końca serii."""
+    nazwa, has, uj, prz = S4[k]; st, t0 = [], T_PRZED                 # st: początki przejść
+    for _, T in prz: st.append(t0); t0 += T + T_DZIEN
+    dur = t0
+    def at(lt, _):
+        z = 1 + 0.05 * lt / dur
+        F = [lambda m=1, f=f, c=c: pic(f, c, z * m) for f, c, _ in uj]
+        U = [min(1, max(0, (lt - s) / T)) for s, (_, T) in zip(st, prz)]
+        j = max([i for i, u in enumerate(U) if u > 0], default=0)      # ostatnie rozpoczęte przejście
+        img = klatka(F[j]() if U[j] <= 0 else F[j + 1]() if U[j] >= 1 else TR[prz[j][0]](F[j], F[j + 1], U[j]))
+        for i, (s, (kind, T)) in enumerate(zip(st, prz)):               # hook: od 0,8 s przed swoim przejściem do początku następnego
+            if (i == 0 or lt - s + T_PRZED >= 0.2) and (i + 1 == len(prz) or U[i + 1] <= 0): HOOK[kind](img, lt - s + T_PRZED, U[i], lt - s - T)
+        g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,)); i = j + (U[j] >= 0.5); a = abs(2 * U[j] - 1)
+        if i == 0: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, a)
+        else: podpis(img, nazwa, uj[i][2], ZOLTY, WIZ, a)
+        haslo(img, has, ease(2 * U[0] - 1)); return img
+    return at, dur
+
 def otw_pasy(lt, dur):
     """Otwarcie 3 i okładka: kuchnia w trzech pasach – PRZED | DZIEŃ | WIECZÓR – z kołyszącymi się żółtymi liniami podziału."""
     x1, x2 = (round(W * k / 3 + 26 * math.sin(2 * math.pi * lt / 1.2 + k)) for k in (1, 2))
-    reg = pic('57', 0.42); reg.paste(pic('44', 0.42).crop((0, 0, x2, PH)), (0, 0)); reg.paste(pic('43', 0.42).crop((0, 0, x1, PH)), (0, 0))
+    fp, fd, fn, c = OTWF; reg = pic(fn, c); reg.paste(pic(fd, c).crop((0, 0, x2, PH)), (0, 0)); reg.paste(pic(fp, c).crop((0, 0, x1, PH)), (0, 0))
     d = ImageDraw.Draw(reg)
     for x in (x1, x2): d.rectangle((x - 7, 0, x + 6, PH), fill=g.BLACK); d.rectangle((x - 4, 0, x + 3, PH), fill=ZOLTY)
     img = klatka(reg); f = r.CIEZKI(36)
@@ -544,7 +615,7 @@ def otw_pasy(lt, dur):
 SCN, t = [], 0
 # flagi: nowa z każdym nowym zdjęciem. Wariant 1: otwarcie pokazuje dwa (kuchnia przed i po), potem salon i pokój; wariant 2: sześć migawek otwarcia
 FLAGI_T = [0, 0.4] if WAR == 1 else [i * T_OTW / 6 for i in range(6)] if WAR == 2 else [0, 0.3, 0.6, T_OTW, T_OTW + 1.0, T_OTW + 3.0]   # 3: trzy pasy otwarcia + salon przed/dzień/wieczór
-for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
+for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
     SCN.append((t, dur, fn))
     if WAR == 1 and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
     t += dur
@@ -554,8 +625,8 @@ assert len(FLAGI_T) == 6
 
 # ---------- hook dźwiękowy: dzwoneczek na pierwszej klatce każdej serii (nie na przejściach wewnątrz serii ani na planszach) ----------
 SR = 48000
-DZWONKI_T = [x[0] for x in SCN[1:1 + len(SERIE)]] if V.get('dzwonki') else []      # czasy z tej samej osi czasu co obraz
-assert len(DZWONKI_T) == (len(SERIE) if V.get('dzwonki') else 0)
+DZWONKI_T = [x[0] for x in SCN[1:1 + len(NAZWY)]] if V.get('dzwonki') else []      # czasy z tej samej osi czasu co obraz
+assert len(DZWONKI_T) == (len(NAZWY) if V.get('dzwonki') else 0)
 
 def dzwonek(f0, dl=1.6):
     """Miękki dzwoneczek stereo (szczyt = 1): podstawa + nieharmoniczne alikwoty dzwonka, atak 5 ms, wykładnicze wybrzmienie ok. 1 s,
@@ -598,13 +669,13 @@ def frame_at(t, flagi=None):
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); plik = V['plik']
-    r.styl1(otw_pasy(0, 1) if WAR == 3 else podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    r.styl1(otw_pasy(0, 1) if WAR >= 3 else podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:
         if os.environ.get('REMIKS'): os.replace(f'{g.OUT}/rolka-ostroda-{plik}.mp4', f'{g.OUT}/_niemy.mp4')   # tylko nowy miks audio, obraz bez zmian
         else:
-            g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n); assert KAPS == {sr[0] for sr in SERIE}, f'„{STAN}” nie na każdym PRZED: {KAPS}'
+            g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n); assert KAPS == set(NAZWY), f'„{STAN}” nie na każdym PRZED: {KAPS}'
         print('muzyka: %.1f LUFS, true peak %.1f dBTP' % (miks_dzwonki if DZWONKI_T else r.miks)(f'{g.OUT}/_niemy.mp4', f'{g.OUT}/rolka-ostroda-{plik}.mp4')); os.remove(f'{g.OUT}/_niemy.mp4')
     print(f'wariant {WAR}: {TOTAL:.1f} s, {n} klatek; początki scen: {[round(x[0], 2) for x in SCN]}; flagi: {[round(x, 2) for x in FLAGI_T]}; '
           f'najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})' + (f'; tabletka {TAB} ({ALFA:.0%}): do średniego tła bez obrysu {TLO_SR[0]:.2f}:1 ({TLO_SR[1]!r})' if TLO_SR[0] < 99 else ''))

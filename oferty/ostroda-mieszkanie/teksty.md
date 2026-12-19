@@ -265,3 +265,77 @@ Oprawa jak w poprzednich rolkach. Środkowy panel jaśniejszy (tabletka B – kr
 9. CTA „ZAPRASZAMY DO OSTRÓDY” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
 
 Muzyka: „Calm Meditation” (atlasaudio, ID 630762), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „JEDNO MIESZKANIE, WIELE POMYSŁÓW” (nr 4) – `rolka-ostroda-przed-po-4.mp4`
+
+Przed i po z nowymi wizualizacjami: salon w dwóch stylach i wieczorem, łazienka w trzech wersjach, sypialnia i pokój w dzień i wieczorem. Kuchnia i spiżarnia mają ujęcia z rolki nr 3. Wszystkie ujęcia „po” to wizualizacje (propozycja aranżacji). Wersje łazienki z prysznicem to propozycja – obecnie w łazience jest wanna.
+
+## Facebook
+
+JEDNO MIESZKANIE, WIELE POMYSŁÓW – przed i po w Ostródzie
+
+Szanowni Państwo, najpierw pokazujemy stan bieżący każdego pomieszczenia, a zaraz po nim kilka propozycji aranżacji. Ujęcia „po” to wizualizacje. Nie pokazują obecnego wyposażenia – pokazują, jak różnie można urządzić tę samą przestrzeń.
+
+Co zobaczą Państwo w rolce:
+– salon z kominkiem: aranżacja dzienna, ta sama przestrzeń w innym stylu i wersja wieczorna,
+– łazienka: wersja z wanną, wersja z prysznicem i wersja ciemna,
+– sypialnia i pokój: w dzień i wieczorem,
+– kuchnia oraz spiżarnia na poddaszu: w dzień i wieczorem.
+
+Ważne: obecnie w łazience jest wanna. Wersje z prysznicem to wyłącznie propozycja aranżacji – pomysł do rozważenia, nie stan bieżący.
+
+Mieszkanie jest odnowione i odświeżone, a kolory, oświetlenie i styl wybierają Państwo.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Która wersja jest Państwu najbliższa? Zapraszamy do kontaktu:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#Ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #salonzkominkiem #łazienka #wannaczyprysznic #Mazury #Metrohouse
+
+## Instagram
+
+Jedno mieszkanie, wiele pomysłów ✨ Przed i po
+
+Najpierw stan bieżący, potem propozycje aranżacji:
+🛋️ salon z kominkiem – w dzień, w innym stylu i wieczorem
+🚿 łazienka – z wanną, z prysznicem, w ciemnej wersji
+🛏️ sypialnia i pokój – w dzień i wieczorem
+🍽️ kuchnia i spiżarnia – w dzień i wieczorem
+
+Wszystkie ujęcia „po” to wizualizacje – pomysły, nie obecne wyposażenie. Obecnie w łazience jest wanna; wersje z prysznicem to tylko propozycja.
+
+Wanna czy prysznic? Jasno czy ciemno? Decyzja należy do Państwa.
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #salonzkominkiem #wannaczyprysznic #mazury #metrohouse
+
+## TikTok (krótko)
+
+Jedno mieszkanie w Ostródzie, wiele pomysłów: stan bieżący i propozycje aranżacji. Ujęcia „po” to wizualizacje; w łazience obecnie jest wanna, prysznic to propozycja. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #wannaczyprysznic #metrohouse
+
+## Napisy na rolce nr 4 (kontrola)
+
+Oprawa i panel jak w rolce nr 3 (tabletka B). PRZED 1 s z kapsułą „NAZWA / PRZED / stan bieżący”, każde PO 1,5 s z własną etykietą i podpisem „propozycja aranżacji · wizualizacja”; jedno hasło na serię; dzwoneczek na początku każdej serii.
+
+1. Otwarcie (salon w trzech pasach PRZED | DZIEŃ | WIECZÓR): OSTRÓDA · 3 POKOJE + KUCHNIA · JEDNO MIESZKANIE, WIELE POMYSŁÓW · Przed i po · propozycja aranżacji · wizualizacja
+2. SALON – „Jeden salon, różne style”: PRZED → PO · DZIEŃ (błysk ze stemplem „PO”) → PO · INNY STYL (wałek malarski) → PO · WIECZÓR (księżyc płynący przez kadr)
+3. ŁAZIENKA – „Wanna czy prysznic? Państwa decyzja”: PRZED → PO · Z WANNĄ (szachownica kafli) → PO · Z PRYSZNICEM (krople i fala wody) → PO · CIEMNA WERSJA (wyłącznik światła z żarówką)
+4. SYPIALNIA – „Spokojna sypialnia, dzień i wieczór”: PRZED → PO · DZIEŃ (koło ze środka) → PO · WIECZÓR (zegar)
+5. KUCHNIA – „Kuchnia w Państwa kolorach”: PRZED → PO · DZIEŃ (suwak) → PO · WIECZÓR (zmierzch, słońce zamienia się w księżyc)
+6. SPIŻARNIA – „Spiżarnia według Państwa pomysłu”: PRZED → PO · DZIEŃ (przeostrzenie z ramką wizjera) → PO · WIECZÓR (gwiazdy; ujęcie wieczorne zrobione programowo z dziennego)
+7. POKÓJ – „Ten sam pokój, inny nastrój”: PRZED → PO · DZIEŃ (kostka 3D) → PO · WIECZÓR (roleta ze sznurkiem)
+8. NAJWAŻNIEJSZE DANE – jak w rolce nr 1.
+9. CTA „ZAPRASZAMY DO KONTAKTU” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+Kuchnię i spiżarnię można pominąć jedną zmianą w skrypcie (`POMIN`). Muzyka: „Calm Meditation” (atlasaudio, ID 635573), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
