@@ -641,7 +641,7 @@ def dzwonek(f0, dl=1.6):
 
 def miks_dzwonki(wideo, mp4, pod=14.0):
     """Muzyka jak w r.miks (ten sam fragment, fade-in 0,5 s, fade-out 1,5 s, −16 LUFS) + dzwonki `pod` dB pod szczytem muzyki
-    w sekundzie po starcie dzwonka, bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
+    w sekundzie po starcie dzwonka (nie ciszej niż −26 dBFS), bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
     fady = f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.5:.3f}:d=1.5'; surowe = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(r.MUZ_START), '-t', f'{TOTAL:.3f}', '-i', r.MUZYKA, '-af', fady, *surowe, '-'],
                          capture_output=True, check=True).stdout
@@ -651,7 +651,7 @@ def miks_dzwonki(wideo, mp4, pod=14.0):
     m *= 10 ** ((-16 - glosnosc(m)[0]) / 20); mix = m.copy(); rap = []
     for i, t0 in enumerate(DZWONKI_T):
         a = max(0, int((t0 - 0.05) * SR)); dz = dzwonek(1568 * (1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2)[i % 6])[:len(m) - a]   # pentatonika od G6 w górę
-        sm = np.abs(m[a:a + SR]).max(); dz *= sm * 10 ** (-pod / 20); mix[a:a + len(dz)] += dz
+        sm = np.abs(m[a:a + SR]).max(); dz *= max(sm * 10 ** (-pod / 20), 10 ** (-26 / 20)); mix[a:a + len(dz)] += dz   # podłoga −26 dBFS: dzwonek słyszalny także na cichym fragmencie muzyki
         db = lambda v: 20 * math.log10(max(v, 1e-9)); rms = lambda x: np.sqrt((x ** 2).mean())
         rap.append((t0, a / SR, db(np.abs(dz).max()), db(sm), db(rms(m[a:a + SR // 2])), db(rms(mix[a:a + SR // 2])), db(np.abs(mix[a:a + SR]).max())))
     mix *= 10 ** ((-16 - glosnosc(mix)[0]) / 20); mix.astype(np.float32).tofile(tmp)
