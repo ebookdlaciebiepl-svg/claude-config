@@ -12,6 +12,8 @@ Gdy Maciej pisze „zrób rolkę / karuzelę jak zwykle”, użyj tych plików.
 | `przyklad_rolka_kosciuszki.py` | Przykład rolki z plakietkami ZDJĘCIE OBECNE / WIZUALIZACJA (wirtualne umeblowanie), podpisem „Propozycja aranżacji · wizualizacja” na PO i rzutami. |
 | `przyklad_karuzela_kosciuszki.py` | Przykład karuzeli 4:5 (1080×1350) na Instagram/Facebook. |
 
+**Remont bez stresu Wrocław (RBS):** rolka przed/po + dzień/wieczór (Node + Playwright + ffmpeg) – zobacz [`remont-bez-stresu/rolka-przed-po/README.md`](remont-bez-stresu/rolka-przed-po/README.md).
+
 ## Użycie
 ```bash
 cd szablony

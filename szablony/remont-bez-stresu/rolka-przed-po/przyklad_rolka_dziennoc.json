@@ -1,0 +1,218 @@
+{
+ "out": "work/rolka.mp4",
+ "cover": "work/rolka_okladka.png",
+ "coverAt": 1.5,
+ "sheet": "work/rolka_klatki_kontrolne.png",
+ "imgDir": "zdjecia",
+ "music": {
+  "file": "muzyka/UTWOR_Z_MIXKIT.mp3",
+  "title": "TYTUŁ UTWORU (Mixkit)",
+  "start": 6,
+  "volume": 0.25,
+  "fadeIn": 0.5,
+  "fadeOut": 1.5
+ },
+ "hook": {
+  "dur": 2.8,
+  "panels": [
+   {
+    "img": "kuchnia_przed.jpg",
+    "label": "PRZED",
+    "pos": "38% 50%"
+   },
+   {
+    "img": "kuchnia_po_dzien.jpg",
+    "label": "DZIEŃ",
+    "pos": "55% 50%"
+   },
+   {
+    "img": "kuchnia_po_wieczor.jpg",
+    "label": "WIECZÓR",
+    "pos": "60% 50%"
+   }
+  ],
+  "kicker": "3 POKOJE + KUCHNIA",
+  "title": "DZIEŃ CZY WIECZÓR? PRZED I PO",
+  "sub": "Propozycja aranżacji · wizualizacja"
+ },
+ "roomDur": 5.1,
+ "sub": "propozycja aranżacji · wizualizacja",
+ "rooms": [
+  {
+   "name": "SALON",
+   "tagline": "Z kominkiem o każdej porze",
+   "przed": "salon_przed.jpg",
+   "po": "salon_po_dzien.jpg",
+   "noc": null,
+   "pos": {
+    "przed": "33% 50%",
+    "po": "50% 50%"
+   },
+   "fx": "wipeX",
+   "tool": "hammer",
+   "glow": [
+    [
+     50,
+     52
+    ],
+    [
+     78,
+     12
+    ]
+   ],
+   "accent": "chime2",
+   "pitch": 1.0
+  },
+  {
+   "name": "ŁAZIENKA",
+   "tagline": "Jasna czy ciemna? Państwa wybór",
+   "przed": "lazienka_przed.jpg",
+   "po": "lazienka_po_dzien.jpg",
+   "noc": "lazienka_po_wieczor.jpg",
+   "pos": {
+    "przed": "40% 50%",
+    "po": "50% 50%",
+    "noc": "45% 50%"
+   },
+   "fx": "circle",
+   "tool": "tiles",
+   "glow": [
+    [
+     40,
+     25
+    ],
+    [
+     80,
+     50
+    ]
+   ],
+   "accent": "drop",
+   "pitch": 1.05
+  },
+  {
+   "name": "SYPIALNIA",
+   "tagline": "Gra światłem, dwa nastroje",
+   "przed": "sypialnia_przed.jpg",
+   "po": "sypialnia_po_dzien.jpg",
+   "noc": "sypialnia_po_wieczor.jpg",
+   "pos": {
+    "przed": "40% 50%",
+    "po": "45% 50%",
+    "noc": "45% 50%"
+   },
+   "fx": "flash",
+   "tool": "brush",
+   "glow": [
+    [
+     50,
+     12
+    ],
+    [
+     72,
+     45
+    ]
+   ],
+   "accent": "glass",
+   "pitch": 0.95
+  },
+  {
+   "name": "KUCHNIA",
+   "tagline": "Kolory dobierają Państwo sami",
+   "przed": "kuchnia_przed.jpg",
+   "po": "kuchnia_po_dzien.jpg",
+   "noc": "kuchnia_po_wieczor.jpg",
+   "pos": {
+    "przed": "38% 50%",
+    "po": "45% 50%",
+    "noc": "55% 50%"
+   },
+   "fx": "wipeY",
+   "tool": "ruler",
+   "glow": [
+    [
+     50,
+     45
+    ],
+    [
+     70,
+     8
+    ]
+   ],
+   "accent": "ding",
+   "pitch": 1.1
+  },
+  {
+   "name": "SPIŻARNIA",
+   "tagline": "Poddasze gotowe na Państwa pomysł",
+   "przed": "spizarnia_przed.jpg",
+   "po": "spizarnia_po_dzien.jpg",
+   "noc": null,
+   "pos": {
+    "przed": "45% 50%",
+    "po": "42% 50%"
+   },
+   "fx": "circle",
+   "circleAt": [
+    50,
+    22
+   ],
+   "tool": "hammer",
+   "glow": [
+    [
+     30,
+     40
+    ],
+    [
+     55,
+     60
+    ]
+   ],
+   "stars": [
+    50,
+    18
+   ],
+   "accent": "pluck",
+   "pitch": 0.9
+  },
+  {
+   "name": "POKÓJ",
+   "tagline": "Ustawna przestrzeń, Państwa styl",
+   "przed": "pokoj_przed.jpg",
+   "po": "pokoj_po_dzien.jpg",
+   "noc": "pokoj_po_wieczor.jpg",
+   "pos": {
+    "przed": "45% 50%",
+    "po": "45% 50%",
+    "noc": "40% 50%"
+   },
+   "fx": "wipeXr",
+   "tool": "brush",
+   "glow": [
+    [
+     45,
+     8
+    ],
+    [
+     60,
+     70
+    ]
+   ],
+   "accent": "marimba",
+   "pitch": 1.0
+  }
+ ],
+ "logo": "../../../assets/logo/remont-bez-stresu/rbs-logo-okragle.png",
+ "qr": "qr-whatsapp.png",
+ "qrExpect": "https://wa.me/48724996576",
+ "end": {
+  "dur": 4.0,
+  "title": "BEZPŁATNA WYCENA",
+  "cta": "NAPISZ „**WYCENA**”",
+  "phone": "724 996 576",
+  "email": "remont.bez.stresu.wroclaw@gmail.com",
+  "qrCaption": "Zeskanuj – WhatsApp"
+ },
+ "sfxNote": "Każda rolka: przypisz inne rooms[].accent (chime2, drop, glass, ding, pluck, marimba, kalimba, vibes) i inne rooms[].pitch; whoosh nie istnieje.",
+ "logoEnd": "../../../assets/logo/remont-bez-stresu/rbs-logo-poziome.png",
+ "subPrzed": "zdjęcie obecne"
+}
