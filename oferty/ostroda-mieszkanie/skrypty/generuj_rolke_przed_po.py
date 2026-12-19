@@ -57,6 +57,7 @@ WARIANTY = {
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE = V['pary'], V['otw'], V.get('serie', [])
 TAB = os.environ.get('TABLETKA', 'B' if WAR == 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
+STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
 NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
@@ -454,11 +455,13 @@ def tekst(img, xy, s, f, fill, anchor, ck):
         c = kontr(g._L(np.asarray(img.convert('RGB').crop((x0, y0, x0 + size[0], y0 + size[1])))[ring]).max())
         assert c >= 4.5, f'za niski kontrast {c:.2f}:1 dla {s!r}'
         if c < g.WORST[0]: g.WORST[:] = [c, s]
+KAPS = set()          # pomieszczenia, których PRZED dostało w pełnym kryciu wiersz „stan bieżący” – kontrola po renderze
 def podpis(img, nad, tyt, kol, linia, a=1.0, skala=1.0):
     def dr(tg, ck):
         if nad: tekst(tg, (510, 1296), nad, r.CIEZKI(34), g.WHITE + (255,), 'mm', ck)
         tekst(tg, (510, 1390), tyt, g.fit(tyt, lambda s: r.WASKI(round(s * skala)), 130, 820), kol + (255,), 'mm', ck)
         if linia: tekst(tg, (510, 1472), linia, g.fit(linia, g.SANSB, 38, 820), g.LIGHT + (255,), 'mm', ck)
+        if ck and linia == STAN: KAPS.add(nad)
     g.faded(img, a, dr)
 
 def haslo(img, s, a):
@@ -519,7 +522,7 @@ def seria(k):
         lt2 = lp1 - T_DZIEN + T_PRZED                                   # czas hooka 2 liczony tak, by przejście zaczynało się w T_PRZED
         if lt2 >= 0.2: HOOK[tr2](img, lt2, u2, lp2)
         g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,))
-        if u1 < 0.5: podpis(img, nazwa, 'PRZED', g.WHITE, '', 1 - 2 * u1)
+        if u1 < 0.5: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, 1 - 2 * u1)
         elif u2 < 0.5: podpis(img, nazwa, E_DZIEN, ZOLTY, WIZ, 2 * u1 - 1 if u1 < 1 else 1 - 2 * u2)
         else: podpis(img, nazwa, E_NOC, ZOLTY, WIZ, 2 * u2 - 1)
         haslo(img, has, ease(2 * u1 - 1)); return img
@@ -532,7 +535,10 @@ def otw_pasy(lt, dur):
     d = ImageDraw.Draw(reg)
     for x in (x1, x2): d.rectangle((x - 7, 0, x + 6, PH), fill=g.BLACK); d.rectangle((x - 4, 0, x + 3, PH), fill=ZOLTY)
     img = klatka(reg); f = r.CIEZKI(36)
-    for s, xa, xb, kind in (('PRZED', 0, x1, 'real'), ('DZIEŃ', x1, x2, 'ai'), ('WIECZÓR', x2, W, 'ai')): g.pill(img, (xa + xb - _pill_w(s, f)) // 2, 460, s, f, kind)
+    for s, xa, xb, kind in (('DZIEŃ', x1, x2, 'ai'), ('WIECZÓR', x2, W, 'ai')): g.pill(img, (xa + xb - _pill_w(s, f)) // 2, 460, s, f, kind)
+    f2 = g.SANSB(26); w = max(_pill_w('PRZED', f), _pill_w(STAN, f2)); xc = x1 // 2    # pas PRZED: jedna kapsuła z dwoma wierszami
+    g.panel(img, (xc - w // 2, 460, xc + w // 2, 566), 0.86, 32, g.LIGHT + (255,))
+    g.text(img, (xc, 494), 'PRZED', f, g.WHITE, 'mm'); g.text(img, (xc, 538), STAN, f2, g.LIGHT, 'mm')
     g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,)); podpis(img, NAD, OTW[0], ZOLTY, OTW[1]); return img
 
 SCN, t = [], 0
@@ -597,7 +603,8 @@ if __name__ == '__main__':
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:
         if os.environ.get('REMIKS'): os.replace(f'{g.OUT}/rolka-ostroda-{plik}.mp4', f'{g.OUT}/_niemy.mp4')   # tylko nowy miks audio, obraz bez zmian
-        else: g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n)
+        else:
+            g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n); assert KAPS == {sr[0] for sr in SERIE}, f'„{STAN}” nie na każdym PRZED: {KAPS}'
         print('muzyka: %.1f LUFS, true peak %.1f dBTP' % (miks_dzwonki if DZWONKI_T else r.miks)(f'{g.OUT}/_niemy.mp4', f'{g.OUT}/rolka-ostroda-{plik}.mp4')); os.remove(f'{g.OUT}/_niemy.mp4')
     print(f'wariant {WAR}: {TOTAL:.1f} s, {n} klatek; początki scen: {[round(x[0], 2) for x in SCN]}; flagi: {[round(x, 2) for x in FLAGI_T]}; '
           f'najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})' + (f'; tabletka {TAB} ({ALFA:.0%}): do średniego tła bez obrysu {TLO_SR[0]:.2f}:1 ({TLO_SR[1]!r})' if TLO_SR[0] < 99 else ''))

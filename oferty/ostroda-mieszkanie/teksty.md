@@ -252,7 +252,7 @@ Dzień czy wieczór? Mieszkanie w Ostródzie: przed, po w dzień i po wieczorem.
 
 ## Napisy na rolce nr 3 (kontrola)
 
-Oprawa jak w poprzednich rolkach. Środkowy panel jaśniejszy (tabletka B – krycie 45 %), napisy z cieniem i obrysem. Etykiety: PRZED → PO · DZIEŃ → PO · WIECZÓR; pod „PO” zawsze „propozycja aranżacji · wizualizacja”; jedno hasło na serię.
+Oprawa jak w poprzednich rolkach. Środkowy panel jaśniejszy (tabletka B – krycie 45 %), napisy z cieniem i obrysem. Etykiety: PRZED (pod spodem w tej samej kapsule „stan bieżący”) → PO · DZIEŃ → PO · WIECZÓR; pod „PO” zawsze „propozycja aranżacji · wizualizacja”; jedno hasło na serię.
 
 1. Otwarcie (kuchnia w trzech pasach PRZED | DZIEŃ | WIECZÓR): OSTRÓDA · 3 POKOJE + KUCHNIA · DZIEŃ CZY WIECZÓR? PRZED I PO · Propozycja aranżacji · wizualizacja
 2. SALON – „Z kominkiem o każdej porze” (błysk ze stemplem „PO” → księżyc płynący przez kadr)
