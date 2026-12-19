@@ -1,13 +1,15 @@
 # Rolki „PRZED → PO” – mieszkanie w Ostródzie, ul. 11 Listopada 13A/1: kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia.
 # Trzy warianty (zmienna środowiskowa WARIANT=1|2|3): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”),
 # 3 „Dzień czy wieczór?” – serie po trzy zdjęcia: PRZED 1 s -> DZIEŃ 1,5 s -> WIECZÓR 1,5 s (12 różnych przejść w jednej rolce).
+# Wariant 3 ma też delikatny syntetyczny dzwoneczek na początku każdej serii (własny, bez zewnętrznych plików); REMIKS=1 = tylko nowy
+# miks audio do gotowego mp4 w OUT_DIR (obraz kopiowany bez renderowania).
 # TABLETKA=A|B|C (krycie czarnego tła środkowego panelu 60 / 45 / 30 %; domyślnie B w wariancie 3, w wariantach 1–2 pełne 86 %).
 # Każda para: PRZED 1 s -> przejście -> PO 3 s; każda z 12 zmian (6 + 6) ma inne przejście i inny hook wzrokowy.
 # Zdjęcia „po” to wirtualna aranżacja – pod dużym „PO” zawsze podpis „propozycja aranżacji · wizualizacja”; nad nim jedno hasło korzyści.
 # Oprawa, plansze (dane, CTA, końcowa), dolny pasek i miks muzyki: generuj_rolke.py (import, bez kopiowania).
 # Użycie: [WARIANT=2] [TABLETKA=B] python3 -I generuj_rolke_przed_po.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
 #   FOTO_DIR: 43..60.webp (pary od zleceniodawcy) oraz agent.jpg (portret agenta, kwadrat) – poza repo.
-import glob, math, os, re, sys
+import glob, math, os, re, subprocess, sys
 KAT = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [KAT, os.path.join(KAT, '../../murarska/kampania/skrypty')]
 import generuj_kampanie as g
@@ -45,7 +47,7 @@ WARIANTY = {
     # Seria: (nazwa, przed, dzień, wieczór, środki kadrów ×3, przejście przed->dzień, czas, przejście dzień->wieczór, czas, hasło na dzień i wieczór)
     # „46N” / „53N” = wersja wieczorna zrobiona programowo z ujęcia dziennego (nie ma jeszcze osobnych zdjęć od zleceniodawcy)
     3: dict(plik='dzien-noc', otw=('DZIEŃ CZY WIECZÓR? PRZED I PO', 'Propozycja aranżacji · wizualizacja'), cta='ZAPRASZAMY DO OSTRÓDY',
-            muz=('atlasaudio-calm-meditation-630762.mp3', 10.0), pary=[],
+            muz=('atlasaudio-calm-meditation-630762.mp3', 10.0), pary=[], dzwonki=True,
             serie=[('SALON', '45', '46', '46N', 0.42, 0.42, 0.50, 'blysk', 0.5, 'ksiezyc', 0.8, 'Z kominkiem o każdej porze'),
                    ('ŁAZIENKA', '52', '51', '55', 0.50, 0.50, 0.50, 'szachownica', 0.8, 'swiatlo', 0.9, 'Jasna czy ciemna? Państwa wybór'),
                    ('SYPIALNIA', '49', '50', '59', 0.42, 0.42, 0.42, 'kolo', 0.6, 'zegar', 0.7, 'Gra światłem, dwa nastroje'),
@@ -544,6 +546,45 @@ TOTAL = r.TOTAL = t
 r.MUZYKA, r.MUZ_START = f'{g.REPO}/muzyka/biblioteka/{V["muz"][0]}', float(os.environ.get('MUZ_START', V['muz'][1]))
 assert len(FLAGI_T) == 6
 
+# ---------- hook dźwiękowy: dzwoneczek na pierwszej klatce każdej serii (nie na przejściach wewnątrz serii ani na planszach) ----------
+SR = 48000
+DZWONKI_T = [x[0] for x in SCN[1:1 + len(SERIE)]] if V.get('dzwonki') else []      # czasy z tej samej osi czasu co obraz
+assert len(DZWONKI_T) == (len(SERIE) if V.get('dzwonki') else 0)
+
+def dzwonek(f0, dl=1.6):
+    """Miękki dzwoneczek stereo (szczyt = 1): podstawa + nieharmoniczne alikwoty dzwonka, atak 5 ms, wykładnicze wybrzmienie ok. 1 s,
+    kanały lekko rozstrojone, kilka cichych odbić na krzyż jako pogłos."""
+    t = np.arange(int(dl * SR)) / SR; atak = np.minimum(1, t / 0.005); atak = 0.5 - 0.5 * np.cos(np.pi * atak)
+    kan = [sum(a * np.exp(-t / tau) * np.sin(2 * np.pi * f0 * k * (1 + roz) * t) for k, a, tau in ((1, 1, 0.34), (2.76, 0.4, 0.2), (5.4, 0.16, 0.11), (8.93, 0.06, 0.07))) * atak
+           for roz in (-0.0012, 0.0012)]
+    x = np.stack(kan, 1); y = x.copy()
+    for op, w in ((0.053, 0.24), (0.097, 0.15), (0.151, 0.09)):
+        n = int(op * SR); y[n:] += w * x[:-n, ::-1]
+    y *= np.minimum(1, (dl - t) / 0.2)[:, None]; return y / np.abs(y).max()
+
+def miks_dzwonki(wideo, mp4, pod=8.0):
+    """Muzyka jak w r.miks (ten sam fragment, fade-in 0,5 s, fade-out 1,5 s, −16 LUFS) + dzwonki `pod` dB pod szczytem muzyki
+    w sekundzie po starcie dzwonka, bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
+    fady = f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.5:.3f}:d=1.5'; surowe = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(r.MUZ_START), '-t', f'{TOTAL:.3f}', '-i', r.MUZYKA, '-af', fady, *surowe, '-'],
+                         capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); tmp = mp4 + '.f32'
+    def glosnosc(x):
+        x.astype(np.float32).tofile(tmp); return r.lufs([*surowe, '-i', tmp, '-af', 'ebur128=peak=true'])
+    m *= 10 ** ((-16 - glosnosc(m)[0]) / 20); mix = m.copy(); rap = []
+    for i, t0 in enumerate(DZWONKI_T):
+        a = max(0, int((t0 - 0.05) * SR)); dz = dzwonek(1568 * (1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2)[i % 6])[:len(m) - a]   # pentatonika od G6 w górę
+        sm = np.abs(m[a:a + SR]).max(); dz *= sm * 10 ** (-pod / 20); mix[a:a + len(dz)] += dz
+        db = lambda v: 20 * math.log10(max(v, 1e-9)); rms = lambda x: np.sqrt((x ** 2).mean())
+        rap.append((t0, a / SR, db(np.abs(dz).max()), db(sm), db(rms(m[a:a + SR // 2])), db(rms(mix[a:a + SR // 2])), db(np.abs(mix[a:a + SR]).max())))
+    mix *= 10 ** ((-16 - glosnosc(mix)[0]) / 20); mix.astype(np.float32).tofile(tmp)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wideo, *surowe, '-i', tmp, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-shortest', '-movflags', '+faststart', mp4], check=True); os.remove(tmp)
+    i, tp = r.lufs(['-i', mp4, '-map', '0:a', '-af', 'ebur128=peak=true']); assert abs(i + 16) < 0.7 and tp <= -1, (i, tp)
+    print('dzwonki (start serii s | start dźwięku s | szczyt dzwonka dBFS | szczyt muzyki 1 s dBFS | RMS 0,5 s muzyka -> miks dBFS | szczyt miksu dBFS):')
+    for x in rap: print('  %5.2f | %5.2f | %6.1f | %6.1f | %6.1f -> %6.1f | %6.1f' % x)
+    return i, tp
+
 def frame_at(t, flagi=None):
     g.BOXES.clear()
     s, dur, fn = next((x for x in SCN if t < x[0] + x[1]), SCN[-1])
@@ -555,7 +596,8 @@ if __name__ == '__main__':
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:
-        g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n)
-        print('muzyka: %.1f LUFS, true peak %.1f dBTP' % r.miks(f'{g.OUT}/_niemy.mp4', f'{g.OUT}/rolka-ostroda-{plik}.mp4')); os.remove(f'{g.OUT}/_niemy.mp4')
+        if os.environ.get('REMIKS'): os.replace(f'{g.OUT}/rolka-ostroda-{plik}.mp4', f'{g.OUT}/_niemy.mp4')   # tylko nowy miks audio, obraz bez zmian
+        else: g.encode(f'{g.OUT}/_niemy.mp4', frame_at, n)
+        print('muzyka: %.1f LUFS, true peak %.1f dBTP' % (miks_dzwonki if DZWONKI_T else r.miks)(f'{g.OUT}/_niemy.mp4', f'{g.OUT}/rolka-ostroda-{plik}.mp4')); os.remove(f'{g.OUT}/_niemy.mp4')
     print(f'wariant {WAR}: {TOTAL:.1f} s, {n} klatek; początki scen: {[round(x[0], 2) for x in SCN]}; flagi: {[round(x, 2) for x in FLAGI_T]}; '
           f'najniższy kontrast {g.WORST[0]:.2f}:1 ({g.WORST[1]!r})' + (f'; tabletka {TAB} ({ALFA:.0%}): do średniego tła bez obrysu {TLO_SR[0]:.2f}:1 ({TLO_SR[1]!r})' if TLO_SR[0] < 99 else ''))
