@@ -339,3 +339,77 @@ Oprawa i panel jak w rolce nr 3 (tabletka B). PRZED 1 s z kapsułą „NAZWA / P
 9. CTA „ZAPRASZAMY DO KONTAKTU” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
 
 Kuchnię i spiżarnię można pominąć jedną zmianą w skrypcie (`POMIN`). Muzyka: „Calm Meditation” (atlasaudio, ID 635573), biblioteka marki – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „TE SAME ŚCIANY, NOWE MOŻLIWOŚCI” (nr 5) – `rolka-ostroda-przed-po-5.mp4`
+
+Samo przed i po: każde pomieszczenie w dwóch ujęciach – stan bieżący i jedna propozycja aranżacji. Ujęcia „po” to wizualizacje, nie obecne wyposażenie. Kolejno: kuchnia, łazienka, salon, sypialnia, pokój.
+
+## Facebook
+
+TE SAME ŚCIANY, NOWE MOŻLIWOŚCI – mieszkanie w Ostródzie przed i po
+
+Szanowni Państwo, to mieszkanie jest odnowione i odświeżone. W rolce pokazujemy każde pomieszczenie dwa razy: najpierw stan bieżący, a potem jedną propozycję aranżacji – po to, by łatwiej było wyobrazić sobie tę przestrzeń po urządzeniu.
+
+Ujęcia „po” to wizualizacje. Nie przedstawiają obecnego wyposażenia ani stanu mieszkania – to pomysły, od których mogą Państwo zacząć własny projekt.
+
+W rolce:
+– kuchnia: jasne fronty i ciepłe drewno,
+– łazienka: spokojne kolory i ciepłe światło,
+– salon z kominkiem,
+– sypialnia,
+– pokój.
+
+Układ i ściany zostają te same. Kolory, oświetlenie i meble wybierają Państwo.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Zapraszamy na spotkanie i prezentację mieszkania:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#Ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #mieszkaniezkominkiem #3pokoje #Mazury #Metrohouse
+
+## Instagram
+
+Te same ściany, nowe możliwości ✨
+
+Pięć pomieszczeń, każde dwa razy:
+▫️ PRZED – stan bieżący
+▪️ PO – propozycja aranżacji
+
+🍽️ kuchnia · 🛁 łazienka · 🔥 salon z kominkiem · 🛏️ sypialnia · 🪟 pokój
+
+Ujęcia „po” to wizualizacje, nie obecne wyposażenie. Mieszkanie jest odnowione i odświeżone – kolory, światło i meble wybierają Państwo.
+
+Które pomieszczenie urządziliby Państwo jako pierwsze?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #mieszkaniezkominkiem #mazury #metrohouse
+
+## TikTok (krótko)
+
+Te same ściany, nowe możliwości. Mieszkanie w Ostródzie: stan bieżący i propozycja aranżacji każdego pomieszczenia. Ujęcia „po” to wizualizacje, nie obecne wyposażenie. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn).
+#ostróda #mieszkanienasprzedaż #przedipo #propozycjaaranżacji #wizualizacja #metrohouse
+
+## Napisy na rolce nr 5 (kontrola)
+
+Oprawa i panel jak w rolkach nr 3–4 (tabletka B). PRZED 1 s z kapsułą „NAZWA / PRZED / stan bieżący” → przejście → PO 3 s z kapsułą „NAZWA / PO / propozycja aranżacji · wizualizacja”; jedno hasło na pomieszczenie; dzwoneczek na początku każdej serii.
+
+1. Otwarcie i okładka (kuchnia w podzielonym kadrze z suwakiem, PRZED · stan bieżący | PO): OSTRÓDA · 3 POKOJE + KUCHNIA · TE SAME ŚCIANY, NOWE MOŻLIWOŚCI · Przed i po · propozycja aranżacji · wizualizacja
+2. KUCHNIA (43 → 84) – „Jasna kuchnia w Państwa stylu” (próbnik kolorów)
+3. ŁAZIENKA (82 → 81) – „Ciepłe światło, spokojne kolory” (lampa wisząca, plama ciepłego światła)
+4. SALON (45 → 80) – „Kominek w centrum salonu” (zachód słońca, słońce chowa się za horyzont)
+5. SYPIALNIA (49 → 75) – „Odnowiona, gotowa na Państwa kolory” (żaluzje ze smugą światła)
+6. POKÓJ (48 → 74) – „Dobra przestrzeń, wiele ustawień” (wjazd od dołu z zakładką „PO”)
+7. NAJWAŻNIEJSZE DANE – jak w rolce nr 1.
+8. CTA „ZAPRASZAMY NA SPOTKANIE” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+Muzyka: „Peaceful (Peaceful Music)” (andriig), inny fragment niż w rolce nr 1 – patrz `muzyka/LISTA-UTWOROW.md`.
