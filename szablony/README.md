@@ -26,5 +26,6 @@ Nową ofertę rób jako kopię przykładu: podmień nazwy zdjęć, teksty i dane
 - Domyślnie **rolka 9:16**; gdy Maciej prosi o **karuzelę** – format 4:5.
 - **Dane oferty tylko z opisu** – nie zgaduj ceny ani metrażu; brak ceny = nie wpisuj.
 - Zdjęcia wirtualnie umeblowane oznaczaj plakietką **WIZUALIZACJA**.
+- Podpis zdjęcia: stan obecny (pusty pokój, bez mebli, scena PRZED) zawsze „zdjęcie obecne”; „propozycja aranżacji · wizualizacja” tylko na wizualizacjach urządzonego wnętrza (scena PO) – podpis zmienia się razem z etykietą.
 - Korzyści dla klienta zawsze jako osobny slajd „Co zyskują Państwo”.
 - Kolory: czarny #140C0C, złoty #CEA852, jasnozłoty #F6DB8D, biały #F5F0E8; czcionki DejaVu Serif Bold / DejaVu Sans.

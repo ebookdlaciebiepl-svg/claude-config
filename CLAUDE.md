@@ -95,6 +95,7 @@ Układ planowany; katalogi będą tworzone w miarę dodawania zasobów.
   4. CTA (wezwanie do działania, np. kontakt lub wiadomość).
   5. Plansza końcowa: logo + baner kontaktowy.
 - Scenariusze rolek zapisuj w katalogu `scenariusze/` według tej struktury.
+- Podpisy zdjęć (decyzja Macieja Styczka): stan obecny (pusty pokój, bez mebli, przed remontem – scena PRZED) zawsze podpisujemy „zdjęcie obecne”; „propozycja aranżacji · wizualizacja” tylko na wizualizacjach urządzonego wnętrza (scena PO). Przy przejściu PRZED → PO podpis zmienia się razem z etykietą. Dotyczy wszystkich rolek i grafik obu marek.
 
 ## Muzyka
 
