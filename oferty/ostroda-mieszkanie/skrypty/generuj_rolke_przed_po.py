@@ -1,5 +1,5 @@
 # Rolki „PRZED → PO” – mieszkanie w Ostródzie, ul. 11 Listopada 13A/1: kuchnia, salon, pokój, sypialnia, łazienka, spiżarnia.
-# Pięć wariantów (zmienna środowiskowa WARIANT=1|2|3|4|5; opis wariantów 4 i 5 przy konfiguracji): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”),
+# Osiem wariantów (zmienna środowiskowa WARIANT=1…8; opis wariantów 4–8 przy konfiguracji): 1 „Państwa styl” (dzień, światło), 2 „Wieczorem” (inne zdjęcia „po”),
 # 3 „Dzień czy wieczór?” – serie po trzy zdjęcia: PRZED 1 s -> DZIEŃ 1,5 s -> WIECZÓR 1,5 s (12 różnych przejść w jednej rolce).
 # Wariant 3 ma też delikatny syntetyczny dzwoneczek na początku każdej serii (własny, bez zewnętrznych plików); REMIKS=1 = tylko nowy
 # miks audio do gotowego mp4 w OUT_DIR (obraz kopiowany bez renderowania).
@@ -72,28 +72,49 @@ WARIANTY[4] = dict(plik='przed-po-4', otw=('JEDNO MIESZKANIE, WIELE POMYSŁÓW',
         ('POKÓJ', 'Ten sam pokój, inny nastrój', [('48', 0.45, ''), ('64', 0.58, DZ), ('65', 0.58, WI)], [('kostka', 0.6), ('roleta', 0.9)])]
         if x[0] not in POMIN])
 # Wariant 5: samo PRZED -> PO (PO 3 s, jedna propozycja na pomieszczenie, na zmianę ujęcie dzienne i wieczorne), bez spiżarni; nowe hasła i przejścia.
-WARIANTY[5] = dict(plik='przed-po-5', otw=('TE SAME ŚCIANY, NOWE MOŻLIWOŚCI', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA SPOTKANIE', tpo=T_PO,
+WARIANTY[5] = dict(plik='przed-po-5', otw=('TE SAME ŚCIANY, NOWE MOŻLIWOŚCI', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA SPOTKANIE',
     muz=('andriig-peaceful-peaceful-music-633095.mp3', 70.0), pary=[], dzwonki=True, otwf=('43', '84', '84', 0.42),
     serie4=[('KUCHNIA', 'Jasna kuchnia w Państwa stylu', [('43', 0.42, ''), ('84', 0.42, 'PO')], [('paleta', 0.8)]),
             ('ŁAZIENKA', 'Ciepłe światło, spokojne kolory', [('82', 0.50, ''), ('81', 0.50, 'PO')], [('lampa', 0.8)]),
             ('SALON', 'Kominek w centrum salonu', [('45', 0.44, ''), ('79F', 0.50, 'PO')], [('odslona', 1.0)]),   # „F” = całe zdjęcie 4:3 wpasowane w kadr (sofa i oba fotele)
             ('SYPIALNIA', 'Odnowiona, gotowa na Państwa kolory', [('49', 0.42, ''), ('75', 0.56, 'PO')], [('zaluzje', 0.6)]),
             ('POKÓJ', 'Dobra przestrzeń, wiele ustawień', [('48', 0.45, ''), ('74', 0.58, 'PO')], [('wjazd', 0.7)])])
+# Warianty 6–8: aranżacje w stylu „ziemia, natura, lata 20.–30.” (cegła, drewno, zieleń, len, mosiądz). Zdjęcia 16:9 i salon idą w kadrze „F”.
+# Nazwa pomieszczenia wg funkcji na wizualizacji: ujęcia z łóżkiem (99–101) mają okno pokoju 48, ujęcie z sofą i biurkiem (98) – układ pokoju 49.
+WARIANTY[6] = dict(plik='natura-6', otw=('CEGŁA, DREWNO, ZIELEŃ', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA PREZENTACJĘ',
+    muz=('atlasaudio-calm-music-594874.mp3', 120.0), pary=[], dzwonki=True, otwf=('43', '91', '91', 0.42),
+    serie4=[('KUCHNIA', 'Drewno i cegła na co dzień', [('43', 0.42, ''), ('91', 0.42, 'PO')], [('cegly', 0.9)]),
+            ('SALON', 'Kominek, zieleń i ciepło', [('45', 0.44, ''), ('85F', 0.50, 'PO')], [('plomien', 0.9)]),
+            ('ŁAZIENKA', 'Cegła i drewno także w łazience', [('52', 0.50, ''), ('96', 0.50, 'PO')], [('fala', 0.8)]),
+            ('POKÓJ', 'Zielone ściany, spokojna przestrzeń', [('49', 0.42, ''), ('98F', 0.50, 'PO')], [('lisc', 0.8)]),
+            ('SYPIALNIA', 'Sen w kolorach natury', [('48', 0.45, ''), ('100', 0.55, 'PO')], [('ostrosc', 0.7)])])
+WARIANTY[7] = dict(plik='lata-20-30-7', otw=('TAK JEST. TAK MOŻE BYĆ.', 'Klimat lat 20. i 30. · wizualizacja'), cta='UMÓWMY SIĘ NA SPOTKANIE',
+    muz=('velariomusic-peaceful-music-605271.mp3', 0.0), pary=[], dzwonki=True, otwf=('43', '95', '95', 0.42),
+    serie4=[('SALON', 'Złote ramy, aksamit, kryształ', [('45', 0.44, ''), ('87F', 0.50, 'PO')], [('deco', 0.9)]),
+            ('KUCHNIA', 'Szałwiowa zieleń i jodełka', [('43', 0.42, ''), ('95', 0.45, 'PO')], [('drzwi', 0.6)]),
+            ('ŁAZIENKA', 'Cegła, kamień i mosiądz', [('52', 0.50, ''), ('97', 0.50, 'PO')], [('szachownica', 0.8)]),
+            ('SYPIALNIA', 'Len, cegła i złote zasłony', [('48', 0.45, ''), ('99', 0.55, 'PO')], [('kostka', 0.6)])])
+WARIANTY[8] = dict(plik='dzien-wieczor-8', otw=('CIEPŁO ZIEMI OD RANA DO WIECZORA', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA OGLĄDANIE',
+    muz=('atlasaudio-calm-meditation-630762.mp3', 70.0), pary=[], dzwonki=True, otwf=('43', '93', '94', 0.45),
+    serie4=[('KUCHNIA', 'Rano słońce, wieczorem ciepłe światło', [('43', 0.42, ''), ('93', 0.45, DZ), ('94', 0.45, WI)], [('suwak', 0.6), ('zmierzch', 0.8)]),
+            ('SALON', 'Ochra i ogień w kominku', [('45', 0.44, ''), ('89F', 0.50, 'PO')], [('odslona', 1.0)]),
+            ('SYPIALNIA', 'Ciepłe lampy na wieczór', [('48', 0.45, ''), ('100', 0.55, DZ), ('101', 0.55, WI)], [('blysk', 0.5), ('lampa', 0.8)]),
+            ('POKÓJ', 'Miejsce do pracy i odpoczynku', [('49', 0.42, ''), ('98F', 0.50, 'PO')], [('wjazd', 0.7)])])
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
-for w in (4, 5): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4 i 5: każde przejście w rolce inne
+for w in (4, 5, 6, 7, 8): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
 TAB = os.environ.get('TABLETKA', 'B' if WAR >= 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
 STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
 NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
-HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5) for sr in WARIANTY[w]['serie4']]
+HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8) for sr in WARIANTY[w]['serie4']]
 assert len(set(HASLA)) == len(HASLA) and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
 r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
 r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
-assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036'} and 'KSIĘG' not in TXT.upper(), TXT
+assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} and 'KSIĘG' not in TXT.upper(), TXT
 
 ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('NF') for sr in S4 for u in sr[2]} | (set(OTWF[:3]) if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
@@ -290,10 +311,13 @@ def t_walek(A, B, u):
 WODA = (120, 205, 240)
 def t_fala(A, B, u):
     """Fala: woda podnosi się od dołu falującą krawędzią i zostawia za sobą następne ujęcie."""
-    yl = (PH + 200) * (1 - ease(u)) - 120 + 26 * np.sin(np.arange(W) / 57 + 12 * u)
-    dd = np.arange(PH)[:, None] - yl[None, :]            # > 0 = pod lustrem wody
+    return _zalew(A, B, (PH + 200) * (1 - ease(u)) - 120 + 26 * np.sin(np.arange(W) / 57 + 12 * u), WODA)
+
+def _zalew(A, B, yl, kol):
+    """Następne ujęcie zalewa kadr od dołu; yl = wysokość krawędzi w każdej kolumnie, pod krawędzią pas koloru."""
+    dd = np.arange(PH)[:, None] - yl[None, :]            # > 0 = pod krawędzią
     out = Image.composite(B(), A(), Image.fromarray((np.clip(dd / 6, 0, 1) * 255).astype(np.uint8)))
-    out.paste(_kolor(WODA), (0, 0), Image.fromarray((np.clip(1 - np.abs(dd - 30) / 34, 0, 1) * 200).astype(np.uint8))); return out
+    out.paste(_kolor(kol), (0, 0), Image.fromarray((np.clip(1 - np.abs(dd - 30) / 34, 0, 1) * 200).astype(np.uint8))); return out
 # --- wariant 5: próbnik kolorów, lampa, odsłonięcie ---
 PAL = [(238, 228, 208), (214, 196, 168), (160, 140, 120), (110, 104, 100), (58, 58, 62)]      # od kremu do grafitu
 def t_paleta(A, B, u):
@@ -320,6 +344,47 @@ def t_odslona(A, B, u, fx=0.38, fy=0.39, k0=2.4):
     cx, cy = W / 2 + (fx * W - W / 2) * t, PH / 2 + (fy * PH - PH / 2) * t
     x0, y0 = min(max(cx - cw / 2, 0), W - cw), min(max(cy - ch / 2, 0), PH - ch)
     return Image.blend(A(), b.transform((W, PH), Image.EXTENT, (x0, y0, x0 + cw, y0 + ch), Image.BICUBIC), ease(u / 0.3))
+# --- warianty 6–8: motywy natury i lat 20.–30. (cegła, płomień kominka, liść, art déco) ---
+def t_cegly(A, B, u, ny=12, nx=4):
+    """Murowanie: następne ujęcie układa się cegłami od dołu, rząd po rzędzie, co drugi rząd przesunięty o pół cegły."""
+    out = A(); b = B(); d = ImageDraw.Draw(out); h = PH / ny; w = W / nx
+    for j in range(ny):
+        for i in range(-1, nx):
+            v = (u * 1.4 - (j + (i + 1) / (nx + 1)) / ny) / 0.4
+            x0 = max(0, round((i + j % 2 / 2) * w)); x1 = min(W, round((i + 1 + j % 2 / 2) * w)); y1 = round(PH - j * h); y0 = round(y1 - h)
+            if v <= 0 or x1 <= x0: continue
+            out.paste(b.crop((x0, y0, x1, y1)), (x0, y0))
+            if v < 1: d.rectangle((x0, y0, x1 - 1, y1 - 1), outline=ZOLTY, width=5)
+    return out
+
+def t_plomien(A, B, u):
+    """Płomień: języki ognia podnoszą się od dołu kadru i zostawiają za sobą następne ujęcie."""
+    x = np.arange(W)
+    return _zalew(A, B, (PH + 320) * (1 - ease(u)) - 120 - 90 * np.abs(np.sin(x / 41 + 9 * u)) - 50 * np.abs(np.sin(x / 17 - 14 * u)), (255, 140, 40))
+
+ZIELEN = (96, 140, 84)
+def _lisc(cx, cy, L, w, kat=-30.0):
+    """Obrys liścia (dwa łuki paraboli) o długości 2L i szerokości 2w, obrócony o kat stopni."""
+    c, s = math.cos(math.radians(kat)), math.sin(math.radians(kat))
+    return [(cx + sg * w * (1 - t * t) * c - t * L * s, cy + sg * w * (1 - t * t) * s + t * L * c) for sg in (1, -1) for t in np.linspace(-1, 1, 40)[::sg]]
+
+def t_lisc(A, B, u):
+    """Liść: następne ujęcie odsłania się w rosnącym kształcie liścia ze środka kadru, z zielonym konturem."""
+    e = ease(u); pts = [(2 * x, 2 * y) for x, y in _lisc(W / 2, PH / 2, 30 + 3.2 * PH * e, 14 + 3.2 * W * e)]
+    out = Image.composite(B(), A(), _aa(lambda d: d.polygon(pts, fill=255)))
+    out.paste(_kolor(ZIELEN), (0, 0), _aa(lambda d: d.line(pts + pts[:1], fill=255, width=24))); return out
+
+def t_deco(A, B, u, n=9):
+    """Art déco: wachlarz promieni rozkłada się od dołu kadru – środkowy pierwszy, boczne po kolei – i odsłania następne ujęcie."""
+    R = 1.05 * math.hypot(W / 2, PH)
+    def maska(d):
+        for i in range(n):
+            rr = 2 * R * ease(u * 1.6 - 0.6 * abs(i - n // 2) / (n // 2))
+            if rr > 0: d.pieslice((W - rr, 2 * PH - rr, W + rr, 2 * PH + rr), 180 + i * 180 / n, 180 + (i + 1) * 180 / n, fill=255)
+    out = Image.composite(B(), A(), _aa(maska)); d = ImageDraw.Draw(out)
+    for i in range(1, n):
+        a = math.radians(180 + i * 180 / n); d.line((W / 2, PH, W / 2 + R * math.cos(a), PH + R * math.sin(a)), fill=ZOLTY, width=5)
+    return out
 TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
 
 # ---------- hooki wzrokowe (na klatce, współrzędne kadru 1080×1920; lt = czas w parze, u = postęp przejścia, lp = czas od początku PO) ----------
@@ -567,6 +632,45 @@ def h_odslona(img, lt, u, lp):
                 pts = [a, b, (b[0] - sx * 56, b[1]), b, (b[0], b[1] - sy * 56)]
                 d.line(pts, fill=g.BLACK + (255,), width=24, joint='curve'); d.line(pts, fill=ZOLTY + (255,), width=12, joint='curve')
     _warstwa(img, dr)
+# --- warianty 6–8 ---
+def h_cegly(img, lt, u, lp):
+    """Mały murek w plakietce: cegły dokładają się jedna po drugiej – zaraz kadr „wymuruje się” od nowa."""
+    if u > 0: return
+    n = int(lt * 6) % 6
+    def dr(d):
+        d.rounded_rectangle((W / 2 - 190, CY - 260, W / 2 + 190, CY - 50), 30, fill=g.BLACK + (210,), outline=ZOLTY + (255,), width=5)
+        for k, (x, rz) in enumerate([(-155, 2), (5, 2), (-75, 1), (-155, 0), (5, 0)][:n + 1]):
+            d.rounded_rectangle((W / 2 + x, CY - 240 + rz * 60, W / 2 + x + 150, CY - 240 + rz * 60 + 50), 8, fill=(176, 84, 52, 255), outline=ZOLTY + (255,), width=4)
+    _warstwa(img, dr)
+
+def h_plomien(img, lt, u, lp):
+    """Migoczący płomień w plakietce – zaraz ogień przejdzie przez cały kadr."""
+    if u > 0: return
+    x, y = W / 2 + 6 * math.sin(lt * 23), CY - 90
+    def dr(d):
+        d.ellipse((W / 2 - 115, y - 155, W / 2 + 115, y + 75), fill=g.BLACK + (210,), outline=ZOLTY + (255,), width=5)
+        for k, kol in ((1.6 + 0.2 * math.sin(lt * 17), (255, 120, 30, 255)), (0.9 + 0.15 * math.sin(lt * 29), ZOLTY + (255,))):
+            d.polygon([(x, y + 42 - 104 * k), (x + 30 * k, y + 42 - 42 * k), (x - 30 * k, y + 42 - 42 * k)], fill=kol); d.ellipse((x - 32 * k, y + 42 - 64 * k, x + 32 * k, y + 42), fill=kol)
+    _warstwa(img, dr)
+
+def h_lisc(img, lt, u, lp):
+    """Zielony liść kołysze się i pulsuje w środku kadru – z tego miejsca rozwinie się następne ujęcie."""
+    if u > 0: return
+    k = 1 + 0.15 * math.sin(lt * 8); pts = _lisc(W / 2, CY - 120, 130 * k, 60 * k, -30 + 10 * math.sin(lt * 5))
+    def dr(d):
+        d.polygon(pts, fill=ZIELEN + (255,)); d.line(pts + pts[:1], fill=g.BLACK + (255,), width=7); d.line((pts[0], pts[39]), fill=ZOLTY + (255,), width=6)
+    _warstwa(img, dr)
+
+def h_deco(img, lt, u, lp):
+    """Wachlarz art déco w środku kadru: złote promienie migają na przemian – zaraz rozłożą się na cały kadr."""
+    if u > 0: return
+    x, y = W / 2, CY - 60; rr = 130 + 14 * abs(math.sin(math.pi * lt * 2.5))
+    def dr(d):
+        d.pieslice((x - rr - 10, y - rr - 10, x + rr + 10, y + rr + 10), 180, 360, fill=g.BLACK + (225,))
+        for i in range(8):
+            if (i + int(lt * 6)) % 2: d.pieslice((x - rr, y - rr, x + rr, y + rr), 180 + i * 22.5, 202.5 + i * 22.5, fill=ZOLTY + (255,))
+        d.line((x - rr - 10, y, x + rr + 10, y), fill=ZOLTY + (255,), width=8)
+    _warstwa(img, dr)
 HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
 assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9])) and all(x[0] in TR for sr in S4 for x in sr[3])
 
@@ -669,7 +773,7 @@ def seria(k):
 def seria_n(k):
     """Wariant 4: PRZED 1 s -> PO -> PO … (każde PO 1,5 s i własna etykieta); hasło wchodzi z pierwszym PO i zostaje do końca serii."""
     nazwa, has, uj, prz = S4[k]; st, t0 = [], T_PRZED                 # st: początki przejść
-    for _, T in prz: st.append(t0); t0 += T + V.get('tpo', T_DZIEN)
+    for _, T in prz: st.append(t0); t0 += T + (T_PO if len(prz) == 1 else T_DZIEN)      # jedno PO trwa 3 s, kilka PO po 1,5 s
     dur = t0
     def at(lt, _):
         z = 1 + 0.05 * lt / dur
@@ -699,10 +803,10 @@ def otw_pasy(lt, dur):
 
 SCN, t = [], 0
 # flagi: nowa z każdym nowym zdjęciem. Wariant 1: otwarcie pokazuje dwa (kuchnia przed i po), potem salon i pokój; wariant 2: sześć migawek otwarcia
-FLAGI_T = [0, 0.4] if WAR in (1, 5) else [i * T_OTW / 6 for i in range(6)] if WAR == 2 else [0, 0.3, 0.6, T_OTW, T_OTW + 1.0, T_OTW + 3.0]   # 3: trzy pasy otwarcia + salon przed/dzień/wieczór
-for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
+FLAGI_T = [0, 0.4] if WAR in (1, 5, 6, 7) else [i * T_OTW / 6 for i in range(6)] if WAR == 2 else [0, 0.3, 0.6, T_OTW, T_OTW + 1.0, T_OTW + 3.0]   # 3: trzy pasy otwarcia + salon przed/dzień/wieczór
+for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak, 6: otw_suwak, 7: otw_suwak, 8: otw_pasy}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
     SCN.append((t, dur, fn))
-    if WAR in (1, 5) and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
+    if WAR in (1, 5, 6, 7) and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
     t += dur
 TOTAL = r.TOTAL = t
 r.MUZYKA, r.MUZ_START = f'{g.REPO}/muzyka/biblioteka/{V["muz"][0]}', float(os.environ.get('MUZ_START', V['muz'][1]))
@@ -754,7 +858,7 @@ def frame_at(t, flagi=None):
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); plik = V['plik']
-    r.styl1(otw_pasy(0, 1) if WAR in (3, 4) else podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8) else podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:

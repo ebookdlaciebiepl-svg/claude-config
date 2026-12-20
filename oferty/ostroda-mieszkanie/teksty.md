@@ -413,3 +413,213 @@ Oprawa i panel jak w rolkach nr 3–4 (tabletka B). PRZED 1 s z kapsułą „NAZ
 8. CTA „ZAPRASZAMY NA SPOTKANIE” i plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
 
 Muzyka: „Peaceful (Peaceful Music)” (andriig), inny fragment niż w rolce nr 1 – patrz `muzyka/LISTA-UTWOROW.md`.
+
+---
+
+# Rolka „CEGŁA, DREWNO, ZIELEŃ” (nr 6) – `rolka-ostroda-natura-6.mp4`
+
+Przed i po w stylu bliskim naturze: cegła, drewno, zieleń, len. Jedna propozycja aranżacji na pomieszczenie: kuchnia, salon, łazienka, pokój, sypialnia. Ujęcia „po” to wizualizacje.
+
+## Facebook
+
+CEGŁA, DREWNO, ZIELEŃ – mieszkanie w Ostródzie przed i po
+
+Szanowni Państwo, tym razem pokazujemy to mieszkanie w stylu bliskim ziemi i naturze: ceglane ściany, ciepłe drewno, zieleń roślin i spokojne, naturalne tkaniny. Do tego klimat dawnych wnętrz z lat 20. i 30.
+
+W rolce każde pomieszczenie widać dwa razy – stan bieżący i propozycję aranżacji:
+– kuchnia: drewniane fronty i cegła nad blatem,
+– salon: ceglany kominek, zielona sofa i jasne fotele,
+– łazienka: cegła, drewno i wanna,
+– pokój: zielone ściany, biurko i miejsce na książki,
+– sypialnia: ceglana ściana i naturalne kolory.
+
+Mieszkanie jest odnowione i odświeżone, więc styl mogą Państwo wybrać sami – ten albo zupełnie inny.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Zapraszamy na prezentację:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Aranżacje pokazane po słowie „PO” to wizualizacje – propozycje, a nie obecne wyposażenie mieszkania.
+
+#Ostróda #mieszkanienasprzedaż #przedipo #cegła #drewno #zieleń #stylnaturalny #propozycjaaranżacji #wizualizacja #mieszkaniezkominkiem #Mazury #Metrohouse
+
+## Instagram
+
+Cegła, drewno, zieleń 🌿 Przed i po
+
+Styl bliski naturze, z nutą lat 20. i 30.:
+🧱 kuchnia – drewno i cegła
+🔥 salon – ceglany kominek i zielona sofa
+🛁 łazienka – cegła, drewno, wanna
+📚 pokój – zielone ściany i biurko
+🛏️ sypialnia – kolory natury
+
+Mieszkanie jest odnowione i odświeżone. Jaki styl wybraliby Państwo?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Ujęcia „po” to wizualizacje – propozycje aranżacji, nie obecne wyposażenie.
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #cegła #drewno #zieleń #stylnaturalny #propozycjaaranżacji #wizualizacja #mazury #metrohouse
+
+## TikTok (krótko)
+
+Cegła, drewno, zieleń. Mieszkanie w Ostródzie przed i po – w stylu bliskim naturze. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn). Ujęcia „po” to wizualizacje, nie obecne wyposażenie.
+#ostróda #mieszkanienasprzedaż #przedipo #cegła #drewno #zieleń #wizualizacja #metrohouse
+
+## Napisy na rolce nr 6 (kontrola)
+
+Standard jak w rolce nr 5: PRZED 1 s („NAZWA / PRZED / stan bieżący”) → przejście → PO 3 s („NAZWA / PO / propozycja aranżacji · wizualizacja”), tabletka B, dzwoneczek na początku serii.
+
+1. Otwarcie i okładka (kuchnia 43 | 91 z suwakiem): OSTRÓDA · 3 POKOJE + KUCHNIA · CEGŁA, DREWNO, ZIELEŃ · Przed i po · propozycja aranżacji · wizualizacja
+2. KUCHNIA (43 → 91) – „Drewno i cegła na co dzień” (murowanie z cegieł)
+3. SALON (45 → 85, całe zdjęcie w kadrze) – „Kominek, zieleń i ciepło” (płomień)
+4. ŁAZIENKA (52 → 96) – „Cegła i drewno także w łazience” (krople i fala wody)
+5. POKÓJ (49 → 98, całe zdjęcie w kadrze) – „Zielone ściany, spokojna przestrzeń” (liść)
+6. SYPIALNIA (48 → 100) – „Sen w kolorach natury” (przeostrzenie z ramką wizjera)
+7. NAJWAŻNIEJSZE DANE, CTA „ZAPRASZAMY NA PREZENTACJĘ”, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+---
+
+# Rolka „TAK JEST. TAK MOŻE BYĆ.” (nr 7) – `rolka-ostroda-lata-20-30-7.mp4`
+
+Tak jest – tak może być: stan bieżący i propozycja aranżacji w klimacie lat 20. i 30. Salon, kuchnia, łazienka, sypialnia. Ujęcia „po” to wizualizacje.
+
+## Facebook
+
+TAK JEST. TAK MOŻE BYĆ. – Ostróda w klimacie lat 20. i 30.
+
+Szanowni Państwo, obok stanu bieżącego pokazujemy, jak to mieszkanie mogłoby wyglądać w stylu dawnych, eleganckich wnętrz z lat 20. i 30.: złote ramy, aksamit, kryształowy żyrandol, mosiężne dodatki, len i cegła.
+
+Tak jest → tak może być:
+– salon: kominek, obraz w złotej ramie i aksamitna sofa,
+– kuchnia: szałwiowa zieleń frontów i podłoga w jodełkę,
+– łazienka: cegła, kamień i mosiężna armatura,
+– sypialnia: ceglana ściana, len i złote zasłony.
+
+To propozycja – jedna z wielu możliwych. Mieszkanie jest odnowione i odświeżone, a o stylu decydują Państwo.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Umówmy się na spotkanie:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Aranżacje „tak może być” to wizualizacje – propozycje, a nie obecne wyposażenie mieszkania. Obecnie w łazience jest wanna; kabina prysznicowa na wizualizacji to propozycja.
+
+#Ostróda #mieszkanienasprzedaż #takjesttakmożebyć #przedipo #lata20 #lata30 #artdeco #propozycjaaranżacji #wizualizacja #mieszkaniezkominkiem #Mazury #Metrohouse
+
+## Instagram
+
+Tak jest. Tak może być. ✨
+
+Klimat lat 20. i 30. w czterech odsłonach:
+🖼️ salon – złote ramy, aksamit, kryształ
+🌿 kuchnia – szałwiowa zieleń i jodełka
+🧱 łazienka – cegła, kamień i mosiądz
+🛏️ sypialnia – len, cegła i złote zasłony
+
+Który pomysł jest Państwu najbliższy?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Ujęcia „po” to wizualizacje – propozycje aranżacji, nie obecne wyposażenie. Obecnie w łazience jest wanna; kabina prysznicowa to propozycja.
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #lata20 #lata30 #artdeco #propozycjaaranżacji #wizualizacja #mazury #metrohouse
+
+## TikTok (krótko)
+
+Tak jest – tak może być. Mieszkanie w Ostródzie i propozycja aranżacji w klimacie lat 20. i 30. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn). Ujęcia „po” to wizualizacje, nie obecne wyposażenie; w łazience obecnie jest wanna.
+#ostróda #mieszkanienasprzedaż #przedipo #lata20 #lata30 #artdeco #wizualizacja #metrohouse
+
+## Napisy na rolce nr 7 (kontrola)
+
+Standard jak w rolce nr 5 (PRZED 1 s → przejście → PO 3 s, tabletka B, dzwoneczek na początku serii).
+
+1. Otwarcie i okładka (kuchnia 43 | 95 z suwakiem): OSTRÓDA · 3 POKOJE + KUCHNIA · TAK JEST. TAK MOŻE BYĆ. · Klimat lat 20. i 30. · wizualizacja
+2. SALON (45 → 87, całe zdjęcie w kadrze) – „Złote ramy, aksamit, kryształ” (wachlarz art déco)
+3. KUCHNIA (43 → 95) – „Szałwiowa zieleń i jodełka” (rozsuwane drzwi)
+4. ŁAZIENKA (52 → 97) – „Cegła, kamień i mosiądz” (szachownica kafli)
+5. SYPIALNIA (48 → 99) – „Len, cegła i złote zasłony” (kostka 3D)
+6. NAJWAŻNIEJSZE DANE, CTA „UMÓWMY SIĘ NA SPOTKANIE”, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+---
+
+# Rolka „CIEPŁO ZIEMI OD RANA DO WIECZORA” (nr 8) – `rolka-ostroda-dzien-wieczor-8.mp4`
+
+Ciepłe, ziemiste kolory w dzień i wieczorem. Kuchnia i sypialnia: przed → po w dzień → po wieczorem; salon i pokój: przed → po. Ujęcia „po” to wizualizacje.
+
+## Facebook
+
+CIEPŁO ZIEMI OD RANA DO WIECZORA – mieszkanie w Ostródzie przed i po
+
+Szanowni Państwo, ziemiste kolory – cegła, ochra, drewno, zieleń – wyglądają inaczej rano, a inaczej wieczorem. Dlatego kuchnię i sypialnię pokazujemy trzy razy: stan bieżący, propozycję aranżacji w świetle dnia i tę samą aranżację przy wieczornych lampach.
+
+W rolce:
+– kuchnia: drewno i cegła, w dzień i wieczorem,
+– salon: kominek i sofa w kolorze ochry,
+– sypialnia: ceglana ściana, w dzień i przy ciepłych lampach,
+– pokój: zielone ściany, biurko i sofa – miejsce do pracy i odpoczynku.
+
+Mieszkanie jest odnowione i odświeżone. Kolory i światło dobiorą Państwo po swojemu.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Zapraszamy na oglądanie:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Aranżacje pokazane po słowie „PO” to wizualizacje – propozycje, a nie obecne wyposażenie mieszkania.
+
+#Ostróda #mieszkanienasprzedaż #przedipo #koloryziemi #cegła #drewno #ochra #dzieńiwieczór #propozycjaaranżacji #wizualizacja #Mazury #Metrohouse
+
+## Instagram
+
+Ciepło ziemi od rana do wieczora 🌤️🌙
+
+Przed i po w kolorach ziemi:
+🧱 kuchnia – w dzień i wieczorem
+🔥 salon – ochra i ogień w kominku
+🛏️ sypialnia – w dzień i przy ciepłych lampach
+📚 pokój – miejsce do pracy i odpoczynku
+
+Rano czy wieczorem – kiedy te wnętrza podobają się Państwu bardziej?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Ujęcia „po” to wizualizacje – propozycje aranżacji, nie obecne wyposażenie.
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #koloryziemi #cegła #drewno #dzieńiwieczór #propozycjaaranżacji #wizualizacja #mazury #metrohouse
+
+## TikTok (krótko)
+
+Ciepło ziemi od rana do wieczora. Mieszkanie w Ostródzie przed i po – cegła, drewno, ochra, w dzień i wieczorem. Ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn). Ujęcia „po” to wizualizacje, nie obecne wyposażenie.
+#ostróda #mieszkanienasprzedaż #przedipo #koloryziemi #cegła #dzieńiwieczór #wizualizacja #metrohouse
+
+## Napisy na rolce nr 8 (kontrola)
+
+PRZED 1 s („NAZWA / PRZED / stan bieżący”); serie z dwoma ujęciami „po”: PO · DZIEŃ 1,5 s → PO · WIECZÓR 1,5 s; serie z jednym: PO 3 s; pod każdym „po” podpis „propozycja aranżacji · wizualizacja”; tabletka B, dzwoneczek na początku serii.
+
+1. Otwarcie i okładka (kuchnia w trzech pasach 43 | 93 | 94: PRZED · stan bieżący | DZIEŃ | WIECZÓR): OSTRÓDA · 3 POKOJE + KUCHNIA · CIEPŁO ZIEMI OD RANA DO WIECZORA · Przed i po · propozycja aranżacji · wizualizacja
+2. KUCHNIA (43 → 93 → 94) – „Rano słońce, wieczorem ciepłe światło” (suwak → zmierzch)
+3. SALON (45 → 89, całe zdjęcie w kadrze) – „Ochra i ogień w kominku” (odsłonięcie od kominka)
+4. SYPIALNIA (48 → 100 → 101) – „Ciepłe lampy na wieczór” (błysk ze stemplem „PO” → lampa)
+5. POKÓJ (49 → 98, całe zdjęcie w kadrze) – „Miejsce do pracy i odpoczynku” (wjazd od dołu)
+6. NAJWAŻNIEJSZE DANE, CTA „ZAPRASZAMY NA OGLĄDANIE”, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
