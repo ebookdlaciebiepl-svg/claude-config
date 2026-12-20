@@ -49,8 +49,8 @@ Oprawa wyłącznie METROHOUSE: plakietka z gwiazdkami i flagi w górnym pasku; b
 - `rolka-ostroda-dzien-noc.mp4`, `okladka-ostroda-dzien-noc.jpg` – rolka nr 3 „przed / dzień / wieczór”: każde pomieszczenie w trzech ujęciach; wieczorne ujęcia salonu i spiżarni zrobione programowo z dziennych (do podmiany).
 - `rolka-ostroda-przed-po-4.mp4`, `okladka-ostroda-przed-po-4.jpg` – rolka „przed i po” nr 4 („Jedno mieszkanie, wiele pomysłów”): nowe wizualizacje salonu (dwa style, wieczór), łazienki (z wanną, z prysznicem, ciemna), sypialni i pokoju; kuchnia i spiżarnia z rolki nr 3. Wersje łazienki z prysznicem to propozycja – obecnie jest wanna.
 - `rolka-ostroda-przed-po-5.mp4`, `okladka-ostroda-przed-po-5.jpg` – rolka „przed i po” nr 5 („Te same ściany, nowe możliwości”): samo przed → po, jedna wizualizacja na pomieszczenie (kuchnia, łazienka, salon, sypialnia, pokój), bez spiżarni.
-- `rolka-ostroda-natura-6.mp4`, `okladka-ostroda-natura-6.jpg` – rolka nr 6 „Cegła, drewno, zieleń”: przed → po w stylu bliskim naturze (kuchnia, salon, łazienka, pokój, sypialnia).
-- `rolka-ostroda-lata-20-30-7.mp4`, `okladka-ostroda-lata-20-30-7.jpg` – rolka nr 7 „Tak jest. Tak może być.”: przed → po w klimacie lat 20. i 30. (salon, kuchnia, łazienka, sypialnia).
-- `rolka-ostroda-dzien-wieczor-8.mp4`, `okladka-ostroda-dzien-wieczor-8.jpg` – rolka nr 8 „Ciepło ziemi od rana do wieczora”: kuchnia i sypialnia przed → dzień → wieczór, salon i pokój przed → po.
+- `rolka-ostroda-natura-6.mp4`, `okladka-ostroda-natura-6.jpg` – rolka nr 6 „Cegła, drewno, zieleń”: przed → po w stylu bliskim naturze (salon, kuchnia, łazienka, pokój, sypialnia).
+- `rolka-ostroda-lata-20-30-7.mp4`, `okladka-ostroda-lata-20-30-7.jpg` – rolka nr 7 „Tak jest. Tak może być.”: przed → po w klimacie lat 20. i 30. (łazienka, salon, kuchnia, sypialnia).
+- `rolka-ostroda-dzien-wieczor-8.mp4`, `okladka-ostroda-dzien-wieczor-8.jpg` – rolka nr 8 „Ciepło ziemi od rana do wieczora”: sypialnia i kuchnia przed → dzień → wieczór, salon i pokój przed → po.
 - `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1`–`8`; `TABLETKA=A|B|C` – krycie środkowego panelu).
 - Portret agenta: zdjęcie profilowe z metrohouse.pl (300×300 px), plik poza repo.

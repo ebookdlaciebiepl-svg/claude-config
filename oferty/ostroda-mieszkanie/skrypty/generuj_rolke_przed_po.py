@@ -82,23 +82,23 @@ WARIANTY[5] = dict(plik='przed-po-5', otw=('TE SAME ŚCIANY, NOWE MOŻLIWOŚCI',
 # Warianty 6–8: aranżacje w stylu „ziemia, natura, lata 20.–30.” (cegła, drewno, zieleń, len, mosiądz). Zdjęcia 16:9 i salon idą w kadrze „F”.
 # Nazwa pomieszczenia wg funkcji na wizualizacji: ujęcia z łóżkiem (99–101) mają okno pokoju 48, ujęcie z sofą i biurkiem (98) – układ pokoju 49.
 WARIANTY[6] = dict(plik='natura-6', otw=('CEGŁA, DREWNO, ZIELEŃ', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA PREZENTACJĘ',
-    muz=('atlasaudio-calm-music-594874.mp3', 120.0), pary=[], dzwonki=True, otwf=('43', '91', '91', 0.42),
-    serie4=[('KUCHNIA', 'Drewno i cegła na co dzień', [('43', 0.42, ''), ('91', 0.42, 'PO')], [('cegly', 0.9)]),
-            ('SALON', 'Kominek, zieleń i ciepło', [('45', 0.44, ''), ('85F', 0.50, 'PO')], [('plomien', 0.9)]),
+    muz=('atlasaudio-calm-music-594874.mp3', 120.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('45F', '85F', '85F', 0.50), otwx=350,
+    serie4=[('SALON', 'Kominek, zieleń i ciepło', [('45', 0.44, ''), ('85F', 0.50, 'PO')], [('plomien', 0.9)]),
+            ('KUCHNIA', 'Drewno i cegła na co dzień', [('43', 0.42, ''), ('91', 0.42, 'PO')], [('cegly', 0.9)]),
             ('ŁAZIENKA', 'Cegła i drewno także w łazience', [('52', 0.50, ''), ('96', 0.50, 'PO')], [('fala', 0.8)]),
             ('POKÓJ', 'Zielone ściany, spokojna przestrzeń', [('49', 0.42, ''), ('98F', 0.50, 'PO')], [('lisc', 0.8)]),
             ('SYPIALNIA', 'Sen w kolorach natury', [('48', 0.45, ''), ('100', 0.55, 'PO')], [('ostrosc', 0.7)])])
 WARIANTY[7] = dict(plik='lata-20-30-7', otw=('TAK JEST. TAK MOŻE BYĆ.', 'Klimat lat 20. i 30. · wizualizacja'), cta='UMÓWMY SIĘ NA SPOTKANIE',
-    muz=('velariomusic-peaceful-music-605271.mp3', 0.0), pary=[], dzwonki=True, otwf=('43', '95', '95', 0.42),
-    serie4=[('SALON', 'Złote ramy, aksamit, kryształ', [('45', 0.44, ''), ('87F', 0.50, 'PO')], [('deco', 0.9)]),
+    muz=('velariomusic-peaceful-music-605271.mp3', 0.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('52', '97', '97', 0.50),
+    serie4=[('ŁAZIENKA', 'Cegła, kamień i mosiądz', [('52', 0.50, ''), ('97', 0.50, 'PO')], [('szachownica', 0.8)]),
+            ('SALON', 'Złote ramy, aksamit, kryształ', [('45', 0.44, ''), ('87F', 0.50, 'PO')], [('deco', 0.9)]),
             ('KUCHNIA', 'Szałwiowa zieleń i jodełka', [('43', 0.42, ''), ('95', 0.45, 'PO')], [('drzwi', 0.6)]),
-            ('ŁAZIENKA', 'Cegła, kamień i mosiądz', [('52', 0.50, ''), ('97', 0.50, 'PO')], [('szachownica', 0.8)]),
             ('SYPIALNIA', 'Len, cegła i złote zasłony', [('48', 0.45, ''), ('99', 0.55, 'PO')], [('kostka', 0.6)])])
 WARIANTY[8] = dict(plik='dzien-wieczor-8', otw=('CIEPŁO ZIEMI OD RANA DO WIECZORA', 'Przed i po · ' + WIZ), cta='ZAPRASZAMY NA OGLĄDANIE',
-    muz=('atlasaudio-calm-meditation-630762.mp3', 70.0), pary=[], dzwonki=True, otwf=('43', '93', '94', 0.45),
-    serie4=[('KUCHNIA', 'Rano słońce, wieczorem ciepłe światło', [('43', 0.42, ''), ('93', 0.45, DZ), ('94', 0.45, WI)], [('suwak', 0.6), ('zmierzch', 0.8)]),
+    muz=('atlasaudio-calm-meditation-630762.mp3', 70.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('48', '100', '101', 0.50),
+    serie4=[('SYPIALNIA', 'Ciepłe lampy na wieczór', [('48', 0.45, ''), ('100', 0.55, DZ), ('101', 0.55, WI)], [('blysk', 0.5), ('lampa', 0.8)]),
             ('SALON', 'Ochra i ogień w kominku', [('45', 0.44, ''), ('89F', 0.50, 'PO')], [('odslona', 1.0)]),
-            ('SYPIALNIA', 'Ciepłe lampy na wieczór', [('48', 0.45, ''), ('100', 0.55, DZ), ('101', 0.55, WI)], [('blysk', 0.5), ('lampa', 0.8)]),
+            ('KUCHNIA', 'Rano słońce, wieczorem ciepłe światło', [('43', 0.42, ''), ('93', 0.45, DZ), ('94', 0.45, WI)], [('suwak', 0.6), ('zmierzch', 0.8)]),
             ('POKÓJ', 'Miejsce do pracy i odpoczynku', [('49', 0.42, ''), ('98F', 0.50, 'PO')], [('wjazd', 0.7)])])
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
@@ -116,7 +116,7 @@ r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
 assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} and 'KSIĘG' not in TXT.upper(), TXT
 
-ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('NF') for sr in S4 for u in sr[2]} | (set(OTWF[:3]) if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
+ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('NF') for sr in S4 for u in sr[2]} | ({n.rstrip('NF') for n in OTWF[:3]} if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
 FOTO = {n: g.warm(g.src(n), True) for n in ZDJ}                          # ten sam preset dla przed i po
 r.BG['15'] = r.BG['16'] = g.dark_bg(W, H, '43')                          # tło plansz danych i CTA: rozmyta kuchnia
@@ -139,7 +139,7 @@ def wpasuj(im, k=2):
     assert PH / 2 - (PH / 2 - y / k) * 1.05 >= FIT_Y[0] - 40 and PH / 2 + ((y + fh) / k - PH / 2) * 1.05 <= FIT_Y[1]     # także przy pełnym najeździe nic nie wchodzi pod hasło
     out.paste(im.resize((fw, fh), Image.LANCZOS), (x, y)); ImageDraw.Draw(out).rectangle((x - 3 * k, y - 3 * k, x + fw + 3 * k - 1, y + fh + 3 * k - 1), outline=ZOLTY, width=3 * k)
     return out
-for n in [n for sr in SERIE for n in sr[1:4]] + [u[0] for sr in S4 for u in sr[2]]:
+for n in [n for sr in SERIE for n in sr[1:4]] + [u[0] for sr in S4 for u in sr[2]] + (list(OTWF[:3]) if WAR >= 6 else []):
     if n.endswith('N'): FOTO[n] = wieczor(FOTO[n[:-1]])
     if n.endswith('F'): FOTO[n] = wpasuj(FOTO[n[:-1]])
 SCRIM = r.SCRIM.crop((0, 0, W, PH))
@@ -736,14 +736,14 @@ def para(k):
 
 def podzial(xs):
     """Kuchnia w podzielonym kadrze (lewa część PRZED, prawa PO) z suwakiem i hasłem otwarcia – otwarcie wariantu 1 i obie okładki."""
-    ca = 0.42; reg = pic('57' if WAR == 2 else OTWF[1], ca); reg.paste(pic('43', ca).crop((0, 0, xs, PH)), (0, 0)); suwak(reg, xs)
+    ca = OTWF[3] if WAR >= 6 else 0.42; reg = pic('57' if WAR == 2 else OTWF[1], ca); reg.paste(pic(OTWF[0] if WAR >= 6 else '43', ca).crop((0, 0, xs, PH)), (0, 0)); suwak(reg, xs)
     img = klatka(reg); etykiety_suwaka(img, xs)
     g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,)); podpis(img, NAD, OTW[0], ZOLTY, OTW[1]); return img
 
 def otw_suwak(lt, dur):
     """Otwarcie 1: suwak kołysze się na podzielonym kadrze i odjeżdża w prawo – zostaje samo PRZED."""
     e = ease((lt - (dur - 0.35)) / 0.35)
-    return podzial(round((W / 2 + 80 * math.sin(2 * math.pi * lt / 1.25)) * (1 - e) + W * e))
+    x0 = V.get('otwx'); return podzial(round(((x0 or W / 2) + (20 if x0 else 80) * math.sin(2 * math.pi * lt / 1.25)) * (1 - e) + W * e))
 
 def otw_migawki(lt, dur):
     """Otwarcie 2: sześć migawek ujęć PO (zapowiedź wieczornej aranżacji), każda z krótkim błyskiem i najazdem."""
@@ -828,10 +828,10 @@ def dzwonek(f0, dl=1.6):
         n = int(op * SR); y[n:] += w * x[:-n, ::-1]
     y *= np.minimum(1, (dl - t) / 0.2)[:, None]; return y / np.abs(y).max()
 
-def miks_dzwonki(wideo, mp4, pod=14.0):
+def miks_dzwonki(wideo, mp4):
     """Muzyka jak w r.miks (ten sam fragment, fade-in 0,5 s, fade-out 1,5 s, −16 LUFS) + dzwonki `pod` dB pod szczytem muzyki
-    w sekundzie po starcie dzwonka (nie ciszej niż −26 dBFS), bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
-    fady = f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.5:.3f}:d=1.5'; surowe = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
+    w sekundzie po starcie dzwonka (nie ciszej niż podłoga; domyślnie 14 dB i −26 dBFS, rolki 6–8: 20 dB i −32 dBFS), bez duckingu; całość z powrotem do −16 LUFS; obraz kopiowany."""
+    pod, podl = V.get('dzw', (14.0, -26.0)); fady = f'afade=t=in:d=0.5,afade=t=out:st={TOTAL - 1.5:.3f}:d=1.5'; surowe = ['-f', 'f32le', '-ar', str(SR), '-ac', '2']
     raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-ss', str(r.MUZ_START), '-t', f'{TOTAL:.3f}', '-i', r.MUZYKA, '-af', fady, *surowe, '-'],
                          capture_output=True, check=True).stdout
     m = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); tmp = mp4 + '.f32'
@@ -840,7 +840,7 @@ def miks_dzwonki(wideo, mp4, pod=14.0):
     m *= 10 ** ((-16 - glosnosc(m)[0]) / 20); mix = m.copy(); rap = []
     for i, t0 in enumerate(DZWONKI_T):
         a = max(0, int((t0 - 0.05) * SR)); dz = dzwonek(1568 * (1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2)[i % 6])[:len(m) - a]   # pentatonika od G6 w górę
-        sm = np.abs(m[a:a + SR]).max(); dz *= max(sm * 10 ** (-pod / 20), 10 ** (-26 / 20)); mix[a:a + len(dz)] += dz   # podłoga −26 dBFS: dzwonek słyszalny także na cichym fragmencie muzyki
+        sm = np.abs(m[a:a + SR]).max(); dz *= max(sm * 10 ** (-pod / 20), 10 ** (podl / 20)); mix[a:a + len(dz)] += dz   # podłoga: dzwonek słyszalny także na cichym fragmencie muzyki
         db = lambda v: 20 * math.log10(max(v, 1e-9)); rms = lambda x: np.sqrt((x ** 2).mean())
         rap.append((t0, a / SR, db(np.abs(dz).max()), db(sm), db(rms(m[a:a + SR // 2])), db(rms(mix[a:a + SR // 2])), db(np.abs(mix[a:a + SR]).max())))
     mix *= 10 ** ((-16 - glosnosc(mix)[0]) / 20); mix.astype(np.float32).tofile(tmp)
@@ -858,7 +858,7 @@ def frame_at(t, flagi=None):
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); plik = V['plik']
-    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8) else podzial(W // 2 + 60), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8) else podzial(V.get('otwx', W // 2 + 60)), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:
