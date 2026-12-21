@@ -122,6 +122,16 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 - Miks: fade-in 0,5 s, fade-out na końcu; ok. −16 LUFS bez lektora, z lektorem wyraźnie pod głosem.
 - Każde użycie utworu wpisuj do `muzyka/LISTA-UTWOROW.md` (rolka, fragment).
 
+## Lektor
+
+- Domyślny lektor rolek: Google Cloud Text-to-Speech, głos `pl-PL-Chirp3-HD-Algieba` (męski, spokojny), wybrany przez użytkownika 21.12.2026. Używaj go we wszystkich nowych rolkach z lektorem, chyba że użytkownik poprosi o inny.
+- Klucz: w ustawieniach środowiska (network secret dla `texttospeech.googleapis.com`, nagłówek `X-Goog-Api-Key`), dodawany automatycznie. Nigdy nie wpisuj klucza do repo, skryptów ani na czat.
+- Tekst lektora: liczby, metraż i adresy zapisuj słownie (np. „siedemdziesiąt przecinek dwa metra kwadratowego”); ton formalny, „Państwo”; przy wizualizacjach zawsze zdanie, że to propozycje aranżacji.
+- Miks: muzyka ok. 12–13 dB pod głosem i wraca w pauzach; całość ok. −16 LUFS, true peak ≤ −1 dBTP.
+- W opisach rolek z lektorem dopisuj „Głos lektora jest syntetyczny.”
+- Pliki audio lektora trzymaj poza repo (scratchpad), commituj tylko gotowe rolki.
+- Wcześniejsze rolki Ostródy mają inne głosy: nr 10 – ElevenLabs „Julian”, nr 11–12 – vidIQ „Adam”.
+
 ## Zdjęcia i nagrania
 
 - Sprzęt: telefon.
