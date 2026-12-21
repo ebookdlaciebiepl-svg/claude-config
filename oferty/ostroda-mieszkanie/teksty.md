@@ -692,3 +692,89 @@ PRZED 1 s („NAZWA / PRZED / stan bieżący”) → przejście → STYL 1 2 s �
 4. KUCHNIA (43 → 110 → 111) – „Jasna elegancja czy głęboka czerwień?” (wychodzenie z małego kafla → rozsunięcie w górę i w dół)
 5. SYPIALNIA (48 → 124 → 122) – „Oliwka czy granat i złoto?” (chowanie w rogu → wjazd po skosie)
 6. NAJWAŻNIEJSZE DANE, plansza z pytaniem „STYL 1 CZY STYL 2? · PROSIMY NAPISAĆ W KOMENTARZU” + telefon, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+---
+
+# Rolka „DWA STYLE. JEDNO MIESZKANIE.” (nr 10, z lektorem) – `rolka-ostroda-lektor-10.mp4`
+
+Koncepcja jak w rolce nr 9, ale zaczyna się od pokoju i ma lektora. Pokój, kuchnia, salon i sypialnia: stan bieżący → styl 1 → styl 2; korytarz: stan bieżący → jedna propozycja. Ujęcia „styl 1”, „styl 2” i „po” to wizualizacje.
+
+## Tekst lektora
+
+Głos jest syntetyczny (ElevenLabs, głos „Julian – Warm & Natural Narrator”, model Eleven Multilingual v2); to nie jest nagranie agenta ani żadnej osoby związanej z ofertą.
+
+Ostróda, ulica Jedenastego Listopada. Siedemdziesiąt przecinek dwa metra kwadratowego, trzy pokoje i kuchnia.
+Jedno mieszkanie – dwa zupełnie różne style.
+Pokój w aksamicie i złocie… albo w cegle i zieleni.
+Kuchnia: oliwkowa klasyka albo nowoczesny marmur.
+Korytarz, który robi pierwsze wrażenie.
+Salon z kominkiem – w jasnym kamieniu albo w cegle.
+I sypialnia na spokojne wieczory.
+To wizualizacje – propozycje aranżacji. Mieszkanie jest odnowione i odświeżone, a styl wybierają Państwo.
+Styl pierwszy czy drugi? Prosimy napisać w komentarzu.
+
+## Facebook
+
+DWA STYLE. JEDNO MIESZKANIE. 🔊 Prosimy włączyć dźwięk
+
+Szanowni Państwo, o tym mieszkaniu opowiada lektor, a na ekranie każde pomieszczenie pokazujemy najpierw w stanie bieżącym, a potem w dwóch propozycjach aranżacji:
+– pokój: aksamit i złoto albo cegła i zieleń,
+– kuchnia: oliwkowa klasyka albo nowoczesny marmur,
+– korytarz, który robi pierwsze wrażenie,
+– salon z kominkiem: w jasnym kamieniu albo w cegle,
+– sypialnia na spokojne wieczory: granat i złoto albo jasna zieleń i cegła.
+
+Mieszkanie jest odnowione i odświeżone, a styl wybierają Państwo.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Zapraszamy na prezentację:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Aranżacje oznaczone „STYL 1”, „STYL 2” i „PO” to wizualizacje – propozycje, a nie obecne wyposażenie mieszkania. Głos lektora jest syntetyczny.
+
+Styl 1 czy 2? Prosimy napisać w komentarzu.
+
+#Ostróda #mieszkanienasprzedaż #przedipo #dwastyle #propozycjaaranżacji #wizualizacja #mieszkaniezkominkiem #aranżacjawnętrz #Mazury #Metrohouse
+
+## Instagram
+
+Dwa style. Jedno mieszkanie. 🔊
+
+Stan bieżący → styl 1 → styl 2:
+🛋️ pokój – aksamit i złoto czy cegła i zieleń?
+🍽️ kuchnia – oliwkowa klasyka czy nowoczesny marmur?
+🚪 korytarz – pierwsze wrażenie
+🔥 salon – kominek w kamieniu czy w cegle?
+🛏️ sypialnia – na spokojne wieczory
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Ujęcia „styl 1”, „styl 2” i „po” to wizualizacje – propozycje aranżacji, nie obecne wyposażenie. Głos lektora jest syntetyczny.
+
+Styl 1 czy 2? Prosimy o komentarz 👇
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #dwastyle #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #mazury #metrohouse
+
+## TikTok (krótko)
+
+Dwa style, jedno mieszkanie – z lektorem. Ostróda, ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn). Ujęcia „styl 1”, „styl 2” i „po” to wizualizacje, nie obecne wyposażenie; głos lektora jest syntetyczny. Styl 1 czy 2? Prosimy napisać w komentarzu.
+#ostróda #mieszkanienasprzedaż #przedipo #dwastyle #wizualizacja #metrohouse
+
+## Napisy na rolce nr 10 (kontrola)
+
+Czasy serii dopasowane do nagrania lektora (lektor od 0,3 s; każda seria zaczyna się 0,2 s przed swoim zdaniem). Hasła na ekranie powtarzają treść lektora. Pod każdym ujęciem „po” podpis „propozycja aranżacji · wizualizacja”; tabletka B; dzwoneczek na początku serii.
+
+1. Otwarcie 7,8 s i okładka (pokój w trzech pasach 49 | 117 | 98: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · DWA STYLE. JEDNO MIESZKANIE. · Styl 1 czy styl 2? · wizualizacja
+2. POKÓJ (49 → 117 → 98, zdjęcie 98 w całości w kadrze) – „Aksamit, złoto albo cegła, zieleń” (przykrycie od prawej → spychanie z góry)
+3. KUCHNIA (43 → 112 → 109) – „Oliwkowa klasyka albo nowoczesny marmur” (wypychanie z lewej → wyjazd w dół)
+4. KORYTARZ (125 → 107, jedno ujęcie „PO”) – „Korytarz, który robi pierwsze wrażenie” (zasłony do środka)
+5. SALON (45 → 120 → 85, zdjęcia „po” w całości w kadrze) – „Kominek w kamieniu albo w cegle” (wychodzenie z lewego dolnego rogu → wyjazd w lewo)
+6. SYPIALNIA (48 → 123 → 100) – „Sypialnia na spokojne wieczory” (chowanie w lewym górnym rogu → wjazd po skosie z lewego dolnego rogu)
+7. NAJWAŻNIEJSZE DANE (lektor: „Mieszkanie jest odnowione i odświeżone…”), plansza z pytaniem „STYL 1 CZY STYL 2? · PROSIMY NAPISAĆ W KOMENTARZU” + telefon (lektor: „Styl pierwszy czy drugi?”), plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
