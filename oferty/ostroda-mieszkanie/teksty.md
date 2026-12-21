@@ -781,6 +781,72 @@ Czasy serii dopasowane do nagrania lektora (każda seria zaczyna się 0,2–0,25
 
 ---
 
+# Rolka nr 10 – English version – `rolka-ostroda-lektor-10-en.mp4`
+
+Angielska wersja rolki nr 10 (pierwsza wersja językowa): te same zdjęcia, serie, przejścia, muzyka, dzwonki i plansze; napisy i lektor po angielsku. Okładka: `okladka-ostroda-lektor-10-en.jpg`. Render: `JEZYK=en WARIANT=10 LEKTOR=katalog python3 -I skrypty/generuj_rolke_przed_po.py FOTO_DIR OUT_DIR`; zdania lektora: `python3 skrypty/lektor_google.py KATALOG en-GB < zdania.txt`. Długość 41,65 s (otwarcie 6,2 s, plansza danych 5,1 s, pytanie 4,3 s, końcowa 3,0 s). Telefon z numerem kierunkowym: +48 781 768 036; metraż zapisany „70.2 m²”.
+
+## Voice-over text
+
+The voice is synthetic (Google Cloud Text-to-Speech, voice Algieba, male, `en-GB-Chirp3-HD-Algieba`); it is not a recording of the agent or of anyone connected with the offer. Recorded as 11 separate sentences, each generated once.
+
+An apartment in Ostróda, Poland. Seventy point two square metres, three rooms and a kitchen.
+One apartment – two completely different styles.
+The room in velvet and gold… or in brick and green.
+The kitchen: olive classic or modern marble.
+A hallway that makes a first impression.
+A living room with a fireplace – in light stone or in brick.
+And a bedroom for calm evenings.
+These are visualisations – design proposals. The apartment has been renovated and refreshed, and you choose the style.
+Style one or style two? Please tell us in the comments.
+
+## Facebook (English)
+
+TWO STYLES. ONE APARTMENT.
+
+An apartment for sale in Ostróda, Poland – ul. 11 Listopada 13A/1.
+70.2 m², 3 rooms + kitchen, with a fireplace in the living room. Renovated and refreshed, ready to move in.
+
+In the reel we show each room as it is today and then two design proposals:
+• Room – velvet and gold, or brick and green
+• Kitchen – olive classic, or modern marble
+• Hallway – one proposal that makes a first impression
+• Living room – fireplace in light stone, or in brick
+• Bedroom – for calm evenings
+
+Contact about the sale: Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn, tel. +48 781 768 036, djastrzebowski@metrohouse.pl
+
+The "STYLE 1", "STYLE 2" and "AFTER" shots are visualisations – design proposals, not the current furnishings. The narrator's voice is synthetic.
+
+Style 1 or style 2? Please tell us in the comments.
+
+## Instagram (English)
+
+Two styles. One apartment. 🏡
+
+Ostróda, Poland · ul. 11 Listopada 13A/1 · 70.2 m² · 3 rooms + kitchen · fireplace in the living room · renovated and refreshed, ready to move in.
+
+Each room: current state → style 1 → style 2. Velvet and gold or brick and green? Olive classic or modern marble?
+
+📞 Dariusz Jastrzębowski · METROHOUSE Olsztyn · +48 781 768 036
+
+The "STYLE 1", "STYLE 2" and "AFTER" shots are visualisations – design proposals, not the current furnishings. The narrator's voice is synthetic.
+
+Style 1 or style 2? Please tell us in the comments.
+
+#Ostroda #Poland #apartmentforsale #realestatepoland #beforeandafter #interiordesign #homestaging #Metrohouse #Masuria
+
+## TikTok (English, short)
+
+Two styles. One apartment. Ostróda, Poland · 70.2 m² · 3 rooms + kitchen · for sale. The "STYLE 1", "STYLE 2" and "AFTER" shots are visualisations – design proposals, not the current furnishings. The narrator's voice is synthetic. Style 1 or style 2? Please tell us in the comments. #Ostroda #Poland #apartmentforsale #beforeandafter #interiordesign
+
+## On-screen text of the English version (kontrola)
+
+- Etykieta: FOR SALE. Otwarcie: BEFORE / current state · STYLE 1 · STYLE 2; „OSTRÓDA · 3 ROOMS + KITCHEN”, „TWO STYLES. ONE APARTMENT.”, „Style 1 or style 2? · visualisation”.
+- Serie (nazwa – hasło): ROOM – „Velvet, gold or brick, green”; KITCHEN – „Olive classic or modern marble”; HALLWAY – „Hallway that makes a first impression”; LIVING ROOM – „Fireplace in stone or in brick”; BEDROOM – „A bedroom for calm evenings”. Pod każdym STYLE 1 / STYLE 2 / AFTER: „design proposal · visualisation”; pod każdym BEFORE: „current state”.
+- KEY FACTS („Apartment with a fireplace · for sale”): AREA 70.2 m² (apartment for sale); ROOMS 3 rooms + kitchen (renovated and refreshed · ready to move in); LOCATION Ostróda, ul. 11 Listopada 13A/1 (Warmian-Masurian Voivodeship, Poland); CONTACT Dariusz Jastrzębowski (Agent · METROHOUSE Olsztyn · tel. +48 781 768 036).
+- Pytanie: „STYLE 1 OR STYLE 2?” / „PLEASE TELL US IN THE COMMENTS”. Końcowa: „CONTACT ABOUT THE SALE”, kod QR „Call” (tel:+48781768036), „METROHOUSE Olsztyn office: ul. 11 Listopada 13, Olsztyn”. Dolny pasek: +48 781 768 036 · OLSZTYN OFFICE: UL. 11 LISTOPADA 13.
+- Bez ceny i bez numeru księgi wieczystej.
+
 # Rolka „PORÓWNAJMY: DZIŚ I PO ZMIANIE” (nr 11, z lektorem) – `rolka-ostroda-porownanie-11.mp4`
 
 Lektor porównuje stan bieżący z propozycją aranżacji. W każdym pomieszczeniu kadr dzieli się na pół: po jednej stronie linii „PRZED · stan bieżący”, po drugiej „PO”; dopiero potem widać całe ujęcie „po”. Ujęcia „po” to wizualizacje.

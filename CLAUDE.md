@@ -131,6 +131,7 @@ Wzór: `assets/wzory/rolka-wzor-styl-1.mp4` (rolka „Black Friday – świadect
 - W opisach rolek z lektorem dopisuj „Głos lektora jest syntetyczny.”
 - Pliki audio lektora trzymaj poza repo (scratchpad), commituj tylko gotowe rolki.
 - Rolki Ostródy 10–12 nagrano ponownie 21.12.2026: nr 10 i 12 – Algieba, nr 11 – Aoede (kobiecy); kolejne rolki z lektorem na zmianę: jedna z głosem męskim (Algieba), następna z kobiecym (Aoede).
+- Wersje językowe rolek (zgoda użytkownika 21.12.2026): polski, angielski, koreański, ukraiński – te same głosy Algieba/Aoede w danym języku. Wyjątek od czcionek: ukraiński – hasła Montserratem (Barlow nie ma cyrylicy); koreański – Noto Sans KR (OFL).
 
 ## Zdjęcia i nagrania
 

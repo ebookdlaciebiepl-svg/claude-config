@@ -7,7 +7,7 @@
 # Każda para: PRZED 1 s -> przejście -> PO 3 s; każda z 12 zmian (6 + 6) ma inne przejście i inny hook wzrokowy.
 # Zdjęcia „po” to wirtualna aranżacja – pod dużym „PO” zawsze podpis „propozycja aranżacji · wizualizacja”; nad nim jedno hasło korzyści.
 # Oprawa, plansze (dane, CTA, końcowa), dolny pasek i miks muzyki: generuj_rolke.py (import, bez kopiowania).
-# Użycie: [WARIANT=2] [TABLETKA=B] python3 -I generuj_rolke_przed_po.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
+# Użycie: [WARIANT=2] [JEZYK=en] [TABLETKA=B] python3 -I generuj_rolke_przed_po.py FOTO_DIR OUT_DIR [czasy klatek kontrolnych…]
 #   FOTO_DIR: 43..60.webp (pary od zleceniodawcy) oraz agent.jpg (portret agenta, kwadrat) – poza repo.
 import glob, math, os, re, subprocess, sys
 KAT = os.path.dirname(os.path.abspath(__file__))
@@ -144,22 +144,54 @@ WARIANTY[12] = dict(plik='porownanie-stylow-12', otw=('JEDNO WNĘTRZE, DWA POMYS
             ('POKÓJ', 'Aksamit i bordo czy cegła, zieleń', [('49', 0.42, ''), ('118+98', 0.50, DUO), ('118', 0.50, S1), ('98F', 0.50, S2)],
              [('duosrodek', 0.5), ('wgore', 0.45), ('wprawo', 0.45)], (1.0, 2.6, 1.1, 1.1))])
 for w in (11, 12): assert not {x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]} & set(P9 + P10)   # inne przejścia niż w rolkach 9–10
-WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
+# ---------- wersje językowe: JEZYK=en (nie LANG – to zmienna locale systemu). Nowy język = nowy słownik w SL + czasy lektora w WJ + głos w lektor_google.py ----------
+JEZ = os.environ.get('JEZYK', 'pl')
+SL = {'en': {'NA SPRZEDAŻ': 'FOR SALE', 'PRZED': 'BEFORE', 'PO': 'AFTER', 'stan bieżący': 'current state', 'STYL 1': 'STYLE 1', 'STYL 2': 'STYLE 2',
+             'propozycja aranżacji · wizualizacja': 'design proposal · visualisation',
+             'POKÓJ': 'ROOM', 'KUCHNIA': 'KITCHEN', 'KORYTARZ': 'HALLWAY', 'SALON': 'LIVING ROOM', 'SYPIALNIA': 'BEDROOM',
+             'Aksamit, złoto albo cegła, zieleń': 'Velvet, gold or brick, green', 'Oliwkowa klasyka albo nowoczesny marmur': 'Olive classic or modern marble',
+             'Korytarz, który robi pierwsze wrażenie': 'Hallway that makes a first impression', 'Kominek w kamieniu albo w cegle': 'Fireplace in stone or in brick',
+             'Sypialnia na spokojne wieczory': 'A bedroom for calm evenings',
+             'DWA STYLE. JEDNO MIESZKANIE.': 'TWO STYLES. ONE APARTMENT.', 'Styl 1 czy styl 2? · wizualizacja': 'Style 1 or style 2? · visualisation',
+             'STYL 1 CZY STYL 2?': 'STYLE 1 OR STYLE 2?', 'PROSIMY NAPISAĆ W KOMENTARZU': 'PLEASE TELL US IN THE COMMENTS',
+             'NAJWAŻNIEJSZE DANE': 'KEY FACTS', 'Mieszkanie z kominkiem · na sprzedaż': 'Apartment with a fireplace · for sale',
+             'POWIERZCHNIA': 'AREA', 'POKOJE': 'ROOMS', 'LOKALIZACJA': 'LOCATION', 'KONTAKT': 'CONTACT',
+             '70,2 m²': '70.2 m²', '3 pokoje + kuchnia': '3 rooms + kitchen', '70,2 m² · 3 pokoje + kuchnia': '70.2 m² · 3 rooms + kitchen',
+             'mieszkanie na sprzedaż': 'apartment for sale', 'odnowione i odświeżone · do wprowadzenia': 'renovated and refreshed · ready to move in',
+             'województwo warmińsko-mazurskie': 'Warmian-Masurian Voivodeship, Poland',
+             'KONTAKT W SPRAWIE SPRZEDAŻY': 'CONTACT ABOUT THE SALE', 'Zadzwoń': 'Call',
+             'Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn': 'METROHOUSE Olsztyn office: ul. 11 Listopada 13, Olsztyn',
+             'BIURO OLSZTYN: UL. 11 LISTOPADA 13': 'OLSZTYN OFFICE: UL. 11 LISTOPADA 13'}}
+WJ = {('en', 10): dict(totw=6.2, tpl=(5.1, 4.3, 3.0), duck=13.5,   # czasy pod angielskie zdania lektora (en-GB-Chirp3-HD-Algieba)
+                       glos=[(0, 0.15), (0, 2.2), (1, 0.2), (1, 3.25), (2, 0.25), (3, 0.25), (4, 0.25), (5, 0.25), (5, 2.2), (6, 0.2), (7, 0.2)])}
+T = lambda x: SL.get(JEZ, {}).get(x, x)
+WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]
+if JEZ != 'pl':
+    V = dict(V, **WJ[JEZ, WAR]); V.update(plik=f"{V['plik']}-{JEZ}", otw=tuple(map(T, V['otw'])), cta=T(V['cta']), cta2=T(V['cta2']), pasy=tuple(map(T, V['pasy'])),
+                                          serie4=[(T(n), T(h), [(z, cx, T(e)) for z, cx, e in uj], *rest) for n, h, uj, *rest in V['serie4']])
+    assert all(len(sr[1].split()) <= 6 for sr in V['serie4'])
+    WIZ, S1, S2 = T(WIZ), T(S1), T(S2)
+    for nazwa in ('text', 'fit', 'r_header'):   # literały plansz w generuj_rolke.py i silniku: tłumaczone w locie (dokładne dopasowanie, reszta bez zmian)
+        setattr(g, nazwa, (lambda f: lambda *a, **kw: f(*[T(x) if isinstance(x, str) else x for x in a], **kw))(getattr(g, nazwa)))
+PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
 for w in (4, 5, 6, 7, 8, 9, 10, 11, 12): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
 TAB = os.environ.get('TABLETKA', 'B' if WAR >= 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
-STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
-NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
+STAN, PRZED, PO = T('stan bieżący'), T('PRZED'), T('PO')   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
+NAD = 'OSTRÓDA · ' + T(r.POKOJE).upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
 HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8, 9, 10, 11, 12) for sr in WARIANTY[w]['serie4']]
 assert len(set(HASLA)) == len(HASLA) and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
-r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
+if JEZ != 'pl':   # telefon z numerem kierunkowym, etykieta, adres biura; kod QR (TEL_URI) bez zmian
+    r.TEL, r.ETYKIETA, r.BIURO = '+48 ' + r.TEL, T(r.ETYKIETA), tuple(map(T, r.BIURO)); r.END = r.endboard()
+    r.DANE = [tuple(map(T, d)) for d in r.DANE[:-1]] + [(T('KONTAKT'), r.OSOBA, f'{r.ROLA} · tel. {r.TEL}')]; r.CTA[3] = (T(r.CTA[3][0]),) + r.CTA[3][1:]
+r.DANE = [d for d in r.DANE if d[0] in map(T, ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT'))]   # plansza danych: tylko te cztery wiersze
 r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
 if 'cta2' in V: r.CTA[1] = (V['cta2'],) + r.CTA[1][1:]   # rolka 9: plansza CTA jest pytaniem
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
-assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} and 'KSIĘG' not in TXT.upper(), TXT
+assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} | ({'48'} if JEZ != 'pl' else set()) and 'KSIĘG' not in TXT.upper(), TXT
 
 ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {n.rstrip('NF') for sr in S4 for u in sr[2] for n in u[0].split('+')} | ({n.rstrip('NF') for n in OTWF[:3]} if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
@@ -560,16 +592,16 @@ def _pill_w(s, f): return round(ImageDraw.Draw(Image.new('L', (1, 1))).textlengt
 
 def kaps_przed(img, xc, f, y=460):
     """Jedna kapsuła z dwoma wierszami: PRZED / stan bieżący (otwarcia i okładki wariantów 3–5)."""
-    f2 = g.SANSB(26); w = max(_pill_w('PRZED', f), _pill_w(STAN, f2))
+    f2 = g.SANSB(26); w = max(_pill_w(PRZED, f), _pill_w(STAN, f2))
     g.panel(img, (xc - w // 2, y, xc + w // 2, y + 106), 0.86, 32, g.LIGHT + (255,))
-    g.text(img, (xc, y + 34), 'PRZED', f, g.WHITE, 'mm'); g.text(img, (xc, y + 78), STAN, f2, g.LIGHT, 'mm')
+    g.text(img, (xc, y + 34), PRZED, f, g.WHITE, 'mm'); g.text(img, (xc, y + 78), STAN, f2, g.LIGHT, 'mm')
 
 def etykiety_suwaka(img, xs, y=460):
     """PRZED po lewej stronie linii, PO po prawej – jadą razem z suwakiem (tylko gdy mieszczą się w kadrze)."""
-    f = r.CIEZKI(40); wa, wb = _pill_w('PRZED', f), _pill_w('PO', f)
+    f = r.CIEZKI(40); wa, wb = _pill_w(PRZED, f), _pill_w(PO, f)
     if WAR >= 3: wa = max(wa, _pill_w(STAN, g.SANSB(26)))
-    if xs - 80 - wa >= 20: kaps_przed(img, xs - 80 - wa // 2, f, y) if WAR >= 3 else g.pill(img, xs - 80 - wa, y, 'PRZED', f, 'real')
-    if xs + 80 + wb <= W - 20: g.pill(img, xs + 80, y, 'PO', f, 'ai')
+    if xs - 80 - wa >= 20: kaps_przed(img, xs - 80 - wa // 2, f, y) if WAR >= 3 else g.pill(img, xs - 80 - wa, y, PRZED, f, 'real')
+    if xs + 80 + wb <= W - 20: g.pill(img, xs + 80, y, PO, f, 'ai')
 
 # --- wariant 1 ---
 def h_suwak(img, lt, u, lp):
@@ -580,7 +612,7 @@ def h_suwak(img, lt, u, lp):
 
 STEMPEL = Image.new('RGBA', (460, 300), (0, 0, 0, 0))
 ImageDraw.Draw(STEMPEL).rounded_rectangle((0, 0, 459, 299), 40, fill=ZOLTY, outline=g.BLACK, width=6)
-ImageDraw.Draw(STEMPEL).text((230, 150), 'PO', font=r.WASKI(250), fill=g.BLACK, anchor='mm')   # czerń na żółtym: 14:1
+ImageDraw.Draw(STEMPEL).text((230, 150), PO, font=r.WASKI(250), fill=g.BLACK, anchor='mm')   # czerń na żółtym: 14:1
 def h_blysk(img, lt, u, lp):
     """Po błysku stempel „PO” uderza w kadr (z dużego do właściwego rozmiaru), chwilę zostaje i gaśnie."""
     s = lt - T_PRZED - 0.25                       # od szczytu błysku
@@ -676,7 +708,7 @@ def h_wjazd(img, lt, u, lp):
     y = Y0 + PH - 96 - round(30 * abs(math.sin(math.pi * lt * 3)))
     def dr(d):
         d.rounded_rectangle((390, y, 690, y + 200), 30, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=5)
-        d.text((500, y + 48), 'PO', font=r.CIEZKI(54), fill=g.BLACK + (255,), anchor='mm')        # czerń na żółtym: 14:1
+        d.text((500, y + 48), PO, font=r.CIEZKI(54), fill=g.BLACK + (255,), anchor='mm')        # czerń na żółtym: 14:1
         d.polygon([(590, y + 68), (620, y + 26), (650, y + 68)], fill=g.BLACK + (255,))
     _warstwa(img, dr)
 
@@ -871,7 +903,7 @@ def _hpor(img, lt, u, przed, po, strz):
     def dr(tg, ck):
         f = r.CIEZKI(40)
         for x, y in przed: kaps_przed(tg, x, f, y)
-        g.pill(tg, po[0] - _pill_w('PO', f) // 2, po[1], 'PO', f, 'ai')
+        g.pill(tg, po[0] - _pill_w(PO, f) // 2, po[1], PO, f, 'ai')
     g.faded(img, min(1, (u - 0.1) / 0.06, (0.84 - u) / 0.06), dr)
 def h_porp(img, lt, u, lp): _hpor(img, lt, u, [(W // 4, 460)], (3 * W // 4, 460), [(W - 110, CY, 180)])
 def h_porl(img, lt, u, lp): _hpor(img, lt, u, [(3 * W // 4, 460)], (W // 4, 460), [(110, CY, 0)])
@@ -949,10 +981,10 @@ def para(k):
         HOOK[kind](img, lt, u, lp)
         g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,))
         c = min(1, u * 2.2) if kind == 'wjazd' else u          # wjazd zasłania PRZED już w pierwszej połowie przejścia
-        if c < 0.5: podpis(img, nazwa, 'PRZED', g.WHITE, '', 1 - 2 * c)
+        if c < 0.5: podpis(img, nazwa, PRZED, g.WHITE, '', 1 - 2 * c)
         else:
             puls = 1 + 0.14 * abs(math.sin(2 * math.pi * lp)) if kind == 'kolo' and 0 < lp < 1 else 1   # sypialnia 1: napis PO pulsuje
-            podpis(img, nazwa, 'PO', ZOLTY, WIZ, 2 * c - 1, puls); haslo(img, has, ease(2 * c - 1))
+            podpis(img, nazwa, PO, ZOLTY, WIZ, 2 * c - 1, puls); haslo(img, has, ease(2 * c - 1))
         return img
     return at, T_PRZED + T + T_PO
 
@@ -986,7 +1018,7 @@ def seria(k):
         lt2 = lp1 - T_DZIEN + T_PRZED                                   # czas hooka 2 liczony tak, by przejście zaczynało się w T_PRZED
         if lt2 >= 0.2: HOOK[tr2](img, lt2, u2, lp2)
         g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,))
-        if u1 < 0.5: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, 1 - 2 * u1)
+        if u1 < 0.5: podpis(img, nazwa, PRZED, g.WHITE, STAN, 1 - 2 * u1)
         elif u2 < 0.5: podpis(img, nazwa, E_DZIEN, ZOLTY, WIZ, 2 * u1 - 1 if u1 < 1 else 1 - 2 * u2)
         else: podpis(img, nazwa, E_NOC, ZOLTY, WIZ, 2 * u2 - 1)
         haslo(img, has, ease(2 * u1 - 1)); return img
@@ -1011,9 +1043,9 @@ def seria_n(k):
         if '+' in uj[i][0]: duo_opis(img, nazwa, has, a); return img
         g.faded(img, a if '+' in uj[j + (c < 0.5)][0] else 1, lambda tg, ck: g.panel(tg, PANEL, ALFA, 24, ZOLTY + (255,)))   # panel znika i wraca tylko przy kadrze z dwoma stylami
         if prz[j][0].startswith('por') and 0 < u < 1:      # rolka 11: w trakcie porównania panel opisuje obie strony
-            if u < 0.06: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, 1 - u / 0.06)
-            else: podpis(img, nazwa, *(('PRZED · PO', ZOLTY, 'PO: ' + WIZ) if u < 0.88 else ('PO', ZOLTY, WIZ)), min(1, abs(u - 0.06) / 0.06, abs(u - 0.88) / 0.06))
-        elif i == 0: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, a)
+            if u < 0.06: podpis(img, nazwa, PRZED, g.WHITE, STAN, 1 - u / 0.06)
+            else: podpis(img, nazwa, *((PRZED + ' · ' + PO, ZOLTY, PO + ': ' + WIZ) if u < 0.88 else (PO, ZOLTY, WIZ)), min(1, abs(u - 0.06) / 0.06, abs(u - 0.88) / 0.06))
+        elif i == 0: podpis(img, nazwa, PRZED, g.WHITE, STAN, a)
         else: podpis(img, nazwa, uj[i][2], ZOLTY, WIZ, a)
         haslo(img, has, ease(2 * U[0] - 1)); return img
     return at, dur
