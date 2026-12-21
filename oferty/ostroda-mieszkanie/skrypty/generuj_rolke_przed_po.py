@@ -120,16 +120,36 @@ WARIANTY[10] = dict(plik='lektor-10', otw=('DWA STYLE. JEDNO MIESZKANIE.', 'Styl
             ('SALON', 'Kominek w kamieniu albo w cegle', [('45', 0.44, ''), ('120F', 0.50, S1), ('85F', 0.50, S2)], [('wyjrog', 0.4), ('wlewa', 0.4)], (0.9, 0.7, 0.75)),
             ('SYPIALNIA', 'Sypialnia na spokojne wieczory', [('48', 0.45, ''), ('123', 0.42, S1), ('100', 0.55, S2)], [('chowlg', 0.5), ('ukosld', 0.5)], (0.9, 1.6, 1.65))])
 P10 = [x[0] for sr in WARIANTY[10]['serie4'] for x in sr[3]]; assert all(len(sr[2]) <= 3 for sr in WARIANTY[10]['serie4']) and not set(P10) & set(P9)   # najwyżej 2 PO; inne przejścia niż w rolce 9
+# Rolki 11–12: lektor porównuje (nagranie sklejone z osobnych zdań pod początki serii, lektor=0). 11: PRZED → porównanie w podzielonym kadrze
+# (przejścia por*: linia staje w połowie, potem odsłania całe PO) → PO. 12: PRZED → dwa style naraz (zdjęcie 'a+b': STYL 1 u góry, STYL 2 na dole).
+DUO = S1 + ' · ' + S2
+WARIANTY[11] = dict(plik='porownanie-11', otw=('PORÓWNAJMY: DZIŚ I PO ZMIANIE', 'Przed i po · wizualizacja'), cta='KTÓRA ZMIANA NAJLEPSZA?',
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', totw=3.3, tpl=(7.8, 5.5, 3.0), lektor=0.0, duck=14.5,
+    muz=('velariomusic-peaceful-music-605271.mp3', 100.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('43', '95', '95', 0.44),
+    serie4=[('KUCHNIA', 'Szałwiowa zieleń, podłoga w jodełkę', [('43', 0.42, ''), ('95', 0.45, 'PO')], [('porp', 3.0)], (1.3, 2.75)),
+            ('SALON', 'Dziś biel, po zmianie ochra', [('45F', 0.50, ''), ('89F', 0.50, 'PO')], [('porl', 2.6)], (1.0, 1.6)),
+            ('ŁAZIENKA', 'Po zmianie cegła i drewno', [('52', 0.50, ''), ('96', 0.50, 'PO')], [('porg', 2.2)], (0.8, 1.5)),
+            ('KORYTARZ', 'Wieczorem elegancki i przytulny', [('125', 0.50, ''), ('106', 0.50, 'PO')], [('pord', 2.1)], (0.7, 1.9)),
+            ('SYPIALNIA', 'Cegła i ciepłe światło', [('48', 0.45, ''), ('101', 0.55, 'PO')], [('pors', 2.1)], (0.7, 5.65))])
+WARIANTY[12] = dict(plik='porownanie-stylow-12', otw=('JEDNO WNĘTRZE, DWA POMYSŁY', 'Styl 1 czy styl 2? · wizualizacja'), cta='STYL 1 CZY STYL 2?',
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), totw=3.6, tpl=(7.8, 3.9, 3.0), lektor=0.0, duck=14.5,
+    muz=('atlasaudio-calm-music-594874.mp3', 79.8), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('45', '87', '121', 0.44),
+    serie4=[('SALON', 'Szmaragd z kryształem czy cegła, bordo', [('45', 0.44, ''), ('87+121', 0.50, DUO)], [('duolp', 0.5)], (0.9, 4.0)),
+            ('KUCHNIA', 'Głęboka czerwień czy oliwkowa zieleń?', [('43', 0.42, ''), ('113+114', 0.50, DUO)], [('duoszczeki', 0.5)], (0.85, 3.1)),
+            ('SYPIALNIA', 'Len i cegła czy oliwka, złoto', [('48', 0.45, ''), ('99+124', 0.50, DUO)], [('duopl', 0.5)], (1.0, 3.7)),
+            ('POKÓJ', 'Aksamit i bordo czy cegła, zieleń', [('49', 0.42, ''), ('118+98', 0.50, DUO), ('118', 0.50, S1), ('98F', 0.50, S2)],
+             [('duosrodek', 0.5), ('wgore', 0.45), ('wprawo', 0.45)], (0.9, 3.1, 1.6, 1.9))])
+for w in (11, 12): assert not {x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]} & set(P9 + P10)   # inne przejścia niż w rolkach 9–10
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
-for w in (4, 5, 6, 7, 8, 9, 10): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
+for w in (4, 5, 6, 7, 8, 9, 10, 11, 12): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
 TAB = os.environ.get('TABLETKA', 'B' if WAR >= 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
 STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
 NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
-HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8, 9, 10) for sr in WARIANTY[w]['serie4']]
+HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8, 9, 10, 11, 12) for sr in WARIANTY[w]['serie4']]
 assert len(set(HASLA)) == len(HASLA) and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
 r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
 r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
@@ -137,7 +157,7 @@ if 'cta2' in V: r.CTA[1] = (V['cta2'],) + r.CTA[1][1:]   # rolka 9: plansza CTA 
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
 assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} and 'KSIĘG' not in TXT.upper(), TXT
 
-ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {u[0].rstrip('NF') for sr in S4 for u in sr[2]} | ({n.rstrip('NF') for n in OTWF[:3]} if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
+ZDJ = sorted({n for p in PARY for n in p[:2]} | {n.rstrip('N') for sr in SERIE for n in sr[1:4]} | {n.rstrip('NF') for sr in S4 for u in sr[2] for n in u[0].split('+')} | ({n.rstrip('NF') for n in OTWF[:3]} if WAR >= 3 else set()) | {'43', '44', '57'} - ({'57'} if WAR == 1 else {'44'} if WAR == 2 else set()))
 assert all(glob.glob(f'{g.SRC}/{n}.*') for n in ZDJ), 'brak zdjęć w FOTO_DIR'
 FOTO = {n: g.warm(g.src(n), True) for n in ZDJ}                          # ten sam preset dla przed i po
 r.BG['15'] = r.BG['16'] = g.dark_bg(W, H, '43')                          # tło plansz danych i CTA: rozmyta kuchnia
@@ -160,9 +180,17 @@ def wpasuj(im, k=2):
     assert PH / 2 - (PH / 2 - y / k) * 1.05 >= FIT_Y[0] - 40 and PH / 2 + ((y + fh) / k - PH / 2) * 1.05 <= FIT_Y[1]     # także przy pełnym najeździe nic nie wchodzi pod hasło
     out.paste(im.resize((fw, fh), Image.LANCZOS), (x, y)); ImageDraw.Draw(out).rectangle((x - 3 * k, y - 3 * k, x + fw + 3 * k - 1, y + fh + 3 * k - 1), outline=ZOLTY, width=3 * k)
     return out
+def duo(a, b, k=2):
+    """Rolka 12: dwa style w jednym polu – pierwszy u góry, drugi na dole, każde zdjęcie przycięte do połowy pola; żółta linia podziału."""
+    w, h = W * k, PH * k // 2; out = Image.new('RGB', (w, 2 * h))
+    for i, n in enumerate((a, b)):
+        im = FOTO[n]; sk = max(w / im.width, h / im.height); im = im.resize((round(im.width * sk) + 1, round(im.height * sk) + 1), Image.LANCZOS)
+        out.paste(im.crop(((im.width - w) // 2, (im.height - h) // 2, (im.width + w) // 2, (im.height + h) // 2)), (0, i * h))
+    d = ImageDraw.Draw(out); d.rectangle((0, h - 7 * k, w, h + 6 * k), fill=g.BLACK); d.rectangle((0, h - 4 * k, w, h + 3 * k), fill=ZOLTY); return out
 for n in [n for sr in SERIE for n in sr[1:4]] + [u[0] for sr in S4 for u in sr[2]] + (list(OTWF[:3]) if WAR >= 6 else []):
     if n.endswith('N'): FOTO[n] = wieczor(FOTO[n[:-1]])
     if n.endswith('F'): FOTO[n] = wpasuj(FOTO[n[:-1]])
+    if '+' in n: FOTO[n] = duo(*n.split('+'))
 SCRIM = r.SCRIM.crop((0, 0, W, PH))
 
 def pic(n, cx, z=1.0):
@@ -476,6 +504,46 @@ def t_zaslony(A, B, u):
     d = round(W / 2 * ease(u)); out = A(); b = B(); out.paste(b.crop((W // 2 - d, 0, W // 2, PH)), (0, 0)); out.paste(b.crop((W // 2, 0, W // 2 + d, PH)), (W - d, 0))
     for x in (d, W - d): _kraw(out, x - 4, 0, x + 3, PH)
     return out
+
+# --- rolka 11: porównanie – linia podziału dojeżdża do połowy, stoi (lekko się kołysze) i dopiero potem odsłania całe PO ---
+YP = 512   # pozioma linia podziału: połowa widocznej części pola (między etykietą kategorii a hasłem)
+def _por(u): return 0.5 * ease(u / 0.18) if u < 0.18 else 0.5 + 0.02 * math.sin((u - 0.18) / 0.62 * 2 * math.pi) if u < 0.8 else 0.5 + 0.5 * ease((u - 0.8) / 0.2)
+def _pory(f): return round(2 * f * YP if f < 0.5 else YP + (2 * f - 1) * (PH - YP))
+def _wklej(out, im, box):
+    if box[2] > box[0] and box[3] > box[1]: out.paste(im.crop(box), box[:2])
+def t_porp(A, B, u):
+    """PO wchodzi od prawej, PRZED zostaje po lewej."""
+    xs = round(W * (1 - _por(u))); out = B(); _wklej(out, A(), (0, 0, xs, PH)); suwak(out, xs); return out
+def t_porl(A, B, u):
+    """PO wchodzi od lewej, PRZED zostaje po prawej."""
+    xs = round(W * _por(u)); out = A(); _wklej(out, B(), (0, 0, xs, PH)); suwak(out, xs); return out
+def t_porg(A, B, u):
+    """PO wchodzi od góry, PRZED zostaje na dole."""
+    y = _pory(_por(u)); out = A(); _wklej(out, B(), (0, 0, W, y)); _kraw(out, 0, y - 4, W, y + 3); return out
+def t_pord(A, B, u):
+    """PO wchodzi od dołu, PRZED zostaje u góry."""
+    y = _pory(1 - _por(u)); out = B(); _wklej(out, A(), (0, 0, W, y)); _kraw(out, 0, y - 4, W, y + 3); return out
+def t_pors(A, B, u):
+    """PO otwiera się pasem od środka, PRZED zostaje po obu bokach."""
+    d = round(W / 2 * _por(u)); out = A(); _wklej(out, B(), (W // 2 - d, 0, W // 2 + d, PH))
+    for x in (W // 2 - d, W // 2 + d): _kraw(out, x - 4, 0, x + 3, PH)
+    return out
+# --- rolka 12: wejścia podwójnego kadru (B = pole z dwoma stylami); połówki wchodzą osobno ---
+def _duo(A, B, u, gt, dt):
+    """Górna połowa B przyjeżdża z kierunku gt=(dx, dy), dolna z dt (ułamki szerokości pola i wysokości połowy)."""
+    e = 1 - ease(u); out = A(); b = B(); h = PH // 2
+    for box, (dx, dy) in (((0, 0, W, h), gt), ((0, h, W, PH), dt)): out.paste(b.crop(box), (round(W * dx * e), box[1] + round(h * dy * e)))
+    return out
+def t_duolp(A, B, u): return _duo(A, B, u, (-1, 0), (1, 0))         # góra z lewej, dół z prawej
+def t_duopl(A, B, u): return _duo(A, B, u, (1, 0), (-1, 0))         # góra z prawej, dół z lewej
+def t_duoszczeki(A, B, u): return _duo(A, B, u, (0, -1), (0, 1))    # szczęki: góra z góry, dół z dołu
+def t_duosrodek(A, B, u):
+    """Oba style rozrastają się od linii podziału w górę i w dół."""
+    d = round(PH / 2 * ease(u)); h = PH // 2; out = A(); _wklej(out, B(), (0, h - d, W, h + d))
+    for y in (h - d, h + d): _kraw(out, 0, y - 4, W, y + 3)
+    return out
+def t_wgore(A, B, u): return _jazda(A, B, u, (0, -1), (0, 0), 'A')    # poprzednie ujęcie wyjeżdża w górę
+def t_wprawo(A, B, u): return _jazda(A, B, u, (1, 0), (0, 0), 'A')    # poprzednie ujęcie wyjeżdża w prawo
 
 TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
 
@@ -793,6 +861,25 @@ def h_ukosld(img, lt, u, lp): _strzalka(img, lt, u, 150, Y0 + PH - 560, -45)
 def h_chowlg(img, lt, u, lp): _strzalka(img, lt, u, 190, Y0 + 230, -135)
 def h_wyjrog(img, lt, u, lp): _strzalka(img, lt, u, 150, Y0 + PH - 560, -45)
 def h_zaslony(img, lt, u, lp): _strzalka(img, lt, u, 110, CY, 0); _strzalka(img, lt, u, W - 110, CY, 180)
+def _hpor(img, lt, u, przed, po, strz):
+    """Rolka 11: przed porównaniem strzałki w kierunku ruchu; w trakcie – kapsuła PRZED / stan bieżący i etykieta PO po swoich stronach linii."""
+    for s in strz: _strzalka(img, lt, u, *s)
+    def dr(tg, ck):
+        f = r.CIEZKI(40)
+        for x, y in przed: kaps_przed(tg, x, f, y)
+        g.pill(tg, po[0] - _pill_w('PO', f) // 2, po[1], 'PO', f, 'ai')
+    g.faded(img, min(1, (u - 0.1) / 0.06, (0.84 - u) / 0.06), dr)
+def h_porp(img, lt, u, lp): _hpor(img, lt, u, [(W // 4, 460)], (3 * W // 4, 460), [(W - 110, CY, 180)])
+def h_porl(img, lt, u, lp): _hpor(img, lt, u, [(3 * W // 4, 460)], (W // 4, 460), [(110, CY, 0)])
+def h_porg(img, lt, u, lp): _hpor(img, lt, u, [(W // 2, Y0 + YP + 40)], (W // 2, Y0 + 110), [(W // 2, Y0 + 150, 90)])
+def h_pord(img, lt, u, lp): _hpor(img, lt, u, [(W // 2, Y0 + 110)], (W // 2, Y0 + YP + 40), [(W // 2, 1060, -90)])
+def h_pors(img, lt, u, lp): _hpor(img, lt, u, [(135, 460), (W - 135, 460)], (W // 2, 460), [(W // 2 - 90, CY - 200, 180), (W // 2 + 90, CY - 200, 0)])
+def h_duolp(img, lt, u, lp): _strzalka(img, lt, u, 110, 600, 0); _strzalka(img, lt, u, W - 110, 1000, 180)
+def h_duopl(img, lt, u, lp): _strzalka(img, lt, u, W - 110, 600, 180); _strzalka(img, lt, u, 110, 1000, 0)
+def h_duoszczeki(img, lt, u, lp): _strzalka(img, lt, u, W // 2, Y0 + 150, 90); _strzalka(img, lt, u, W // 2, 1060, -90)
+def h_duosrodek(img, lt, u, lp): _strzalka(img, lt, u, W // 2 - 80, 640, -90); _strzalka(img, lt, u, W // 2 + 80, 780, 90)
+def h_wgore(img, lt, u, lp): _strzalka(img, lt, u, W // 2, 600, -90)
+def h_wprawo(img, lt, u, lp): _strzalka(img, lt, u, W - 150, 600, 0)
 
 HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
 assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9])) and all(x[0] in TR for sr in S4 for x in sr[3])
@@ -829,13 +916,21 @@ def podpis(img, nad, tyt, kol, linia, a=1.0, skala=1.0):
         if ck and linia == STAN: KAPS.add(nad)
     g.faded(img, a, dr)
 
-def haslo(img, s, a):
+def haslo(img, s, a, y=1188):
     """Hasło korzyści: żółta plakietka z czarnym napisem tuż nad panelem – nie zasłania etykiety PO."""
     def dr(tg, ck):
         f = g.fit(s, r.CIEZKI, 44, 820); w = ImageDraw.Draw(tg).textlength(s, font=f) + 64
-        ImageDraw.Draw(tg).rounded_rectangle((510 - w / 2, 1146, 510 + w / 2, 1230), 42, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=3)
-        g.text(tg, (510, 1188), s, f, g.BLACK + (255,), 'mm', ck)
+        ImageDraw.Draw(tg).rounded_rectangle((510 - w / 2, y - 42, 510 + w / 2, y + 42), 42, fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=3)
+        g.text(tg, (510, y), s, f, g.BLACK + (255,), 'mm', ck)
     g.faded(img, a, dr)
+
+def duo_opis(img, nazwa, has, a):
+    """Rolka 12, dwa style naraz (bez dużego panelu): etykieta każdej połowy, hasło na linii podziału, na dole wąska kapsuła z pomieszczeniem i podpisem wizualizacji."""
+    def dr(tg, ck):
+        f = r.CIEZKI(40); s = f'{nazwa} · {WIZ}'; f2 = g.fit(s, g.SANSB, 34, 900)
+        for e, y in zip(V['pasy'], (Y0 + 100, Y0 + PH // 2 + 64)): g.pill(tg, 40, y, e, f, 'ai')
+        g.pill(tg, (W - _pill_w(s, f2)) // 2, Y0 + PH - 96, s, f2, 'real')
+    g.faded(img, a, dr); haslo(img, has, a, Y0 + PH // 2)
 
 def klatka(reg):
     img = Image.new('RGBA', (W, H), g.BLACK + (255,)); img.paste(reg, (0, Y0)); return img
@@ -908,8 +1003,13 @@ def seria_n(k):
         for i, (s, (kind, T)) in enumerate(zip(st, prz)):               # hook: od 0,8 s przed swoim przejściem do początku następnego
             if (i == 0 or (lt - s + T_PRZED >= 0.2 and U[i - 1] >= 1)) and (i + 1 == len(prz) or U[i + 1] <= 0): HOOK[kind](img, lt - s + T_PRZED, U[i], lt - s - T)
         c = min(1, U[j] * 2.2) if prz[j][0] == 'wjazd' else U[j]          # wjazd zasłania poprzednie ujęcie już w pierwszej połowie przejścia
-        g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,)); i = j + (c >= 0.5); a = abs(2 * c - 1)
-        if i == 0: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, a)
+        i = j + (c >= 0.5); a = abs(2 * c - 1); u = U[j]
+        if '+' in uj[i][0]: duo_opis(img, nazwa, has, a); return img
+        g.faded(img, a if '+' in uj[j + (c < 0.5)][0] else 1, lambda tg, ck: g.panel(tg, PANEL, ALFA, 24, ZOLTY + (255,)))   # panel znika i wraca tylko przy kadrze z dwoma stylami
+        if prz[j][0].startswith('por') and 0 < u < 1:      # rolka 11: w trakcie porównania panel opisuje obie strony
+            if u < 0.06: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, 1 - u / 0.06)
+            else: podpis(img, nazwa, *(('PRZED · PO', ZOLTY, 'PO: ' + WIZ) if u < 0.88 else ('PO', ZOLTY, WIZ)), min(1, abs(u - 0.06) / 0.06, abs(u - 0.88) / 0.06))
+        elif i == 0: podpis(img, nazwa, 'PRZED', g.WHITE, STAN, a)
         else: podpis(img, nazwa, uj[i][2], ZOLTY, WIZ, a)
         haslo(img, has, ease(2 * U[0] - 1)); return img
     return at, dur
@@ -928,7 +1028,7 @@ def otw_pasy(lt, dur):
 SCN, t = [], 0; TO = V.get('totw', T_OTW); TPL = V.get('tpl', (3.2, 2.8, 3.2))
 # flagi: nowa z każdym nowym zdjęciem. Wariant 1: otwarcie pokazuje dwa (kuchnia przed i po), potem salon i pokój; wariant 2: sześć migawek otwarcia
 FLAGI_T = [0, 0.4] if WAR in (1, 5, 6, 7) else [i * T_OTW / 6 for i in range(6)] if WAR == 2 else [0, 0.3, 0.6, TO, TO + 1.0, TO + 3.0]   # 3: trzy pasy otwarcia + salon przed/dzień/wieczór
-for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak, 6: otw_suwak, 7: otw_suwak, 8: otw_pasy, 9: otw_pasy, 10: otw_pasy}[WAR], TO)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + list(zip((r.sc_dane, r.sc_cta, r.sc_end), TPL))):
+for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak, 6: otw_suwak, 7: otw_suwak, 8: otw_pasy, 9: otw_pasy, 10: otw_pasy, 11: otw_suwak, 12: otw_pasy}[WAR], TO)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + list(zip((r.sc_dane, r.sc_cta, r.sc_end), TPL))):
     SCN.append((t, dur, fn))
     if WAR in (1, 5, 6, 7) and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
     t += dur
@@ -962,14 +1062,14 @@ def miks_dzwonki(wideo, mp4):
     def glosnosc(x):
         x.astype(np.float32).tofile(tmp); return r.lufs([*surowe, '-i', tmp, '-af', 'ebur128=peak=true'])
     m *= 10 ** ((-16 - glosnosc(m)[0]) / 20); vo = None; mg = m   # mg: muzyka przed ściszeniem pod lektora – do niej odnosi się poziom dzwonka
-    if 'lektor' in V:   # lektor (plik spoza repo, LEKTOR=ścieżka): −16 LUFS; muzyka 13 dB ciszej tam, gdzie słychać głos, pełna w pauzach powyżej ok. 0,7 s i po ostatnim zdaniu
+    if 'lektor' in V:   # lektor (plik spoza repo, LEKTOR=ścieżka): −16 LUFS; muzyka 13 dB (rolki 11–12: 14,5 dB) ciszej tam, gdzie słychać głos, pełna w pauzach powyżej ok. 0,7 s i po ostatnim zdaniu
         raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.environ['LEKTOR'], *surowe, '-'], capture_output=True, check=True).stdout
         v = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); v *= 10 ** ((-16 - glosnosc(v)[0]) / 20)
         vo = np.zeros_like(m); a = int(V['lektor'] * SR); assert a + len(v) <= len(m); vo[a:a + len(v)] = v
         k = SR // 20; akt = (np.abs(vo).max(1)[:len(vo) // k * k].reshape(-1, k).max(1) > 10 ** (-40 / 20)).astype(float)       # ramki 50 ms z głosem
         akt = np.convolve(akt, np.ones(15), 'same') > 0                                                                        # mostkuje przerwy do ok. 0,7 s
         env = np.convolve(np.repeat(akt.astype(float), k), np.hanning(int(0.3 * SR)) / np.hanning(int(0.3 * SR)).sum(), 'same')   # miękkie zejście i powrót 0,3 s
-        env = np.pad(env, (0, len(m) - len(env))); mg = m.copy(); m = m * (1 - (1 - 10 ** (-13 / 20)) * env)[:, None]
+        env = np.pad(env, (0, len(m) - len(env))); mg = m.copy(); m = m * (1 - (1 - 10 ** (-V.get('duck', 13) / 20)) * env)[:, None]
         gl = np.repeat(akt, k); gl = np.pad(gl, (0, len(m) - len(gl))); rms = lambda x: 20 * math.log10(np.sqrt((x[gl] ** 2).mean()))
         print('lektor: %.1f s od %.1f s; RMS we fragmentach z głosem: lektor %.1f dBFS, muzyka %.1f dBFS (różnica %.1f dB); muzyka bez ściszenia %.1f dBFS' % (len(v) / SR, V['lektor'], rms(vo), rms(m), rms(vo) - rms(m), rms(mg)))
     mix = m.copy() if vo is None else m + vo; rap = []
@@ -993,7 +1093,7 @@ def frame_at(t, flagi=None):
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); plik = V['plik']
-    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8, 9, 10) else podzial(V.get('otwx', W // 2 + 60)), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8, 9, 10, 12) else podzial(V.get('otwx', W // 2 + 60)), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:
