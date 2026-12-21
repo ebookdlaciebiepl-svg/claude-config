@@ -110,35 +110,39 @@ WARIANTY[9] = dict(plik='dwa-style-9', otw=('TO SAMO MIESZKANIE. DWA STYLE.', 'K
             ('SYPIALNIA', 'Oliwka czy granat i złoto?', [('48', 0.45, ''), ('124', 0.42, S1), ('122', 0.42, S2)], [('chowanie', 0.7), ('ukos', 0.6)])])
 P9 = [x[0] for sr in WARIANTY[9]['serie4'] for x in sr[3]]; assert all(len(sr[2]) <= 3 for sr in WARIANTY[9]['serie4'])   # rolka 9: najwyżej 2 PO na serię
 assert not set(P9) & ({p[6] for v in WARIANTY.values() for p in v['pary']} | {x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])} | {x[0] for w in range(4, 9) for sr in WARIANTY[w]['serie4'] for x in sr[3]})   # żadne przejście rolki 9 nie było w rolkach 1–8
-# Rolka 10: jak 9, ale z lektorem – czasy serii pod nagranie (piąty element serii: czas PRZED i czasy kolejnych PO); początek serii 0,2 s przed zdaniem lektora
+# Rolka 10: jak 9, ale z lektorem – czasy serii pod nagranie (piąty element serii: czas PRZED i czasy kolejnych PO); początek serii 0,2–0,25 s przed zdaniem lektora.
+# glos: kolejne zdania nagrania (pliki lNN.wav w katalogu LEKTOR) = (numer sceny, sekunda sceny, w której zdanie się zaczyna)
 WARIANTY[10] = dict(plik='lektor-10', otw=('DWA STYLE. JEDNO MIESZKANIE.', 'Styl 1 czy styl 2? · wizualizacja'), cta='STYL 1 CZY STYL 2?',
-    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), totw=7.8, tpl=(4.3, 4.0, 3.0), lektor=0.3,
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), totw=8.0, tpl=(5.1, 3.9, 3.0),
+    glos=[(0, 0.15), (0, 3.6), (1, 0.2), (1, 3.05), (2, 0.25), (3, 0.25), (4, 0.25), (5, 0.25), (5, 2.6), (6, 0.2), (7, 0.2)],
     muz=('atlasaudio-calm-meditation-635573.mp3', 62.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('49', '117', '98', 0.60),
-    serie4=[('POKÓJ', 'Aksamit, złoto albo cegła, zieleń', [('49', 0.42, ''), ('117', 0.62, S1), ('98F', 0.50, S2)], [('nprawa', 0.5), ('pgora', 0.5)], (2.9, 1.55, 1.2)),
-            ('KUCHNIA', 'Oliwkowa klasyka albo nowoczesny marmur', [('43', 0.42, ''), ('112', 0.47, S1), ('109', 0.47, S2)], [('plewa', 0.4), ('wdol', 0.4)], (0.75, 0.85, 1.2)),
-            ('KORYTARZ', 'Korytarz, który robi pierwsze wrażenie', [('125', 0.50, ''), ('107', 0.50, 'PO')], [('zaslony', 0.45)], (0.7, 1.3)),
-            ('SALON', 'Kominek w kamieniu albo w cegle', [('45', 0.44, ''), ('120F', 0.50, S1), ('85F', 0.50, S2)], [('wyjrog', 0.4), ('wlewa', 0.4)], (0.9, 0.7, 0.75)),
-            ('SYPIALNIA', 'Sypialnia na spokojne wieczory', [('48', 0.45, ''), ('123', 0.42, S1), ('100', 0.55, S2)], [('chowlg', 0.5), ('ukosld', 0.5)], (0.9, 1.6, 1.65))])
+    serie4=[('POKÓJ', 'Aksamit, złoto albo cegła, zieleń', [('49', 0.42, ''), ('117', 0.62, S1), ('98F', 0.50, S2)], [('nprawa', 0.5), ('pgora', 0.5)], (3.0, 1.2, 1.5)),
+            ('KUCHNIA', 'Oliwkowa klasyka albo nowoczesny marmur', [('43', 0.42, ''), ('112', 0.47, S1), ('109', 0.47, S2)], [('plewa', 0.4), ('wdol', 0.4)], (0.7, 1.05, 1.45)),
+            ('KORYTARZ', 'Korytarz, który robi pierwsze wrażenie', [('125', 0.50, ''), ('107', 0.50, 'PO')], [('zaslony', 0.45)], (0.7, 1.45)),
+            ('SALON', 'Kominek w kamieniu albo w cegle', [('45', 0.44, ''), ('120F', 0.50, S1), ('85F', 0.50, S2)], [('wyjrog', 0.4), ('wlewa', 0.4)], (1.3, 1.0, 0.85)),
+            ('SYPIALNIA', 'Sypialnia na spokojne wieczory', [('48', 0.45, ''), ('123', 0.42, S1), ('100', 0.55, S2)], [('chowlg', 0.5), ('ukosld', 0.5)], (0.8, 0.9, 3.1))])
 P10 = [x[0] for sr in WARIANTY[10]['serie4'] for x in sr[3]]; assert all(len(sr[2]) <= 3 for sr in WARIANTY[10]['serie4']) and not set(P10) & set(P9)   # najwyżej 2 PO; inne przejścia niż w rolce 9
-# Rolki 11–12: lektor porównuje (nagranie sklejone z osobnych zdań pod początki serii, lektor=0). 11: PRZED → porównanie w podzielonym kadrze
+# Rolki 11–12: lektor porównuje. 11: PRZED → porównanie w podzielonym kadrze
 # (przejścia por*: linia staje w połowie, potem odsłania całe PO) → PO. 12: PRZED → dwa style naraz (zdjęcie 'a+b': STYL 1 u góry, STYL 2 na dole).
 DUO = S1 + ' · ' + S2
 WARIANTY[11] = dict(plik='porownanie-11', otw=('PORÓWNAJMY: DZIŚ I PO ZMIANIE', 'Przed i po · wizualizacja'), cta='KTÓRA ZMIANA NAJLEPSZA?',
-    cta2='PROSIMY NAPISAĆ W KOMENTARZU', totw=3.3, tpl=(7.8, 5.5, 3.0), lektor=0.0, duck=14.5,
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', totw=2.6, tpl=(7.3, 5.4, 3.0), duck=14.0,
+    glos=[(0, 0.3), (1, 0.25), (2, 0.25), (3, 0.25), (4, 0.25), (5, 0.25), (5, 4.5), (6, 0.15), (6, 2.95), (7, 0.15)],
     muz=('velariomusic-peaceful-music-605271.mp3', 100.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('43', '95', '95', 0.44),
-    serie4=[('KUCHNIA', 'Szałwiowa zieleń, podłoga w jodełkę', [('43', 0.42, ''), ('95', 0.45, 'PO')], [('porp', 3.0)], (1.3, 2.75)),
-            ('SALON', 'Dziś biel, po zmianie ochra', [('45F', 0.50, ''), ('89F', 0.50, 'PO')], [('porl', 2.6)], (1.0, 1.6)),
-            ('ŁAZIENKA', 'Po zmianie cegła i drewno', [('52', 0.50, ''), ('96', 0.50, 'PO')], [('porg', 2.2)], (0.8, 1.5)),
-            ('KORYTARZ', 'Wieczorem elegancki i przytulny', [('125', 0.50, ''), ('106', 0.50, 'PO')], [('pord', 2.1)], (0.7, 1.9)),
-            ('SYPIALNIA', 'Cegła i ciepłe światło', [('48', 0.45, ''), ('101', 0.55, 'PO')], [('pors', 2.1)], (0.7, 5.65))])
+    serie4=[('KUCHNIA', 'Szałwiowa zieleń, podłoga w jodełkę', [('43', 0.42, ''), ('95', 0.45, 'PO')], [('porp', 1.75)], (2.4, 2.45)),
+            ('SALON', 'Dziś biel, po zmianie ochra', [('45F', 0.50, ''), ('89F', 0.50, 'PO')], [('porl', 1.4)], (1.8, 1.4)),
+            ('ŁAZIENKA', 'Po zmianie cegła i drewno', [('52', 0.50, ''), ('96', 0.50, 'PO')], [('porg', 1.4)], (1.4, 1.4)),
+            ('KORYTARZ', 'Wieczorem elegancki i przytulny', [('125', 0.50, ''), ('106', 0.50, 'PO')], [('pord', 1.4)], (0.9, 1.6)),
+            ('SYPIALNIA', 'Cegła i ciepłe światło', [('48', 0.45, ''), ('101', 0.55, 'PO')], [('pors', 1.5)], (1.0, 4.7))])
 WARIANTY[12] = dict(plik='porownanie-stylow-12', otw=('JEDNO WNĘTRZE, DWA POMYSŁY', 'Styl 1 czy styl 2? · wizualizacja'), cta='STYL 1 CZY STYL 2?',
-    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), totw=3.6, tpl=(7.8, 3.9, 3.0), lektor=0.0, duck=14.5,
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), totw=4.1, tpl=(8.1, 7.0, 3.0), duck=14.5,
+    glos=[(0, 0.3), (1, 0.25), (2, 0.25), (3, 0.25), (4, 0.25), (4, 4.3), (5, 0.15), (5, 3.6), (6, 0.15)],
     muz=('atlasaudio-calm-music-594874.mp3', 79.8), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('45', '87', '121', 0.44),
-    serie4=[('SALON', 'Szmaragd z kryształem czy cegła, bordo', [('45', 0.44, ''), ('87+121', 0.50, DUO)], [('duolp', 0.5)], (0.9, 4.0)),
-            ('KUCHNIA', 'Głęboka czerwień czy oliwkowa zieleń?', [('43', 0.42, ''), ('113+114', 0.50, DUO)], [('duoszczeki', 0.5)], (0.85, 3.1)),
-            ('SYPIALNIA', 'Len i cegła czy oliwka, złoto', [('48', 0.45, ''), ('99+124', 0.50, DUO)], [('duopl', 0.5)], (1.0, 3.7)),
+    serie4=[('SALON', 'Szmaragd z kryształem czy cegła, bordo', [('45', 0.44, ''), ('87+121', 0.50, DUO)], [('duolp', 0.5)], (1.1, 3.6)),
+            ('KUCHNIA', 'Głęboka czerwień czy oliwkowa zieleń?', [('43', 0.42, ''), ('113+114', 0.50, DUO)], [('duoszczeki', 0.5)], (0.9, 2.6)),
+            ('SYPIALNIA', 'Len i cegła czy oliwka, złoto', [('48', 0.45, ''), ('99+124', 0.50, DUO)], [('duopl', 0.5)], (1.2, 3.2)),
             ('POKÓJ', 'Aksamit i bordo czy cegła, zieleń', [('49', 0.42, ''), ('118+98', 0.50, DUO), ('118', 0.50, S1), ('98F', 0.50, S2)],
-             [('duosrodek', 0.5), ('wgore', 0.45), ('wprawo', 0.45)], (0.9, 3.1, 1.6, 1.9))])
+             [('duosrodek', 0.5), ('wgore', 0.45), ('wprawo', 0.45)], (1.0, 2.6, 1.1, 1.1))])
 for w in (11, 12): assert not {x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]} & set(P9 + P10)   # inne przejścia niż w rolkach 9–10
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
@@ -1062,16 +1066,22 @@ def miks_dzwonki(wideo, mp4):
     def glosnosc(x):
         x.astype(np.float32).tofile(tmp); return r.lufs([*surowe, '-i', tmp, '-af', 'ebur128=peak=true'])
     m *= 10 ** ((-16 - glosnosc(m)[0]) / 20); vo = None; mg = m   # mg: muzyka przed ściszeniem pod lektora – do niej odnosi się poziom dzwonka
-    if 'lektor' in V:   # lektor (plik spoza repo, LEKTOR=ścieżka): −16 LUFS; muzyka 13 dB (rolki 11–12: 14,5 dB) ciszej tam, gdzie słychać głos, pełna w pauzach powyżej ok. 0,7 s i po ostatnim zdaniu
-        raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', os.environ['LEKTOR'], *surowe, '-'], capture_output=True, check=True).stdout
-        v = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(float); v *= 10 ** ((-16 - glosnosc(v)[0]) / 20)
-        vo = np.zeros_like(m); a = int(V['lektor'] * SR); assert a + len(v) <= len(m); vo[a:a + len(v)] = v
+    if 'glos' in V:   # lektor: katalog LEKTOR (poza repo) ze zdaniami lNN.wav ze skrypty/lektor_google.py; głos −16 LUFS; muzyka 13 dB (rolka 11: 14 dB, rolka 12: 14,5 dB) ciszej tam, gdzie słychać głos, pełna w pauzach powyżej ok. 0,7 s i po ostatnim zdaniu
+        def zdanie(i):   # bez ciszy na brzegach (zostaje 20 ms zapasu)
+            x = np.frombuffer(subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', '%s/l%02d.wav' % (os.environ['LEKTOR'], i), '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-'], capture_output=True, check=True).stdout, np.float32).astype(float)
+            j = np.flatnonzero(np.abs(x) > 10 ** (-45 / 20)); return x[max(0, j[0] - SR // 50):j[-1] + SR // 50]
+        zd = [zdanie(i) for i in range(len(V['glos']))]; vo = np.zeros_like(m); kon = 0
+        wzm = 10 ** ((-16 - glosnosc(np.repeat(np.concatenate(zd)[:, None], 2, 1))[0]) / 20)
+        for x, (sc, od) in zip(zd, V['glos']):
+            a = int((SCN[sc][0] + od) * SR); assert kon <= a and a + len(x) <= len(m), 'zdania lektora nachodzą na siebie albo wychodzą poza rolkę'; kon = a + len(x)
+            vo[a:kon] += (x * wzm)[:, None]; print('lektor: %6.2f – %6.2f s' % (a / SR, kon / SR))
         k = SR // 20; akt = (np.abs(vo).max(1)[:len(vo) // k * k].reshape(-1, k).max(1) > 10 ** (-40 / 20)).astype(float)       # ramki 50 ms z głosem
         akt = np.convolve(akt, np.ones(15), 'same') > 0                                                                        # mostkuje przerwy do ok. 0,7 s
-        env = np.convolve(np.repeat(akt.astype(float), k), np.hanning(int(0.3 * SR)) / np.hanning(int(0.3 * SR)).sum(), 'same')   # miękkie zejście i powrót 0,3 s
+        okno = np.hanning(int(0.3 * SR)); n = len(akt) * k + len(okno) - 1    # splot 'same' przez FFT (bezpośredni np.convolve liczył się minutami)
+        env = np.fft.irfft(np.fft.rfft(np.repeat(akt.astype(float), k), n) * np.fft.rfft(okno / okno.sum(), n), n)[(len(okno) - 1) // 2:][:len(akt) * k]   # miękkie zejście i powrót 0,3 s
         env = np.pad(env, (0, len(m) - len(env))); mg = m.copy(); m = m * (1 - (1 - 10 ** (-V.get('duck', 13) / 20)) * env)[:, None]
         gl = np.repeat(akt, k); gl = np.pad(gl, (0, len(m) - len(gl))); rms = lambda x: 20 * math.log10(np.sqrt((x[gl] ** 2).mean()))
-        print('lektor: %.1f s od %.1f s; RMS we fragmentach z głosem: lektor %.1f dBFS, muzyka %.1f dBFS (różnica %.1f dB); muzyka bez ściszenia %.1f dBFS' % (len(v) / SR, V['lektor'], rms(vo), rms(m), rms(vo) - rms(m), rms(mg)))
+        print('lektor: %d zdań, %.1f s; RMS we fragmentach z głosem: lektor %.1f dBFS, muzyka %.1f dBFS (różnica %.1f dB); muzyka bez ściszenia %.1f dBFS' % (len(zd), sum(map(len, zd)) / SR, rms(vo), rms(m), rms(vo) - rms(m), rms(mg)))
     mix = m.copy() if vo is None else m + vo; rap = []
     for i, t0 in enumerate(DZWONKI_T):
         a = max(0, int((t0 - 0.05) * SR)); dz = dzwonek(1568 * (1, 9 / 8, 5 / 4, 3 / 2, 5 / 3, 2)[i % 6])[:len(m) - a]   # pentatonika od G6 w górę
@@ -1080,6 +1090,7 @@ def miks_dzwonki(wideo, mp4):
         rap.append((t0, a / SR, db(np.abs(dz).max()), db(sm), db(rms(m[a:a + SR // 2])), db(rms(mix[a:a + SR // 2])), db(np.abs(mix[a:a + SR]).max())))
     mix *= 10 ** ((-16 - glosnosc(mix)[0]) / 20); mix.astype(np.float32).tofile(tmp)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', wideo, *surowe, '-i', tmp, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+                    *(['-af', 'alimiter=limit=0.8:level=0:attack=2:release=40'] if 'glos' in V else []),   # szczyty głosu lektora: ogranicznik, żeby true peak został pod −1 dBTP
                     '-c:a', 'aac', '-b:a', '192k', '-ar', str(SR), '-shortest', '-movflags', '+faststart', mp4], check=True); os.remove(tmp)
     i, tp = r.lufs(['-i', mp4, '-map', '0:a', '-af', 'ebur128=peak=true']); assert abs(i + 16) < 0.7 and tp <= -1, (i, tp)
     print('dzwonki (start serii s | start dźwięku s | szczyt dzwonka dBFS | szczyt muzyki 1 s dBFS | RMS 0,5 s muzyka -> miks dBFS | szczyt miksu dBFS):')

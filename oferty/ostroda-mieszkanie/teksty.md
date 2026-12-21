@@ -701,7 +701,7 @@ Koncepcja jak w rolce nr 9, ale zaczyna się od pokoju i ma lektora. Pokój, kuc
 
 ## Tekst lektora
 
-Głos jest syntetyczny (ElevenLabs, głos „Julian – Warm & Natural Narrator”, model Eleven Multilingual v2); to nie jest nagranie agenta ani żadnej osoby związanej z ofertą.
+Głos jest syntetyczny (Google Cloud Text-to-Speech, głos Algieba (męski), `pl-PL-Chirp3-HD-Algieba`); to nie jest nagranie agenta ani żadnej osoby związanej z ofertą. Nagranie złożone z osobnych zdań, ułożonych pod początki serii.
 
 Ostróda, ulica Jedenastego Listopada. Siedemdziesiąt przecinek dwa metra kwadratowego, trzy pokoje i kuchnia.
 Jedno mieszkanie – dwa zupełnie różne style.
@@ -769,9 +769,9 @@ Dwa style, jedno mieszkanie – z lektorem. Ostróda, ul. 11 Listopada 13A/1, 70
 
 ## Napisy na rolce nr 10 (kontrola)
 
-Czasy serii dopasowane do nagrania lektora (lektor od 0,3 s; każda seria zaczyna się 0,2 s przed swoim zdaniem). Hasła na ekranie powtarzają treść lektora. Pod każdym ujęciem „po” podpis „propozycja aranżacji · wizualizacja”; tabletka B; dzwoneczek na początku serii.
+Czasy serii dopasowane do nagrania lektora (każda seria zaczyna się 0,2–0,25 s przed swoim zdaniem; zdanie o wizualizacjach lektor mówi na ostatnim ujęciu sypialni). Hasła na ekranie powtarzają treść lektora. Pod każdym ujęciem „po” podpis „propozycja aranżacji · wizualizacja”; tabletka B; dzwoneczek na początku serii.
 
-1. Otwarcie 7,8 s i okładka (pokój w trzech pasach 49 | 117 | 98: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · DWA STYLE. JEDNO MIESZKANIE. · Styl 1 czy styl 2? · wizualizacja
+1. Otwarcie 8,0 s (lektor czyta adres, metraż i liczbę pokoi) i okładka (pokój w trzech pasach 49 | 117 | 98: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · DWA STYLE. JEDNO MIESZKANIE. · Styl 1 czy styl 2? · wizualizacja
 2. POKÓJ (49 → 117 → 98, zdjęcie 98 w całości w kadrze) – „Aksamit, złoto albo cegła, zieleń” (przykrycie od prawej → spychanie z góry)
 3. KUCHNIA (43 → 112 → 109) – „Oliwkowa klasyka albo nowoczesny marmur” (wypychanie z lewej → wyjazd w dół)
 4. KORYTARZ (125 → 107, jedno ujęcie „PO”) – „Korytarz, który robi pierwsze wrażenie” (zasłony do środka)
@@ -787,7 +787,7 @@ Lektor porównuje stan bieżący z propozycją aranżacji. W każdym pomieszczen
 
 ## Tekst lektora
 
-Głos jest syntetyczny (vidIQ, głos „Adam – Serious, Rich, and Smoky”) – inny lektor niż w rolce nr 10; to nie jest nagranie agenta ani żadnej osoby związanej z ofertą. Nagranie złożone z osobnych zdań, każde zaczyna się 0,25 s po początku swojej serii.
+Głos jest syntetyczny (Google Cloud Text-to-Speech, głos Aoede (kobiecy), `pl-PL-Chirp3-HD-Aoede`); to nie jest nagranie agenta ani żadnej osoby związanej z ofertą. Nagranie złożone z osobnych zdań, ułożonych pod początki serii.
 
 Porównajmy: dziś i po zmianie.
 Kuchnia. Tak jest dziś, a tak może być: szałwiowa zieleń i podłoga w jodełkę.
@@ -857,14 +857,14 @@ Dziś i po zmianie – w jednym kadrze, z lektorem. Ostróda, ul. 11 Listopada 1
 
 Czasy serii dopasowane do nagrania lektora. Hasła na ekranie powtarzają treść lektora. Przebieg serii: PRZED (panel „PRZED · stan bieżący”) → linia podziału staje w połowie kadru (kapsuła „PRZED · stan bieżący” i etykieta „PO” po swoich stronach linii, panel „PRZED · PO”, „PO: propozycja aranżacji · wizualizacja”) → całe „PO” z podpisem „propozycja aranżacji · wizualizacja”. Tabletka B; dzwoneczek na początku serii.
 
-1. Otwarcie 3,3 s i okładka (kuchnia w podzielonym kadrze 43 | 95, suwak): OSTRÓDA · 3 POKOJE + KUCHNIA · PORÓWNAJMY: DZIŚ I PO ZMIANIE · Przed i po · wizualizacja
+1. Otwarcie 2,6 s i okładka (kuchnia w podzielonym kadrze 43 | 95, suwak): OSTRÓDA · 3 POKOJE + KUCHNIA · PORÓWNAJMY: DZIŚ I PO ZMIANIE · Przed i po · wizualizacja
 2. KUCHNIA (43 → 95) – „Szałwiowa zieleń, podłoga w jodełkę” (PO od prawej)
 3. SALON (45 → 89, oba zdjęcia w całości w kadrze) – „Dziś biel, po zmianie ochra” (PO od lewej)
 4. ŁAZIENKA (52 → 96) – „Po zmianie cegła i drewno” (PO od góry)
 5. KORYTARZ (125 → 106) – „Wieczorem elegancki i przytulny” (PO od dołu)
 6. SYPIALNIA (48 → 101) – „Cegła i ciepłe światło” (PO pasem od środka); na tym ujęciu lektor mówi „To wizualizacje, propozycje aranżacji.”
-7. NAJWAŻNIEJSZE DANE (7,8 s, lektor czyta adres, metraż i liczbę pokoi): 70,2 m² · 3 pokoje + kuchnia · Ostróda, ul. 11 Listopada 13A/1 · Dariusz Jastrzębowski
-8. Pytanie (5,5 s): KTÓRA ZMIANA NAJLEPSZA? · PROSIMY NAPISAĆ W KOMENTARZU · tel. 781 768 036
+7. NAJWAŻNIEJSZE DANE (7,3 s, lektor czyta adres, metraż i liczbę pokoi): 70,2 m² · 3 pokoje + kuchnia · Ostróda, ul. 11 Listopada 13A/1 · Dariusz Jastrzębowski
+8. Pytanie (5,4 s): KTÓRA ZMIANA NAJLEPSZA? · PROSIMY NAPISAĆ W KOMENTARZU · tel. 781 768 036
 9. Plansza końcowa (3,0 s): KONTAKT W SPRAWIE SPRZEDAŻY · kod QR (tel:+48781768036) · Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn · tel. 781 768 036 · djastrzebowski@metrohouse.pl · Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
 
 ---
@@ -875,7 +875,7 @@ Lektor porównuje dwa style. W każdym pomieszczeniu po krótkim ujęciu stanu b
 
 ## Tekst lektora
 
-Głos jest syntetyczny (vidIQ, głos „Adam – Serious, Rich, and Smoky”) – inny lektor niż w rolce nr 10; to nie jest nagranie agenta ani żadnej osoby związanej z ofertą. Nagranie złożone z osobnych zdań, każde zaczyna się 0,25 s po początku swojej serii.
+Głos jest syntetyczny (Google Cloud Text-to-Speech, głos Algieba (męski), `pl-PL-Chirp3-HD-Algieba`); to nie jest nagranie agenta ani żadnej osoby związanej z ofertą. Nagranie złożone z osobnych zdań, ułożonych pod początki serii.
 
 Jedno wnętrze, dwa pomysły. Porównajmy.
 Salon. Szmaragd i kryształ czy ceglany kominek i bordo?
@@ -884,7 +884,7 @@ Sypialnia. Jasny len i cegła czy oliwka i złoto?
 Pokój. Aksamit i bordo czy cegła i zieleń?
 To wizualizacje, propozycje aranżacji.
 Ostróda, ulica Jedenastego Listopada. Siedemdziesiąt przecinek dwa metra kwadratowego, trzy pokoje i kuchnia.
-Który styl wybraliby Państwo: pierwszy czy drugi?
+Który styl wybraliby Państwo: pierwszy czy drugi? Prosimy napisać w komentarzu.
 
 ## Facebook
 
@@ -942,11 +942,11 @@ Jedno wnętrze, dwa pomysły – oba style w jednym kadrze, z lektorem. Ostróda
 
 Czasy serii dopasowane do nagrania lektora. Hasła na ekranie powtarzają treść lektora. Przebieg serii: krótkie PRZED (panel „PRZED · stan bieżący”) → podwójny kadr: u góry etykieta „STYL 1”, na dole „STYL 2”, hasło na linii podziału, na dole kapsuła „POMIESZCZENIE · propozycja aranżacji · wizualizacja”. Tabletka B; dzwoneczek na początku serii.
 
-1. Otwarcie 3,6 s i okładka (salon w trzech pasach 45 | 87 | 121: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · JEDNO WNĘTRZE, DWA POMYSŁY · Styl 1 czy styl 2? · wizualizacja
+1. Otwarcie 4,1 s i okładka (salon w trzech pasach 45 | 87 | 121: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · JEDNO WNĘTRZE, DWA POMYSŁY · Styl 1 czy styl 2? · wizualizacja
 2. SALON (45 → 87 nad 121) – „Szmaragd z kryształem czy cegła, bordo” (góra z lewej, dół z prawej)
 3. KUCHNIA (43 → 113 nad 114) – „Głęboka czerwień czy oliwkowa zieleń?” (góra z góry, dół z dołu)
 4. SYPIALNIA (48 → 99 nad 124) – „Len i cegła czy oliwka, złoto” (góra z prawej, dół z lewej)
 5. POKÓJ (49 → 118 nad 98 → 118 → 98 w całości w kadrze) – „Aksamit i bordo czy cegła, zieleń” (od linii podziału w górę i w dół → wyjazd w górę → wyjazd w prawo); na ujęciach pojedynczych lektor mówi „To wizualizacje, propozycje aranżacji.”
-6. NAJWAŻNIEJSZE DANE (7,8 s, lektor czyta adres, metraż i liczbę pokoi): 70,2 m² · 3 pokoje + kuchnia · Ostróda, ul. 11 Listopada 13A/1 · Dariusz Jastrzębowski
-7. Pytanie (3,9 s): STYL 1 CZY STYL 2? · PROSIMY NAPISAĆ W KOMENTARZU · tel. 781 768 036
+6. NAJWAŻNIEJSZE DANE (8,1 s, lektor czyta adres, metraż i liczbę pokoi): 70,2 m² · 3 pokoje + kuchnia · Ostróda, ul. 11 Listopada 13A/1 · Dariusz Jastrzębowski
+7. Pytanie (7,0 s): STYL 1 CZY STYL 2? · PROSIMY NAPISAĆ W KOMENTARZU · tel. 781 768 036
 8. Plansza końcowa (3,0 s): KONTAKT W SPRAWIE SPRZEDAŻY · kod QR (tel:+48781768036) · Dariusz Jastrzębowski, Agent · METROHOUSE Olsztyn · tel. 781 768 036 · djastrzebowski@metrohouse.pl · Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
