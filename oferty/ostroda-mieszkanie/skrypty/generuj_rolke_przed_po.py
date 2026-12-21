@@ -100,19 +100,30 @@ WARIANTY[8] = dict(plik='dzien-wieczor-8', otw=('CIEPŁO ZIEMI OD RANA DO WIECZO
             ('SALON', 'Ochra i ogień w kominku', [('45', 0.44, ''), ('89F', 0.50, 'PO')], [('odslona', 1.0)]),
             ('KUCHNIA', 'Rano słońce, wieczorem ciepłe światło', [('43', 0.42, ''), ('93', 0.45, DZ), ('94', 0.45, WI)], [('suwak', 0.6), ('zmierzch', 0.8)]),
             ('POKÓJ', 'Miejsce do pracy i odpoczynku', [('49', 0.42, ''), ('98F', 0.50, 'PO')], [('wjazd', 0.7)])])
+S1, S2 = 'STYL 1', 'STYL 2'
+WARIANTY[9] = dict(plik='dwa-style-9', otw=('TO SAMO MIESZKANIE. DWA STYLE.', 'Który wybiorą Państwo? · wizualizacja'), cta='STYL 1 CZY STYL 2?',
+    cta2='PROSIMY NAPISAĆ W KOMENTARZU', pasy=(S1, S2), tpo=2.0,
+    muz=('atlasaudio-calm-music-594874.mp3', 44.0), pary=[], dzwonki=True, dzw=(20.0, -32.0), otwf=('125', '105', '108', 0.50),
+    serie4=[('KORYTARZ', 'Pierwsze wrażenie już od progu', [('125', 0.50, ''), ('105', 0.50, S1), ('108', 0.50, S2)], [('zgory', 0.6), ('zdolu', 0.6)]),
+            ('SALON', 'Aksamit, złoto i ogień w kominku', [('45', 0.44, ''), ('119F', 0.50, S1), ('121F', 0.50, S2)], [('zlewej', 0.6), ('zprawej', 0.6)]),
+            ('KUCHNIA', 'Jasna elegancja czy głęboka czerwień?', [('43', 0.42, ''), ('110', 0.47, S1), ('111', 0.47, S2)], [('wyjscie', 0.7), ('goradol', 0.6)]),
+            ('SYPIALNIA', 'Oliwka czy granat i złoto?', [('48', 0.45, ''), ('124', 0.42, S1), ('122', 0.42, S2)], [('chowanie', 0.7), ('ukos', 0.6)])])
+P9 = [x[0] for sr in WARIANTY[9]['serie4'] for x in sr[3]]; assert all(len(sr[2]) <= 3 for sr in WARIANTY[9]['serie4'])   # rolka 9: najwyżej 2 PO na serię
+assert not set(P9) & ({p[6] for v in WARIANTY.values() for p in v['pary']} | {x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])} | {x[0] for w in range(4, 9) for sr in WARIANTY[w]['serie4'] for x in sr[3]})   # żadne przejście rolki 9 nie było w rolkach 1–8
 WAR = int(os.environ.get('WARIANT', 1)); V = WARIANTY[WAR]; PARY, OTW, SERIE, S4 = V['pary'], V['otw'], V.get('serie', []), V.get('serie4', [])
 NAZWY = [x[0] for x in SERIE + S4]; OTWF = V.get('otwf', ('43', '44', '57', 0.42))     # otwarcie w trzech pasach: PRZED | DZIEŃ | WIECZÓR
-for w in (4, 5, 6, 7, 8): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
+for w in (4, 5, 6, 7, 8, 9): assert len({x[0] for sr in WARIANTY[w]['serie4'] for x in sr[3]}) == sum(len(sr[3]) for sr in WARIANTY[w]['serie4'])   # warianty 4–8: każde przejście w rolce inne
 TAB = os.environ.get('TABLETKA', 'B' if WAR >= 3 else 'X'); ALFA = {'A': 0.60, 'B': 0.45, 'C': 0.30, 'X': 0.86}[TAB]   # krycie tła środkowego panelu
 T_DZIEN = T_NOC = 1.5; E_DZIEN, E_NOC = 'PO · DZIEŃ', 'PO · WIECZÓR'
 STAN = 'stan bieżący'   # wariant 3: trzeci wiersz kapsuły (panelu) na ujęciach PRZED, w miejscu podpisu ujęć PO
 NAD = 'OSTRÓDA · ' + r.POKOJE.upper()
 assert len({p[6] for v in WARIANTY.values() for p in v['pary']}) == 12                       # warianty 1 + 2: dwanaście różnych przejść
 assert len({x for sr in WARIANTY[3]['serie'] for x in (sr[7], sr[9])}) == 12                 # wariant 3: dwanaście różnych przejść w jednej rolce
-HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8) for sr in WARIANTY[w]['serie4']]
+HASLA = [p[8] for v in WARIANTY.values() for p in v['pary']] + [sr[11] for sr in WARIANTY[3]['serie']] + [sr[1] for w in (4, 5, 6, 7, 8, 9) for sr in WARIANTY[w]['serie4']]
 assert len(set(HASLA)) == len(HASLA) and all(len(h.split()) <= 6 for h in HASLA)                      # każde hasło inne, najwyżej 6 słów
 r.DANE = [d for d in r.DANE if d[0] in ('POWIERZCHNIA', 'POKOJE', 'LOKALIZACJA', 'KONTAKT')]   # plansza danych: tylko te cztery wiersze
 r.CTA[0] = (V['cta'],) + r.CTA[0][1:]
+if 'cta2' in V: r.CTA[1] = (V['cta2'],) + r.CTA[1][1:]   # rolka 9: plansza CTA jest pytaniem
 TXT = ' | '.join([NAD, *OTW] + [p[2] + ' ' + p[8] for p in PARY] + [sr[0] + ' ' + sr[11] for sr in SERIE] + [' '.join([sr[0], sr[1]] + [u[2] for u in sr[2]]) for sr in S4] + [' | '.join(d) for d in r.DANE] + [c[0] for c in r.CTA])
 assert set(re.findall(r'\d+', TXT)) <= {'70', '2', '3', '11', '13', '1', '781', '768', '036', '20', '30'} and 'KSIĘG' not in TXT.upper(), TXT
 
@@ -385,6 +396,48 @@ def t_deco(A, B, u, n=9):
     for i in range(1, n):
         a = math.radians(180 + i * 180 / n); d.line((W / 2, PH, W / 2 + R * math.cos(a), PH + R * math.sin(a)), fill=ZOLTY, width=5)
     return out
+# --- rolka 9: przejścia kierunkowe; żółta krawędź na czole ruchu ---
+def _kraw(out, x0, y0, x1, y1): ImageDraw.Draw(out).rectangle((x0, y0, x1, y1), fill=ZOLTY)
+def t_zgory(A, B, u):
+    """Od góry: PO zjeżdża z góry i przykrywa PRZED."""
+    y = round(PH * ease(u)); out = A()
+    if y > 0: out.paste(B().crop((0, PH - y, W, PH)), (0, 0)); _kraw(out, 0, y - 4, W, y + 3)
+    return out
+def t_zdolu(A, B, u):
+    """Od dołu: nowe ujęcie wypycha poprzednie w górę (push)."""
+    y = round(PH * ease(u)); out = B(); out.paste(A(), (0, -y)); out.paste(B(), (0, PH - y)); _kraw(out, 0, PH - y - 4, W, PH - y + 3); return out
+def t_zlewej(A, B, u):
+    """Od lewej: PO wjeżdża z lewej i przykrywa PRZED."""
+    x = round(W * ease(u)); out = A()
+    if x > 0: out.paste(B().crop((W - x, 0, W, PH)), (0, 0)); _kraw(out, x - 4, 0, x + 3, PH)
+    return out
+def t_zprawej(A, B, u):
+    """Od prawej: nowe ujęcie wypycha poprzednie w lewo (push)."""
+    x = round(W * ease(u)); out = B(); out.paste(A(), (-x, 0)); out.paste(B(), (W - x, 0)); _kraw(out, W - x - 4, 0, W - x + 3, PH); return out
+def _kafel(out, im, k, cx, cy):
+    """Wkleja `im` zmniejszone do ułamka k, ze środkiem dążącym od (cx, cy) do środka kadru, w żółtej ramce."""
+    w, h = max(2, round(W * k)), max(2, round(PH * k)); x = round((cx - w / 2) * (1 - k)); y = round((cy - h / 2) * (1 - k))
+    out.paste(im.resize((w, h), Image.BILINEAR), (x, y)); ImageDraw.Draw(out).rectangle((x - 4, y - 4, x + w + 3, y + h + 3), outline=ZOLTY, width=8)
+def t_wyjscie(A, B, u):
+    """Wychodzenie: nowe ujęcie wyłania się z małego kafla na środku i rośnie do pełnego kadru."""
+    out = Image.blend(A(), _kolor(g.BLACK), 0.5 * ease(u)); _kafel(out, B(), 0.12 + 0.88 * ease(u), W / 2, PH * 0.42); return out
+def t_chowanie(A, B, u):
+    """Chowanie: poprzednie ujęcie kurczy się i chowa w prawym dolnym rogu, odsłaniając nowe."""
+    k = 1 - ease(u); out = B()
+    if k > 0.01: _kafel(out, A(), k, W - 60, PH - 60)
+    return out
+def t_goradol(A, B, u):
+    """Rozsunięcie w pionie: poprzednie ujęcie pęka w połowie wysokości, połówki odjeżdżają w górę i w dół."""
+    d = round(PH / 2 * ease(u)); a = A(); out = B(); h = PH // 2
+    out.paste(a.crop((0, d, W, h)), (0, 0)); out.paste(a.crop((0, h, W, PH - d)), (0, h + d))
+    for y in (h - d, h + d): _kraw(out, 0, y - 4, W, y + 3)
+    return out
+def t_ukos(A, B, u):
+    """Po skosie: nowe ujęcie wjeżdża z prawego górnego rogu."""
+    e = ease(u); x, y = round(W * (1 - e)), round(-PH * (1 - e)); out = A(); out.paste(B(), (x, y))
+    if e < 1: _kraw(out, x - 4, 0, x + 3, y + PH + 3); _kraw(out, x - 4, y + PH - 4, W, y + PH + 3)
+    return out
+
 TR = {k[2:]: v for k, v in list(globals().items()) if k.startswith('t_')}
 
 # ---------- hooki wzrokowe (na klatce, współrzędne kadru 1080×1920; lt = czas w parze, u = postęp przejścia, lp = czas od początku PO) ----------
@@ -671,6 +724,28 @@ def h_deco(img, lt, u, lp):
             if (i + int(lt * 6)) % 2: d.pieslice((x - rr, y - rr, x + rr, y + rr), 180 + i * 22.5, 202.5 + i * 22.5, fill=ZOLTY + (255,))
         d.line((x - rr - 10, y, x + rr + 10, y), fill=ZOLTY + (255,), width=8)
     _warstwa(img, dr)
+def _strzalka(img, lt, u, x, y, kat):
+    """Hook rolki 9: żółte kółko ze strzałką w kierunku ruchu nadchodzącego przejścia; pulsuje wzdłuż tego kierunku."""
+    if u > 0: return
+    c, s = math.cos(math.radians(kat)), math.sin(math.radians(kat)); o = 26 * abs(math.sin(math.pi * lt * 3)); x += c * o; y += s * o
+    def dr(d):
+        d.ellipse((x - 62, y - 62, x + 62, y + 62), fill=ZOLTY + (255,), outline=g.BLACK + (255,), width=5)
+        P = lambda a, b: (x + a * c - b * s, y + a * s + b * c)      # układ strzałki: a wzdłuż kierunku, b w poprzek
+        d.line([P(-34, 0), P(20, 0)], fill=g.BLACK + (255,), width=14); d.polygon([P(38, 0), P(6, -28), P(6, 28)], fill=g.BLACK + (255,))
+    _warstwa(img, dr)
+def h_zgory(img, lt, u, lp): _strzalka(img, lt, u, W // 2, Y0 + 150, 90)
+def h_zdolu(img, lt, u, lp): _strzalka(img, lt, u, W // 2, Y0 + PH - 520, -90)
+def h_zlewej(img, lt, u, lp): _strzalka(img, lt, u, 110, CY, 0)
+def h_zprawej(img, lt, u, lp): _strzalka(img, lt, u, W - 110, CY, 180)
+def h_goradol(img, lt, u, lp): _strzalka(img, lt, u, W // 2 - 80, CY - 70, -90); _strzalka(img, lt, u, W // 2 + 80, CY + 70, 90)
+def h_ukos(img, lt, u, lp): _strzalka(img, lt, u, W - 150, Y0 + 170, 135)
+def h_chowanie(img, lt, u, lp): _strzalka(img, lt, u, W - 210, Y0 + PH - 560, 45)
+def h_wyjscie(img, lt, u, lp):
+    """Mała pulsująca żółta ramka na środku – z niej wyjdzie nowe ujęcie."""
+    if u > 0: return
+    k = 0.12 + 0.02 * math.sin(2 * math.pi * lt * 2); w, h = W * k, PH * k; cy = Y0 + PH * 0.42
+    _warstwa(img, lambda d: d.rectangle((W / 2 - w / 2, cy - h / 2, W / 2 + w / 2, cy + h / 2), outline=ZOLTY + (255,), width=8))
+
 HOOK = {k[2:]: v for k, v in list(globals().items()) if k.startswith('h_')}
 assert set(TR) == set(HOOK) and all(x in TR for p in PARY for x in p[6:7]) and all(x in TR for sr in SERIE for x in (sr[7], sr[9])) and all(x[0] in TR for sr in S4 for x in sr[3])
 
@@ -773,7 +848,7 @@ def seria(k):
 def seria_n(k):
     """Wariant 4: PRZED 1 s -> PO -> PO … (każde PO 1,5 s i własna etykieta); hasło wchodzi z pierwszym PO i zostaje do końca serii."""
     nazwa, has, uj, prz = S4[k]; st, t0 = [], T_PRZED                 # st: początki przejść
-    for _, T in prz: st.append(t0); t0 += T + (T_PO if len(prz) == 1 else T_DZIEN)      # jedno PO trwa 3 s, kilka PO po 1,5 s
+    for _, T in prz: st.append(t0); t0 += T + (T_PO if len(prz) == 1 else V.get('tpo', T_DZIEN))      # jedno PO trwa 3 s, kilka PO po 1,5 s
     dur = t0
     def at(lt, _):
         z = 1 + 0.05 * lt / dur
@@ -797,14 +872,14 @@ def otw_pasy(lt, dur):
     d = ImageDraw.Draw(reg)
     for x in (x1, x2): d.rectangle((x - 7, 0, x + 6, PH), fill=g.BLACK); d.rectangle((x - 4, 0, x + 3, PH), fill=ZOLTY)
     img = klatka(reg); f = r.CIEZKI(36)
-    for s, xa, xb, kind in (('DZIEŃ', x1, x2, 'ai'), ('WIECZÓR', x2, W, 'ai')): g.pill(img, (xa + xb - _pill_w(s, f)) // 2, 460, s, f, kind)
+    for s, xa, xb, kind in zip(V.get('pasy', ('DZIEŃ', 'WIECZÓR')), (x1, x2), (x2, W), ('ai', 'ai')): g.pill(img, (xa + xb - _pill_w(s, f)) // 2, 460, s, f, kind)
     kaps_przed(img, x1 // 2, f)
     g.panel(img, PANEL, ALFA, 24, ZOLTY + (255,)); podpis(img, NAD, OTW[0], ZOLTY, OTW[1]); return img
 
 SCN, t = [], 0
 # flagi: nowa z każdym nowym zdjęciem. Wariant 1: otwarcie pokazuje dwa (kuchnia przed i po), potem salon i pokój; wariant 2: sześć migawek otwarcia
 FLAGI_T = [0, 0.4] if WAR in (1, 5, 6, 7) else [i * T_OTW / 6 for i in range(6)] if WAR == 2 else [0, 0.3, 0.6, T_OTW, T_OTW + 1.0, T_OTW + 3.0]   # 3: trzy pasy otwarcia + salon przed/dzień/wieczór
-for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak, 6: otw_suwak, 7: otw_suwak, 8: otw_pasy}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
+for k, (fn, dur) in enumerate([({1: otw_suwak, 2: otw_migawki, 3: otw_pasy, 4: otw_pasy, 5: otw_suwak, 6: otw_suwak, 7: otw_suwak, 8: otw_pasy, 9: otw_pasy}[WAR], T_OTW)] + [para(k) for k in range(len(PARY))] + [seria(k) for k in range(len(SERIE))] + [seria_n(k) for k in range(len(S4))] + [(r.sc_dane, 3.2), (r.sc_cta, 2.8), (r.sc_end, 3.2)]):
     SCN.append((t, dur, fn))
     if WAR in (1, 5, 6, 7) and k in (2, 3): FLAGI_T += [t, t + T_PRZED]   # salon przed/po, pokój przed/po; potem komplet do końca
     t += dur
@@ -858,7 +933,7 @@ def frame_at(t, flagi=None):
 
 if __name__ == '__main__':
     os.makedirs(g.OUT, exist_ok=True); n = round(TOTAL * FPS); plik = V['plik']
-    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8) else podzial(V.get('otwx', W // 2 + 60)), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
+    r.styl1(otw_pasy(0, 1) if WAR in (3, 4, 8, 9) else podzial(V.get('otwx', W // 2 + 60)), 0, 6).save(f'{g.OUT}/okladka-ostroda-{plik}.jpg', quality=92)   # okładka: podzielony kadr kuchni, komplet flag
     if sys.argv[3:]:   # czasy klatek kontrolnych (JPG do OUT) zamiast pełnego renderu
         for s in sys.argv[3:]: frame_at(float(s)).save(f'{g.OUT}/klatka-{float(s):05.2f}.jpg', quality=90)
     else:

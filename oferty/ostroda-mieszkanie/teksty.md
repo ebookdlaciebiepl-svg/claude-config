@@ -623,3 +623,72 @@ PRZED 1 s („NAZWA / PRZED / stan bieżący”); serie z dwoma ujęciami „po�
 4. KUCHNIA (43 → 93 → 94) – „Rano słońce, wieczorem ciepłe światło” (suwak → zmierzch)
 5. POKÓJ (49 → 98, całe zdjęcie w kadrze) – „Miejsce do pracy i odpoczynku” (wjazd od dołu)
 6. NAJWAŻNIEJSZE DANE, CTA „ZAPRASZAMY NA OGLĄDANIE”, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).
+
+---
+
+# Rolka „TO SAMO MIESZKANIE. DWA STYLE.” (nr 9) – `rolka-ostroda-dwa-style-9.mp4`
+
+Każde pomieszczenie trzy razy: stan bieżący, propozycja w stylu 1 i propozycja w stylu 2. Korytarz, salon, kuchnia, sypialnia. Na końcu pytanie do widzów. Ujęcia „styl 1” i „styl 2” to wizualizacje.
+
+## Facebook
+
+TO SAMO MIESZKANIE. DWA STYLE. Który wybiorą Państwo?
+
+Szanowni Państwo, te same ściany, te same okna, ten sam kominek – i dwa zupełnie różne pomysły na wnętrze. Przy każdym pomieszczeniu pokazujemy najpierw stan bieżący, a potem dwie propozycje aranżacji:
+– korytarz: zieleń i złoto albo krem i marmur,
+– salon: kominek w jasnym kamieniu albo w cegle, do tego aksamit w kolorze bordo,
+– kuchnia: jasna, elegancka szarość albo głęboka czerwień frontów,
+– sypialnia: oliwkowa zieleń albo granat ze złotem.
+
+Mieszkanie jest odnowione i odświeżone, więc o stylu zdecydują Państwo sami – tym, jednym z wielu innych albo własnym.
+
+Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż.
+
+Zapraszamy na prezentację:
+Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+tel. 781 768 036
+djastrzebowski@metrohouse.pl
+Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Aranżacje oznaczone „STYL 1” i „STYL 2” to wizualizacje – propozycje, a nie obecne wyposażenie mieszkania.
+
+Styl 1 czy styl 2 – który jest Państwu bliższy? Prosimy napisać w komentarzu.
+
+#Ostróda #mieszkanienasprzedaż #przedipo #dwastyle #propozycjaaranżacji #wizualizacja #mieszkaniezkominkiem #aranżacjawnętrz #Mazury #Metrohouse
+
+## Instagram
+
+To samo mieszkanie. Dwa style. ✨
+
+Stan bieżący → styl 1 → styl 2:
+🚪 korytarz – zieleń i złoto czy krem i marmur?
+🔥 salon – kominek w kamieniu czy w cegle?
+🍷 kuchnia – jasna elegancja czy głęboka czerwień?
+🛏️ sypialnia – oliwka czy granat i złoto?
+
+🏠 Ostróda, ul. 11 Listopada 13A/1 · 70,2 m² · 3 pokoje + kuchnia · na sprzedaż
+📞 781 768 036 – Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn
+✉️ djastrzebowski@metrohouse.pl
+📍 Biuro METROHOUSE Olsztyn: ul. 11 Listopada 13, Olsztyn
+
+Ujęcia „styl 1” i „styl 2” to wizualizacje – propozycje aranżacji, nie obecne wyposażenie.
+
+1 czy 2? Który styl wybierają Państwo? Prosimy o komentarz 👇
+
+#ostróda #ostroda #mieszkanienasprzedaż #przedipo #beforeafter #dwastyle #propozycjaaranżacji #wizualizacja #aranżacjawnętrz #mazury #metrohouse
+
+## TikTok (krótko)
+
+To samo mieszkanie, dwa style. Ostróda, ul. 11 Listopada 13A/1, 70,2 m², 3 pokoje + kuchnia, na sprzedaż. Kontakt: 781 768 036 (Dariusz Jastrzębowski, Agent, METROHOUSE Olsztyn). Ujęcia „styl 1” i „styl 2” to wizualizacje, nie obecne wyposażenie. Styl 1 czy 2? Prosimy napisać w komentarzu.
+#ostróda #mieszkanienasprzedaż #przedipo #dwastyle #wizualizacja #metrohouse
+
+## Napisy na rolce nr 9 (kontrola)
+
+PRZED 1 s („NAZWA / PRZED / stan bieżący”) → przejście → STYL 1 2 s → przejście → STYL 2 2 s; pod każdym stylem podpis „propozycja aranżacji · wizualizacja”; tabletka B; dzwoneczek na początku serii (20 dB pod muzyką). Przejścia kierunkowe, każde inne i żadne z rolek 1–8.
+
+1. Otwarcie i okładka (korytarz w trzech pasach 125 | 105 | 108: PRZED · stan bieżący | STYL 1 | STYL 2): OSTRÓDA · 3 POKOJE + KUCHNIA · TO SAMO MIESZKANIE. DWA STYLE. · Który wybiorą Państwo? · wizualizacja
+2. KORYTARZ (125 → 105 → 108) – „Pierwsze wrażenie już od progu” (od góry → od dołu, wypychanie)
+3. SALON (45 → 119 → 121, zdjęcia „po” w całości w kadrze) – „Aksamit, złoto i ogień w kominku” (od lewej → od prawej, wypychanie)
+4. KUCHNIA (43 → 110 → 111) – „Jasna elegancja czy głęboka czerwień?” (wychodzenie z małego kafla → rozsunięcie w górę i w dół)
+5. SYPIALNIA (48 → 124 → 122) – „Oliwka czy granat i złoto?” (chowanie w rogu → wjazd po skosie)
+6. NAJWAŻNIEJSZE DANE, plansza z pytaniem „STYL 1 CZY STYL 2? · PROSIMY NAPISAĆ W KOMENTARZU” + telefon, plansza końcowa (kod QR tel:+48781768036 „Zadzwoń”).

@@ -52,5 +52,6 @@ Oprawa wyłącznie METROHOUSE: plakietka z gwiazdkami i flagi w górnym pasku; b
 - `rolka-ostroda-natura-6.mp4`, `okladka-ostroda-natura-6.jpg` – rolka nr 6 „Cegła, drewno, zieleń”: przed → po w stylu bliskim naturze (salon, kuchnia, łazienka, pokój, sypialnia).
 - `rolka-ostroda-lata-20-30-7.mp4`, `okladka-ostroda-lata-20-30-7.jpg` – rolka nr 7 „Tak jest. Tak może być.”: przed → po w klimacie lat 20. i 30. (łazienka, salon, kuchnia, sypialnia).
 - `rolka-ostroda-dzien-wieczor-8.mp4`, `okladka-ostroda-dzien-wieczor-8.jpg` – rolka nr 8 „Ciepło ziemi od rana do wieczora”: sypialnia i kuchnia przed → dzień → wieczór, salon i pokój przed → po.
-- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1`–`8`; `TABLETKA=A|B|C` – krycie środkowego panelu).
+- `rolka-ostroda-dwa-style-9.mp4`, `okladka-ostroda-dwa-style-9.jpg` – rolka nr 9 „To samo mieszkanie. Dwa style.”: korytarz, salon, kuchnia, sypialnia – stan bieżący → styl 1 → styl 2; na końcu pytanie „Styl 1 czy styl 2?”.
+- `teksty.md` – opisy do publikacji; `skrypty/generuj_rolke.py` – generator pierwszej rolki; `skrypty/generuj_rolke_przed_po.py` – generator rolek „przed i po” (`WARIANT=1`–`9`; `TABLETKA=A|B|C` – krycie środkowego panelu).
 - Portret agenta: zdjęcie profilowe z metrohouse.pl (300×300 px), plik poza repo.
